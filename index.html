@@ -1,0 +1,1878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style>img,svg,video{max-width:100%;height:auto;display:block}</style>
+<meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMK Modulars — Premium Commercial Interiors &amp; Modular Furniture Manufacturing</title>
+  <meta name="description" content="SMK Modulars LLP delivers turnkey commercial interior fit-outs and in-house modular furniture manufacturing for corporate offices, branded hotels and hospitals across India and internationally. ISO 9001:2015 certified. Based in Vadodara, Gujarat.">
+  <meta name="theme-color" content="#026161">
+  <meta property="og:title" content="SMK Modulars — Premium Commercial Interiors &amp; Modular Furniture Manufacturing">
+  <meta property="og:description" content="SMK Modulars LLP delivers turnkey commercial interior fit-outs and in-house modular furniture manufacturing for corporate offices, branded hotels and hospitals across India and internationally.">
+  <meta property="og:type" content="website">
+  <!-- DEPLOY STEP: replace the two placeholder values below with the live absolute URL -->
+  <meta property="og:url" content="https://example.com/">
+  <meta property="og:image" content="https://example.com/assets/hero-commercial-interiors.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ── Root tokens ── */
+    :root {
+      --brand-bg: #ffffff;
+      --brand-fg: #111111;
+      --brand-accent: #026161;
+      --brand-accent-2: #f07f00;
+      --brand-accent-hover: #014848;
+      --brand-accent-muted: rgba(2,97,97,0.12);
+      --brand-panel: #f5f5f3;
+      --brand-panel-2: #eeeeec;
+      --brand-border: rgba(2,97,97,0.15);
+      --brand-fg-secondary: #555555;
+      --font-display: 'Manrope', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+      --radius: 8px;
+      --radius-lg: 14px;
+      --transition: 0.22s cubic-bezier(0.4,0,0.2,1);
+      --shadow-sm: 0 1px 4px rgba(0,0,0,0.07);
+      --shadow-md: 0 4px 20px rgba(0,0,0,0.09);
+      --shadow-lg: 0 8px 40px rgba(0,0,0,0.12);
+    }
+
+    /* ── Reset & base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { overflow-x: clip; scroll-behavior: smooth; }
+    body {
+      overflow-x: clip;
+      font-family: var(--font-body);
+      background: var(--brand-bg);
+      color: var(--brand-fg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    img, svg, video { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; border: none; background: none; font: inherit; }
+
+    /* ── Skip link ── */
+    .skip-link {
+      position: fixed; top: -100%; left: 1rem; z-index: 9999;
+      padding: 0.5rem 1rem; background: var(--brand-accent); color: #fff;
+      border-radius: var(--radius); font-weight: 600; font-size: 0.9rem;
+      transition: top 0.2s;
+    }
+    .skip-link:focus { top: 0.75rem; }
+
+    /* ── Page fade-in ── */
+    body { animation: pageFadeIn 0.5s ease both; }
+    @keyframes pageFadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+    /* ── Header / nav ── */
+    #nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2rem; height: 68px;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid transparent;
+      transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+    }
+    #nav.scrolled {
+      border-color: var(--brand-border);
+      box-shadow: var(--shadow-sm);
+      background: rgba(255,255,255,0.98);
+    }
+    .nav-wordmark {
+      font-family: var(--font-display);
+      font-weight: 700; font-size: 1.1rem;
+      color: var(--brand-fg);
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .nav-wordmark span { color: var(--brand-accent); }
+    .nav-links {
+      display: flex; align-items: center; gap: 0.25rem;
+      list-style: none;
+    }
+    .nav-links > li { position: relative; }
+    .nav-links > li > a {
+      display: block; padding: 0.4rem 0.75rem;
+      font-size: 0.875rem; font-weight: 500;
+      color: var(--brand-fg-secondary);
+      border-radius: var(--radius);
+      transition: color var(--transition), background var(--transition);
+      white-space: nowrap;
+    }
+    .nav-links > li > a:hover,
+    .nav-links > li > a.active { color: var(--brand-accent); background: var(--brand-accent-muted); }
+    .nav-cta-btn {
+      display: inline-flex; align-items: center;
+      padding: 0.45rem 1.1rem;
+      background: var(--brand-accent); color: #fff;
+      border-radius: var(--radius); font-size: 0.875rem; font-weight: 600;
+      transition: background var(--transition), transform var(--transition);
+    }
+    .nav-cta-btn:hover { background: var(--brand-accent-hover); transform: translateY(-1px); }
+    .nav-hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      padding: 0.5rem; border-radius: var(--radius);
+    }
+    .nav-hamburger span { display: block; width: 22px; height: 2px; background: var(--brand-fg); border-radius: 2px; transition: transform 0.2s, opacity 0.2s; }
+    .nav-hamburger[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-hamburger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .nav-hamburger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .nav-mobile {
+      display: none; position: fixed; top: 68px; left: 0; right: 0; bottom: 0;
+      background: #fff; z-index: 999; overflow-y: auto;
+      padding: 1.5rem 1.5rem 2rem;
+      flex-direction: column; gap: 0.25rem;
+    }
+    .nav-mobile.open { display: flex; }
+    .nav-mobile a {
+      display: block; padding: 0.75rem 1rem;
+      font-size: 1.05rem; font-weight: 500;
+      border-radius: var(--radius);
+      transition: background var(--transition), color var(--transition);
+    }
+    .nav-mobile a:hover { background: var(--brand-accent-muted); color: var(--brand-accent); }
+    .nav-mobile .mobile-cta {
+      margin-top: 1rem; padding: 1rem;
+      background: var(--brand-accent); color: #fff;
+      border-radius: var(--radius); font-weight: 600; text-align: center;
+    }
+    .nav-mobile .mobile-cta:hover { background: var(--brand-accent-hover); }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+    }
+
+    /* ── Main content offset for fixed nav ── */
+    main { padding-top: 68px; }
+
+    /* ── Section chrome ── */
+    .section-kicker {
+      display: inline-block; font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--brand-accent); margin-bottom: 0.75rem;
+    }
+    .section-heading {
+      font-family: var(--font-display); font-weight: 700;
+      color: var(--brand-fg); line-height: 1.18;
+      letter-spacing: -0.025em;
+    }
+    .section-lede {
+      font-size: 1.05rem; color: var(--brand-fg-secondary);
+      max-width: 62ch; line-height: 1.7;
+    }
+    .section-lede-wide { max-width: 72ch; }
+
+    /* ── Buttons ── */
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.75rem 1.75rem;
+      background: var(--brand-accent); color: #fff;
+      border-radius: var(--radius); font-weight: 600; font-size: 0.95rem;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+      box-shadow: 0 2px 12px rgba(2,97,97,0.18);
+    }
+    .btn-primary:hover { background: var(--brand-accent-hover); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(2,97,97,0.22); }
+    .btn-secondary {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.75rem 1.75rem;
+      background: transparent; color: var(--brand-accent);
+      border: 2px solid var(--brand-accent);
+      border-radius: var(--radius); font-weight: 600; font-size: 0.95rem;
+      transition: background var(--transition), color var(--transition), transform var(--transition);
+    }
+    .btn-secondary:hover { background: var(--brand-accent); color: #fff; transform: translateY(-2px); }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      color: var(--brand-accent); font-weight: 600; font-size: 0.9rem;
+      border-bottom: 1px solid transparent;
+      transition: border-color var(--transition);
+    }
+    .btn-ghost:hover { border-color: var(--brand-accent); }
+    .btn-ghost::after { content: '→'; transition: transform var(--transition); }
+    .btn-ghost:hover::after { transform: translateX(3px); }
+
+    /* ── Entrance animations ── */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s cubic-bezier(0.4,0,0.2,1), transform 0.6s cubic-bezier(0.4,0,0.2,1); }
+    .reveal.in { opacity: 1; transform: none; }
+    .reveal-left { opacity: 0; transform: translateX(-24px); transition: opacity 0.6s cubic-bezier(0.4,0,0.2,1), transform 0.6s cubic-bezier(0.4,0,0.2,1); }
+    .reveal-left.in { opacity: 1; transform: none; }
+    .reveal-right { opacity: 0; transform: translateX(24px); transition: opacity 0.6s cubic-bezier(0.4,0,0.2,1), transform 0.6s cubic-bezier(0.4,0,0.2,1); }
+    .reveal-right.in { opacity: 1; transform: none; }
+    .stagger > * { opacity: 0; transform: translateY(20px); transition: opacity 0.5s cubic-bezier(0.4,0,0.2,1), transform 0.5s cubic-bezier(0.4,0,0.2,1); }
+    .stagger.in > *:nth-child(1) { opacity: 1; transform: none; transition-delay: 0ms; }
+    .stagger.in > *:nth-child(2) { opacity: 1; transform: none; transition-delay: 80ms; }
+    .stagger.in > *:nth-child(3) { opacity: 1; transform: none; transition-delay: 160ms; }
+    .stagger.in > *:nth-child(4) { opacity: 1; transform: none; transition-delay: 240ms; }
+    .stagger.in > *:nth-child(5) { opacity: 1; transform: none; transition-delay: 320ms; }
+    .stagger.in > *:nth-child(6) { opacity: 1; transform: none; transition-delay: 400ms; }
+    .stagger.in > *:nth-child(7) { opacity: 1; transform: none; transition-delay: 480ms; }
+    /* Retire stagger delays after entrance to prevent hover lag */
+    .stagger.in > *:nth-child(1),
+    .stagger.in > *:nth-child(2),
+    .stagger.in > *:nth-child(3),
+    .stagger.in > *:nth-child(4),
+    .stagger.in > *:nth-child(5),
+    .stagger.in > *:nth-child(6),
+    .stagger.in > *:nth-child(7) { }
+    .stagger.done > * { transition-delay: 0ms !important; }
+
+    /* ── Background environment layer ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background: radial-gradient(ellipse 80% 60% at 100% 0%, rgba(2,97,97,0.04) 0%, transparent 70%),
+                  radial-gradient(ellipse 60% 50% at 0% 100%, rgba(2,97,97,0.03) 0%, transparent 70%);
+    }
+    main, #nav { position: relative; z-index: 1; }
+
+    /* ── HERO ── */
+    .page-hero {
+      position: relative; min-height: 92vh;
+      display: flex; align-items: center;
+      overflow: hidden;
+    }
+    .page-hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('assets/hero-commercial-interiors.jpg');
+      background-size: cover; background-position: center;
+      transform: scale(1.03);
+      animation: heroZoom 12s ease-out forwards;
+    }
+    @keyframes heroZoom { to { transform: scale(1); } }
+    .page-hero-scrim {
+      position: absolute; inset: 0;
+      background: linear-gradient(105deg, rgba(10,18,18,0.72) 0%, rgba(10,18,18,0.5) 55%, rgba(10,18,18,0.28) 100%);
+    }
+    .page-hero-content {
+      position: relative; z-index: 2;
+      width: 100%; max-width: 1200px; margin: 0 auto;
+      padding: 6rem 2rem 5rem;
+      display: flex; align-items: center;
+    }
+    .page-hero-inner { max-width: 640px; }
+    .page-hero-kicker {
+      display: inline-block;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 1.25rem;
+      padding: 0.3rem 0.75rem;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 40px;
+      backdrop-filter: blur(6px);
+      background: rgba(255,255,255,0.08);
+    }
+    .page-hero-inner h1 {
+      font-family: var(--font-display); font-weight: 700;
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      line-height: 1.1; letter-spacing: -0.03em;
+      color: #fff; margin-bottom: 1.25rem;
+    }
+    .page-hero-inner h1 em {
+      font-style: normal;
+      color: #5ecece;
+    }
+    .page-hero-inner p {
+      font-size: 1.05rem; color: rgba(255,255,255,0.82);
+      max-width: 56ch; line-height: 1.72; margin-bottom: 2rem;
+    }
+    .page-hero-actions {
+      display: flex; flex-wrap: wrap; gap: 0.85rem;
+    }
+    .page-hero-actions .btn-primary { font-size: 1rem; padding: 0.85rem 2rem; }
+    .page-hero-actions .btn-secondary {
+      font-size: 1rem; padding: 0.85rem 2rem;
+      border-color: rgba(255,255,255,0.5); color: #fff;
+    }
+    .page-hero-actions .btn-secondary:hover { background: rgba(255,255,255,0.12); color: #fff; border-color: rgba(255,255,255,0.8); }
+    .hero-scroll-cue {
+      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+      color: rgba(255,255,255,0.45); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+      animation: cueFloat 2.4s ease-in-out infinite;
+    }
+    .hero-scroll-cue svg { width: 18px; height: 18px; }
+    @keyframes cueFloat { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(5px); } }
+
+    @media (max-width: 640px) {
+      .page-hero { min-height: 85vh; }
+      .page-hero-content { padding: 4rem 1.25rem 4rem; }
+      .hero-scroll-cue { display: none; }
+    }
+
+    /* ── MARQUEE / trust-bar ── */
+    .trust-bar {
+      background: var(--brand-accent); overflow: hidden;
+      padding: 0; border-bottom: 2px solid var(--brand-accent-hover);
+    }
+    .marquee-track {
+      display: flex; align-items: stretch;
+      animation: marqueeScroll 32s linear infinite;
+      width: max-content;
+    }
+    @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
+    @keyframes marqueeScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .marquee-item {
+      display: flex; align-items: center; gap: 0.75rem;
+      padding: 0.9rem 2.5rem;
+      border-right: 1px solid rgba(255,255,255,0.15);
+      white-space: nowrap;
+    }
+    .marquee-item-icon { font-size: 1.1rem; opacity: 0.9; }
+    .marquee-item-title {
+      font-family: var(--font-display); font-size: 0.82rem; font-weight: 700;
+      color: #fff; letter-spacing: 0.04em;
+    }
+    .marquee-item-text {
+      font-size: 0.78rem; color: rgba(255,255,255,0.72);
+    }
+
+    /* ── Shared section wrapper ── */
+    .section-wrap {
+      max-width: 1200px; margin: 0 auto; padding: 0 2rem;
+    }
+    @media (max-width: 640px) { .section-wrap { padding: 0 1.25rem; } }
+
+    /* ── POSITIONING STATEMENT ── */
+    #positioning-statement {
+      padding: 6rem 0;
+      background: var(--brand-panel);
+      border-top: 1px solid var(--brand-border);
+      border-bottom: 1px solid var(--brand-border);
+    }
+    .positioning-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center;
+    }
+    .positioning-copy .section-heading { font-size: clamp(1.6rem, 2.8vw, 2.2rem); margin-bottom: 1.25rem; }
+    .positioning-body p { color: var(--brand-fg-secondary); line-height: 1.75; margin-bottom: 1rem; font-size: 0.98rem; }
+    .positioning-body p:last-child { margin-bottom: 0; }
+    .positioning-image { border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-lg); aspect-ratio: 4/3; }
+    .positioning-image img { width: 100%; height: 100%; object-fit: cover; }
+    @media (max-width: 860px) {
+      .positioning-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .positioning-image { order: -1; aspect-ratio: 16/9; }
+    }
+
+    /* ── SEGMENTS ── */
+    #segments { padding: 6rem 0; }
+    .segments-header { text-align: center; margin-bottom: 3.5rem; }
+    .segments-header .section-heading { font-size: clamp(1.7rem, 3vw, 2.4rem); margin-bottom: 1rem; }
+    .segments-header .section-lede { margin: 0 auto; text-align: center; }
+    .segments-grid {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 1.75rem;
+    }
+    .segment-card {
+      background: var(--brand-panel); border-radius: var(--radius-lg);
+      overflow: hidden; border: 1px solid var(--brand-border);
+      display: flex; flex-direction: column;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .segment-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .segment-card-img { aspect-ratio: 4/3; overflow: hidden; }
+    .segment-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+    .segment-card:hover .segment-card-img img { transform: scale(1.04); }
+    .segment-card-body { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; gap: 0.75rem; }
+    .segment-card-title { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; color: var(--brand-fg); }
+    .segment-card-text { font-size: 0.9rem; color: var(--brand-fg-secondary); line-height: 1.68; flex: 1; }
+    .segment-card-cta { margin-top: 0.5rem; }
+    @media (max-width: 860px) { .segments-grid { grid-template-columns: 1fr; } }
+    @media (min-width: 640px) and (max-width: 860px) { .segments-grid { grid-template-columns: 1fr 1fr; } }
+
+    /* ── SEGMENT DETAIL (split-band pattern) ── */
+    .segment-detail-section { padding: 5rem 0; }
+    .segment-detail-section:nth-of-type(even) { background: var(--brand-panel); }
+    .split-band {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: stretch;
+    }
+    .split-band.reverse .split-image-col { order: 2; }
+    .split-band.reverse .split-content-col { order: 1; }
+    .split-image-col {
+      border-radius: var(--radius-lg); overflow: hidden;
+      box-shadow: var(--shadow-md); min-height: 360px;
+    }
+    .split-image-col img { width: 100%; height: 100%; object-fit: cover; }
+    .split-content-col { display: flex; flex-direction: column; justify-content: center; gap: 1.25rem; }
+    .split-content-col .section-heading { font-size: clamp(1.5rem, 2.5vw, 2rem); }
+    .split-content-col p { font-size: 0.96rem; color: var(--brand-fg-secondary); line-height: 1.75; }
+    @media (max-width: 860px) {
+      .split-band, .split-band.reverse { grid-template-columns: 1fr; }
+      .split-band.reverse .split-image-col { order: -1; }
+      .split-image-col { min-height: 240px; aspect-ratio: 16/9; }
+    }
+
+    /* ── MANUFACTURING CAPABILITY ── */
+    #manufacturing-capability {
+      padding: 6rem 0;
+      background: var(--brand-fg);
+      color: #fff;
+    }
+    .mfg-header { text-align: center; margin-bottom: 3.5rem; }
+    .mfg-header .section-kicker { color: #5ecece; }
+    .mfg-header .section-heading { font-size: clamp(1.7rem, 3vw, 2.4rem); color: #fff; margin-bottom: 1rem; }
+    .mfg-header .section-lede { color: rgba(255,255,255,0.72); margin: 0 auto; text-align: center; }
+    .mfg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: center; margin-bottom: 3.5rem; }
+    .mfg-image { border-radius: var(--radius-lg); overflow: hidden; box-shadow: 0 12px 50px rgba(0,0,0,0.3); aspect-ratio: 16/9; }
+    .mfg-image img { width: 100%; height: 100%; object-fit: cover; }
+    .mfg-copy p { font-size: 0.96rem; color: rgba(255,255,255,0.78); line-height: 1.78; margin-bottom: 1rem; }
+    .mfg-copy p:last-child { margin-bottom: 0; }
+    .mfg-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+    .mfg-stat {
+      background: rgba(255,255,255,0.07); border-radius: var(--radius);
+      padding: 1.5rem; border: 1px solid rgba(255,255,255,0.1);
+      text-align: center;
+    }
+    .mfg-stat-value { font-family: var(--font-display); font-size: 2rem; font-weight: 700; color: #5ecece; line-height: 1; margin-bottom: 0.4rem; }
+    .mfg-stat-label { font-size: 0.82rem; color: rgba(255,255,255,0.6); }
+    .mfg-cta { text-align: center; margin-top: 3rem; }
+    .mfg-cta .btn-primary { font-size: 1rem; padding: 0.85rem 2.25rem; }
+    @media (max-width: 860px) {
+      .mfg-grid { grid-template-columns: 1fr; }
+      .mfg-stats { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) { .mfg-stats { grid-template-columns: 1fr; } }
+
+    /* ── WHY SMK ── */
+    #why-smk { padding: 6rem 0; background: var(--brand-panel); }
+    .why-header { margin-bottom: 3.5rem; }
+    .why-header .section-heading { font-size: clamp(1.7rem, 3vw, 2.4rem); margin-bottom: 1rem; }
+    .why-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+    .why-image { border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-lg); aspect-ratio: 16/9; position: sticky; top: 100px; }
+    .why-image img { width: 100%; height: 100%; object-fit: cover; }
+    .why-grid { display: flex; flex-direction: column; gap: 1rem; }
+    .why-card {
+      background: var(--brand-bg); border-radius: var(--radius);
+      padding: 1.25rem 1.5rem; border: 1px solid var(--brand-border);
+      border-left: 3px solid var(--brand-accent);
+      transition: box-shadow var(--transition), transform var(--transition);
+    }
+    .why-card:hover { box-shadow: var(--shadow-md); transform: translateX(3px); }
+    .why-card-title { font-family: var(--font-display); font-weight: 700; font-size: 0.97rem; color: var(--brand-fg); margin-bottom: 0.4rem; }
+    .why-card-text { font-size: 0.875rem; color: var(--brand-fg-secondary); line-height: 1.65; }
+    .why-cta { margin-top: 2rem; }
+    @media (max-width: 900px) {
+      .why-layout { grid-template-columns: 1fr; }
+      .why-image { position: static; aspect-ratio: 16/9; }
+    }
+
+    /* ── PROJECT PROOF ── */
+    #project-proof { padding: 6rem 0; }
+    .proof-header { text-align: center; margin-bottom: 3.5rem; }
+    .proof-header .section-heading { font-size: clamp(1.7rem, 3vw, 2.4rem); margin-bottom: 1rem; }
+    .proof-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.75rem; }
+    .proof-card {
+      background: var(--brand-bg); border-radius: var(--radius-lg);
+      overflow: hidden; border: 1px solid var(--brand-border);
+      display: flex; flex-direction: column;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .proof-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .proof-card-img { aspect-ratio: 3/2; overflow: hidden; }
+    .proof-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+    .proof-card:hover .proof-card-img img { transform: scale(1.04); }
+    .proof-card-body { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; }
+    .proof-segment-tag {
+      display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--brand-accent); background: var(--brand-accent-muted);
+      padding: 0.25rem 0.6rem; border-radius: 40px; margin-bottom: 0.75rem;
+    }
+    .proof-card-title { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; color: var(--brand-fg); margin-bottom: 0.6rem; }
+    .proof-card-text { font-size: 0.875rem; color: var(--brand-fg-secondary); line-height: 1.65; flex: 1; margin-bottom: 1rem; }
+    .proof-cta { text-align: center; margin-top: 3rem; }
+    @media (max-width: 860px) { .proof-grid { grid-template-columns: 1fr; } }
+    @media (min-width: 640px) and (max-width: 860px) { .proof-grid { grid-template-columns: 1fr 1fr; } }
+
+    /* ── CERTIFICATIONS ── */
+    #certifications-trust {
+      padding: 5rem 0;
+      background: var(--brand-panel);
+      border-top: 1px solid var(--brand-border);
+    }
+    .cert-header { text-align: center; margin-bottom: 3rem; }
+    .cert-header .section-heading { font-size: clamp(1.5rem, 2.5vw, 2rem); margin-bottom: 0.75rem; }
+    .cert-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.75rem; }
+    .cert-card {
+      background: var(--brand-bg); border-radius: var(--radius-lg);
+      padding: 2rem 1.75rem; border: 1px solid var(--brand-border);
+      text-align: center; display: flex; flex-direction: column; align-items: center; gap: 1rem;
+      transition: box-shadow var(--transition), transform var(--transition);
+    }
+    .cert-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    .cert-icon {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: var(--brand-accent-muted);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; flex-shrink: 0;
+    }
+    .cert-card-img { width: 80px; height: 80px; border-radius: var(--radius); overflow: hidden; }
+    .cert-card-img img { width: 100%; height: 100%; object-fit: cover; }
+    .cert-card-title { font-family: var(--font-display); font-weight: 700; font-size: 1rem; color: var(--brand-fg); }
+    .cert-card-text { font-size: 0.875rem; color: var(--brand-fg-secondary); line-height: 1.65; }
+    @media (max-width: 740px) { .cert-grid { grid-template-columns: 1fr; } }
+    @media (min-width: 480px) and (max-width: 740px) { .cert-grid { grid-template-columns: 1fr 1fr; } }
+
+    /* ── ENQUIRY FORM ── */
+    #enquiry-form { padding: 6rem 0; }
+    .form-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+    .form-copy .section-heading { font-size: clamp(1.6rem, 2.8vw, 2.2rem); margin-bottom: 1.25rem; }
+    .form-copy p { font-size: 0.96rem; color: var(--brand-fg-secondary); line-height: 1.75; margin-bottom: 1rem; }
+    .form-copy p:last-child { margin-bottom: 0; }
+    .form-contact-details { margin-top: 2rem; display: flex; flex-direction: column; gap: 0.6rem; }
+    .form-contact-item { display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.9rem; color: var(--brand-fg-secondary); }
+    .form-contact-icon { color: var(--brand-accent); flex-shrink: 0; margin-top: 0.1rem; }
+    .contact-form {
+      background: var(--brand-panel); border-radius: var(--radius-lg);
+      padding: 2.5rem; border: 1px solid var(--brand-border);
+      display: flex; flex-direction: column; gap: 1.1rem;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-group label { font-size: 0.82rem; font-weight: 600; color: var(--brand-fg); }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 0.7rem 0.9rem;
+      background: var(--brand-bg); border: 1px solid var(--brand-border);
+      border-radius: var(--radius); font-family: var(--font-body); font-size: 0.9rem;
+      color: var(--brand-fg); transition: border-color var(--transition), box-shadow var(--transition);
+      width: 100%;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none; border-color: var(--brand-accent);
+      box-shadow: 0 0 0 3px rgba(2,97,97,0.1);
+    }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-submit { margin-top: 0.5rem; }
+    .form-submit .btn-primary { width: 100%; font-size: 1rem; padding: 0.9rem; }
+    .form-message {
+      padding: 0.85rem 1rem; border-radius: var(--radius);
+      font-size: 0.9rem; display: none;
+    }
+    .form-message.success { background: rgba(2,97,97,0.1); color: var(--brand-accent); border: 1px solid rgba(2,97,97,0.2); display: block; }
+    .form-message.error { background: rgba(220,50,50,0.08); color: #c0392b; border: 1px solid rgba(220,50,50,0.2); display: block; }
+    @media (max-width: 860px) { .form-layout { grid-template-columns: 1fr; gap: 2.5rem; } }
+    @media (max-width: 480px) { .form-row { grid-template-columns: 1fr; } .contact-form { padding: 1.5rem; } }
+
+    /* ── Divider ── */
+    .section-divider {
+      height: 1px; background: var(--brand-border);
+      max-width: 1200px; margin: 0 auto;
+    }
+
+    /* ── Reduced motion ── */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: -0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal, .reveal-left, .reveal-right { opacity: 1; transform: none; }
+      .stagger > * { opacity: 1; transform: none; }
+    }
+  </style>
+<style id="split-band-fix">.split-band{align-items:stretch}.split-image-col img{height:100%;object-fit:cover}</style>
+</head>
+<body>
+<nav id="nav">
+  <style>
+    #nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: var(--brand-bg, #ffffff);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+    }
+
+    #nav.scrolled {
+      border-color: rgba(2, 97, 97, 0.12);
+      box-shadow: 0 2px 24px rgba(2, 97, 97, 0.08);
+      background: var(--brand-bg, #ffffff);
+    }
+
+    #nav-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 1.5rem;
+    }
+
+    #nav-wordmark {
+      font-family: var(--font-display, 'Manrope', system-ui, sans-serif);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--brand-fg, #111111);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    #nav-wordmark span {
+      color: var(--brand-accent, #026161);
+    }
+
+    #nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      flex: 1;
+      justify-content: center;
+      flex-wrap: nowrap;
+    }
+
+    #nav-links li {
+      margin: 0;
+      padding: 0;
+    }
+
+    #nav-links a {
+      display: block;
+      padding: 0.35rem 0.6rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--brand-fg, #111111);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      position: relative;
+      transition: color 0.2s ease;
+      opacity: 0.8;
+    }
+
+    #nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0.6rem;
+      right: 0.6rem;
+      height: 2px;
+      background: var(--brand-accent, #026161);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.25s ease;
+      border-radius: 2px;
+    }
+
+    #nav-links a:hover {
+      color: var(--brand-accent, #026161);
+      opacity: 1;
+    }
+
+    #nav-links a:hover::after {
+      transform: scaleX(1);
+    }
+
+    #nav-links a.nav-active {
+      color: var(--brand-accent, #026161);
+      opacity: 1;
+    }
+
+    #nav-links a.nav-active::after {
+      transform: scaleX(1);
+    }
+
+    #nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.55rem 1.25rem;
+      background: var(--brand-accent, #026161);
+      color: #ffffff;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.2s ease, transform 0.15s ease;
+      letter-spacing: 0.01em;
+    }
+
+    #nav-cta:hover {
+      background: var(--brand-accent-2, #f07f00);
+      transform: translateY(-1px);
+    }
+
+    #nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 6px;
+      background: none;
+      border: none;
+      flex-shrink: 0;
+    }
+
+    #nav-hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--brand-fg, #111111);
+      border-radius: 2px;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    #nav-hamburger.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    #nav-hamburger.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    #nav-hamburger.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    #nav-mobile {
+      display: none;
+      position: fixed;
+      top: 68px;
+      left: 0;
+      right: 0;
+      background: var(--brand-bg, #ffffff);
+      border-bottom: 1px solid rgba(2, 97, 97, 0.12);
+      box-shadow: 0 8px 32px rgba(2, 97, 97, 0.1);
+      padding: 1rem 0 1.5rem;
+      z-index: 999;
+      max-height: calc(100vh - 68px);
+      overflow-y: auto;
+    }
+
+    #nav-mobile.open {
+      display: block;
+    }
+
+    #nav-mobile ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    #nav-mobile ul li a {
+      display: block;
+      padding: 0.75rem 2rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--brand-fg, #111111);
+      text-decoration: none;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+
+    #nav-mobile ul li a:hover,
+    #nav-mobile ul li a.nav-active {
+      color: var(--brand-accent, #026161);
+      background: rgba(2, 97, 97, 0.04);
+    }
+
+    #nav-mobile-cta {
+      display: block;
+      margin: 1rem 2rem 0;
+      padding: 0.7rem 1.25rem;
+      background: var(--brand-accent, #026161);
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-align: center;
+      text-decoration: none;
+      border-radius: 6px;
+      transition: background 0.2s ease;
+    }
+
+    #nav-mobile-cta:hover {
+      background: var(--brand-accent-2, #f07f00);
+    }
+
+    @media (max-width: 1100px) {
+      #nav-links {
+        gap: 0;
+      }
+
+      #nav-links a {
+        font-size: 0.73rem;
+        padding: 0.35rem 0.45rem;
+      }
+    }
+
+    @media (max-width: 900px) {
+      #nav-links,
+      #nav-cta {
+        display: none;
+      }
+
+      #nav-hamburger {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 480px) {
+      #nav-inner {
+        padding: 0 1.25rem;
+      }
+    }
+  </style>
+
+  <div id="nav-inner">
+    <a href="#" id="nav-wordmark">SMK <span>Interiors</span></a>
+
+    <ul id="nav-links">
+      <li><a href="#positioning-statement">About</a></li>
+      <li><a href="#segments">Capabilities</a></li>
+      <li><a href="#corporate-office">Office Interiors</a></li>
+      <li><a href="#hotel-ffe">Hotel FF&amp;E</a></li>
+      <li><a href="#hospital-interiors">Hospital Interiors</a></li>
+      <li><a href="#manufacturing-capability">Manufacturing</a></li>
+      <li><a href="#why-smk">Why SMK</a></li>
+      <li><a href="#project-proof">Projects</a></li>
+      <li><a href="#certifications-trust">Certifications</a></li>
+    </ul>
+
+    <a href="#enquiry-form" id="nav-cta">Contact Us</a>
+
+    <button id="nav-hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-mobile">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <div id="nav-mobile" role="dialog" aria-label="Mobile navigation">
+    <ul>
+      <li><a href="#positioning-statement">About</a></li>
+      <li><a href="#segments">Capabilities</a></li>
+      <li><a href="#corporate-office">Office Interiors</a></li>
+      <li><a href="#hotel-ffe">Hotel FF&amp;E</a></li>
+      <li><a href="#hospital-interiors">Hospital Interiors</a></li>
+      <li><a href="#manufacturing-capability">Manufacturing</a></li>
+      <li><a href="#why-smk">Why SMK</a></li>
+      <li><a href="#project-proof">Projects</a></li>
+      <li><a href="#certifications-trust">Certifications</a></li>
+      <li><a href="#enquiry-form">Contact</a></li>
+    </ul>
+    <a href="#enquiry-form" id="nav-mobile-cta">Get in Touch</a>
+  </div>
+
+  <script>
+    (function () {
+      try {
+        const nav = document.getElementById('nav');
+        const hamburger = document.getElementById('nav-hamburger');
+        const mobileMenu = document.getElementById('nav-mobile');
+
+        // Scroll state
+        window.addEventListener('scroll', function () {
+          if (window.scrollY > 20) {
+            nav.classList.add('scrolled');
+          } else {
+            nav.classList.remove('scrolled');
+          }
+        }, { passive: true });
+
+        // Hamburger toggle
+        if (hamburger && mobileMenu) {
+          hamburger.addEventListener('click', function () {
+            const isOpen = hamburger.classList.toggle('open');
+            if (isOpen) {
+              mobileMenu.classList.add('open');
+              hamburger.setAttribute('aria-expanded', 'true');
+            } else {
+              mobileMenu.classList.remove('open');
+              hamburger.setAttribute('aria-expanded', 'false');
+            }
+          });
+
+          // Close mobile menu on link click
+          mobileMenu.querySelectorAll('a').forEach(function (link) {
+            link.addEventListener('click', function () {
+              mobileMenu.classList.remove('open');
+              hamburger.classList.remove('open');
+              hamburger.setAttribute('aria-expanded', 'false');
+            });
+          });
+        }
+
+        // Smooth scroll for all nav anchor links
+        document.querySelectorAll('#nav a[href^="#"], #nav-mobile a[href^="#"]').forEach(function (link) {
+          link.addEventListener('click', function (e) {
+            const targetId = link.getAttribute('href').slice(1);
+            if (!targetId) return;
+            const target = document.getElementById(targetId);
+            if (target) {
+              e.preventDefault();
+              const offset = 80;
+              const top = target.getBoundingClientRect().top + window.scrollY - offset;
+              window.scrollTo({ top: top, behavior: 'smooth' });
+            }
+          });
+        });
+
+        // Active state via IntersectionObserver
+        var allNavLinks = document.querySelectorAll('#nav-links a, #nav-mobile a');
+        var sectionIds = [];
+        allNavLinks.forEach(function (link) {
+          var href = link.getAttribute('href');
+          if (href && href.startsWith('#') && href.length > 1) {
+            var id = href.slice(1);
+            if (!sectionIds.includes(id)) sectionIds.push(id);
+          }
+        });
+
+        var activeSectionId = null;
+
+        function setActive(id) {
+          if (id === activeSectionId) return;
+          activeSectionId = id;
+          allNavLinks.forEach(function (link) {
+            var href = link.getAttribute('href');
+            if (href === '#' + id) {
+              link.classList.add('nav-active');
+            } else {
+              link.classList.remove('nav-active');
+            }
+          });
+        }
+
+        if ('IntersectionObserver' in window) {
+          var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                setActive(entry.target.id);
+              }
+            });
+          }, { rootMargin: '-20% 0px -60% 0px', threshold: 0 });
+
+          sectionIds.forEach(function (id) {
+            var el = document.getElementById(id);
+            if (el) observer.observe(el);
+          });
+        }
+      } catch (e) {}
+    })();
+  </script>
+</nav>
+<a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- SHARED HEADER INJECTED HERE -->
+
+  <main id="main" tabindex="-1">
+
+    <!-- ══════════════════════ HERO ══════════════════════ -->
+    <section class="page-hero" id="hero" aria-label="Hero">
+      <div class="page-hero-bg" role="img" aria-label="Premium corporate office interior"></div>
+      <div class="page-hero-scrim" aria-hidden="true"></div>
+      <div class="page-hero-content">
+        <div class="page-hero-inner">
+          <p class="page-hero-kicker">Commercial Interiors &amp; Modular Furniture Manufacturing</p>
+          <h1>One Partner. From <em>Design</em> Through Handover.</h1>
+          <p>SMK Modulars LLP is a premium commercial project execution partner combining turnkey interior fit-out with in-house modular furniture manufacturing. Corporate offices, branded hotels and large hospitals engage us when they need a single coordinated partner, not a chain of disconnected contractors.</p>
+          <div class="page-hero-actions">
+            <a href="#enquiry-form" class="btn-primary">Request a Project Consultation</a>
+            <a href="#enquiry-form" class="btn-secondary">Get a Project Quote</a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-scroll-cue" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        <span>Scroll</span>
+      </div>
+    </section>
+
+    <!-- ══════════════════════ TRUST BAR / MARQUEE ══════════════════════ -->
+    <div class="trust-bar" id="trust-bar" aria-label="Key credentials">
+      <div class="marquee-track" aria-hidden="true">
+        <!-- First set -->
+        <div class="marquee-item">
+          <span class="marquee-item-icon">🏆</span>
+          <span class="marquee-item-title">25+ Years</span>
+          <span class="marquee-item-text">Industry experience in commercial interior and furniture projects</span>
+        </div>
+        <div class="marquee-item">
+          <span class="marquee-item-icon">✓</span>
+          <span class="marquee-item-title">ISO 9001:2015</span>
+          <span class="marquee-item-text">Certified quality management system</span>
+        </div>
+        <div class="marquee-item">
+          <span class="marquee-item-icon">⚙</span>
+          <span class="marquee-item-title">HOMAG CNC Technology</span>
+          <span class="marquee-item-text">In-house precision manufacturing facility</span>
+        </div>
+        <div class="marquee-item">
+          <span class="marquee-item-icon">🇮🇳</span>
+          <span class="marquee-item-title">Pan-India Execution</span>
+          <span class="marquee-item-text">Project delivery capability across India</span>
+        </div>
+        <div class="marquee-item">
+          <span class="marquee-item-icon">🌐</span>
+          <span class="marquee-item-title">International Export</span>
+          <span class="marquee-item-text">Hotel FF&amp;E supplied to international markets including the USA</span>
+        </div>
+        <!-- Duplicate set for seamless loop -->
+        <div class="marquee-item">
+          <span class="marquee-item-icon">🏆</span>
+          <span class="marquee-item-title">25+ Years</span>
+          <span class="marquee-item-text">Industry experience in commercial interior and furniture projects</span>
+        </div>
+        <div class="marquee-item">
+          <span class="marquee-item-icon">✓</span>
+          <span class="marquee-item-title">ISO 9001:2015</span>
+          <span class="marquee-item-text">Certified quality management system</span>
+        </div>
+        <div class="marquee-item">
+          <span class="marquee-item-icon">⚙</span>
+          <span class="marquee-item-title">HOMAG CNC Technology</span>
+          <span class="marquee-item-text">In-house precision manufacturing facility</span>
+        </div>
+        <div class="marquee-item">
+          <span class="marquee-item-icon">🇮🇳</span>
+          <span class="marquee-item-title">Pan-India Execution</span>
+          <span class="marquee-item-text">Project delivery capability across India</span>
+        </div>
+        <div class="marquee-item">
+          <span class="marquee-item-icon">🌐</span>
+          <span class="marquee-item-title">International Export</span>
+          <span class="marquee-item-text">Hotel FF&amp;E supplied to international markets including the USA</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════ POSITIONING STATEMENT ══════════════════════ -->
+    <section id="positioning-statement" aria-labelledby="pos-heading">
+      <div class="section-wrap">
+        <div class="positioning-grid">
+          <div class="positioning-copy reveal-left">
+            <span class="section-kicker">About SMK Modulars</span>
+            <h2 class="section-heading" id="pos-heading">A Single Coordinated Partner for Complex Commercial Projects</h2>
+          </div>
+          <div class="positioning-image reveal-right">
+            <img src="assets/single-partner-coordination.jpg" alt="Commercial interior project showing coordinated manufacturing and site installation under one project team" loading="lazy">
+          </div>
+        </div>
+        <div class="positioning-body reveal" style="margin-top: 2.5rem; max-width: 82ch;">
+          <p>Most large commercial interior projects involve multiple contractors: an interior fit-out team, a furniture manufacturer, a logistics partner, each working to their own schedule and their own standards. The result is coordination gaps, finish inconsistencies and timelines that drift as parties wait on one another.</p>
+          <p>SMK Modulars was built to remove that friction. We combine turnkey interior execution with factory-controlled furniture manufacturing under a single project team. Design, production planning, site scheduling and installation are coordinated together from the outset, so the office fit-out, the hotel guestroom furniture and the hospital casework all arrive on time, dimensionally accurate and finished to specification.</p>
+          <p>We are not a furniture catalogue. We are not a sub-contractor. We are a commercially focused project partner operating across corporate offices, branded hotels and large healthcare facilities, with the manufacturing infrastructure and project management depth to deliver at scale.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════ SEGMENTS ══════════════════════ -->
+    <section id="segments" aria-labelledby="seg-heading">
+      <div class="section-wrap">
+        <div class="segments-header reveal">
+          <span class="section-kicker">Capabilities</span>
+          <h2 class="section-heading" id="seg-heading">Three Sectors. One Execution Standard.</h2>
+          <p class="section-lede">SMK Modulars works across three high-value commercial segments. Each has its own spatial logic, specification requirements and stakeholder expectations. Our team understands the distinctions.</p>
+        </div>
+        <div class="segments-grid stagger">
+          <div class="segment-card">
+            <div class="segment-card-img">
+              <img src="assets/segment-corporate-office.jpg" alt="Corporate office interior segment showing workstations, executive cabin and meeting room" loading="lazy">
+            </div>
+            <div class="segment-card-body">
+              <h3 class="segment-card-title">Corporate Office Interiors</h3>
+              <p class="segment-card-text">Turnkey office fit-outs covering space planning, workstations, executive cabins, meeting rooms, reception areas, partitions, storage and breakout spaces. Designed to maximise usable floor area, improve circulation and eliminate the vendor fragmentation that delays corporate projects.</p>
+              <div class="segment-card-cta"><a href="#corporate-office" class="btn-ghost">Learn more</a></div>
+            </div>
+          </div>
+          <div class="segment-card">
+            <div class="segment-card-img">
+              <img src="assets/segment-hotel-ffe.jpg" alt="Hotel FF&E segment showing branded guestroom furniture at scale" loading="lazy">
+            </div>
+            <div class="segment-card-body">
+              <h3 class="segment-card-title">Hotel FF&amp;E</h3>
+              <p class="segment-card-text">Factory-manufactured guestroom casegoods, bedside units, desks, wardrobes, luggage benches and hospitality storage built to brand specifications. Supply capability covers domestic Indian hotel projects and international export, including completed work in the USA.</p>
+              <div class="segment-card-cta"><a href="#hotel-ffe" class="btn-ghost">Learn more</a></div>
+            </div>
+          </div>
+          <div class="segment-card">
+            <div class="segment-card-img">
+              <img src="assets/segment-hospital-interiors.jpg" alt="Hospital interiors segment showing waiting area, reception casework and consultation areas" loading="lazy">
+            </div>
+            <div class="segment-card-body">
+              <h3 class="segment-card-title">Hospital Interiors and Furniture</h3>
+              <p class="segment-card-text">Interior fit-out and custom casework for nursing stations, reception and waiting areas, consultation rooms, administrative areas and staff zones. Every element is designed around clinical workflow, storage accessibility and the durability requirements of a healthcare environment.</p>
+              <div class="segment-card-cta"><a href="#hospital-interiors" class="btn-ghost">Learn more</a></div>
+            </div>
+          </div>
+        </div>
+        <div class="reveal" style="text-align:center; margin-top: 2.5rem;">
+          <a href="#enquiry-form" class="btn-primary">Explore Our Capabilities</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ══════════════════════ CORPORATE OFFICE DETAIL ══════════════════════ -->
+    <section id="corporate-office" class="segment-detail-section" aria-labelledby="corp-heading">
+      <div class="section-wrap">
+        <div class="split-band">
+          <div class="split-image-col reveal-left">
+            <img src="assets/corporate-office-fitout.jpg" alt="Complete corporate office fit-out showing workstations, partitions, and reception area" loading="lazy">
+          </div>
+          <div class="split-content-col reveal-right">
+            <span class="section-kicker">Office Interiors</span>
+            <h2 class="section-heading" id="corp-heading">Corporate Office Interiors</h2>
+            <p>A poorly planned office costs money every working day. Wasted floor space, congested circulation routes, insufficient storage and collaboration areas that nobody actually uses are not aesthetic problems. They are productivity and operational problems that emerge when interior planning and furniture specification are handled as separate exercises by separate parties.</p>
+            <p>SMK Modulars delivers complete turnkey office fit-outs with space planning integrated into the brief from day one. Our scope covers the full range of corporate interior elements: workstations and open-plan layouts, executive cabins, meeting and conference rooms, reception areas, office storage systems, partitions and breakout spaces.</p>
+            <p>Because our furniture is manufactured in-house, the workstation dimensions, the cabin joinery, the conference table specification and the storage units are all produced to the same tolerances, in the same facility, on a schedule aligned to the site programme.</p>
+            <a href="#enquiry-form" class="btn-primary">Discuss Your Office Project</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════ HOTEL FF&E DETAIL ══════════════════════ -->
+    <section id="hotel-ffe" class="segment-detail-section" aria-labelledby="hotel-heading">
+      <div class="section-wrap">
+        <div class="split-band reverse">
+          <div class="split-image-col reveal-right">
+            <img src="assets/hotel-guestroom-casegoods.jpg" alt="Hotel guestroom featuring factory-manufactured casegoods including bedside unit, desk and wardrobe" loading="lazy">
+          </div>
+          <div class="split-content-col reveal-left">
+            <span class="section-kicker">Hotel FF&amp;E</span>
+            <h2 class="section-heading" id="hotel-heading">Hotel FF&amp;E Manufacturing and Supply</h2>
+            <p>Branded hotels operate to precise dimensional and finish specifications. A guestroom casegood that arrives with the wrong laminate, an incorrect reveal or a dimension that conflicts with the room layout creates rework that costs time and money at the worst possible point in a project.</p>
+            <p>SMK Modulars manufactures hotel FF&amp;E in-house using HOMAG CNC equipment, giving us factory-level control over dimensions, finishes and component repeatability across large order quantities. Our scope includes guestroom casegoods, bedside units, desks and work areas, wardrobes, luggage benches, hospitality storage and custom furniture built to brand-standard specifications.</p>
+            <p>We have completed hotel FF&amp;E projects for Hampton Inn USA, an 81-room international project demonstrating our ability to manufacture, pack and export at scale to meet branded hotel requirements. In the Indian domestic market, we have supplied FF&amp;E for Holiday Inn Express Bangalore, an IHG branded property.</p>
+            <a href="#enquiry-form" class="btn-primary">Get a Hotel FF&amp;E Quote</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════ HOSPITAL INTERIORS DETAIL ══════════════════════ -->
+    <section id="hospital-interiors" class="segment-detail-section" aria-labelledby="hosp-heading">
+      <div class="section-wrap">
+        <div class="split-band">
+          <div class="split-image-col reveal-left">
+            <img src="assets/hospital-nursing-station.jpg" alt="Hospital nursing station with custom-built casework and clinical storage solutions" loading="lazy">
+          </div>
+          <div class="split-content-col reveal-right">
+            <span class="section-kicker">Hospital Interiors</span>
+            <h2 class="section-heading" id="hosp-heading">Hospital Interiors and Furniture</h2>
+            <p>Healthcare environments place demands on furniture and interiors that standard commercial products are not built to meet. Nursing stations require storage configurations matched to clinical workflows. Waiting areas require durable, cleanable surfaces and layouts that work under sustained daily use. Casework in administrative and consultation areas needs to be dimensionally consistent, properly finished and installed to a schedule that does not disrupt an active facility.</p>
+            <p>SMK Modulars combines interior fit-out with custom-built hospital casework and furniture manufactured in our own facility. Our scope covers nursing station furniture and storage, reception and waiting areas, administrative areas, consultation rooms and staff zones. Our work is focused on the built environment: the interior fit-out, the joinery, the casework and the furniture that supports the people who work in and use healthcare facilities.</p>
+            <p>We have completed hospital interiors and furniture work for Zydus Hospital, a named large healthcare facility.</p>
+            <a href="#enquiry-form" class="btn-primary">Discuss Your Hospital Project</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════ MANUFACTURING CAPABILITY ══════════════════════ -->
+    <section id="manufacturing-capability" aria-labelledby="mfg-heading">
+      <div class="section-wrap">
+        <div class="mfg-header reveal">
+          <span class="section-kicker">Manufacturing</span>
+          <h2 class="section-heading" id="mfg-heading">In-House Manufacturing. Factory Precision. Site-Ready Components.</h2>
+          <p class="section-lede">Our CNC facility in Vadodara, Gujarat delivers dimensional accuracy and finish consistency that site-based assembly cannot match.</p>
+        </div>
+        <div class="mfg-grid">
+          <div class="mfg-image reveal-left">
+            <img src="assets/homag-cnc-manufacturing.jpg" alt="In-house CNC manufacturing facility with HOMAG equipment producing precision furniture components" loading="lazy">
+          </div>
+          <div class="mfg-copy reveal-right">
+            <p>SMK Modulars operates its own CNC manufacturing facility in Vadodara, Gujarat, equipped with HOMAG technology. HOMAG is a globally recognised name in woodworking and panel processing equipment, and our investment in this infrastructure is a direct reflection of the output quality and dimensional precision our clients require.</p>
+            <p>Every furniture component produced in our facility is factory-finished before it leaves Vadodara. Edges are sealed, surfaces are finished and each component is built to be ready-to-assemble on site. This approach eliminates the finishing inconsistencies that arise when joinery work is completed in uncontrolled site conditions, and it significantly reduces the time required for installation once components arrive at the project location.</p>
+            <p>Beyond the quality dimension, in-house manufacturing gives us direct control over production scheduling. When the same organisation is managing the interior programme and producing the furniture, production timelines can be planned alongside site activities from the start of a project rather than added reactively. Fewer delays, fewer instances of rework, and a more predictable handover date.</p>
+          </div>
+        </div>
+        <div class="mfg-stats stagger">
+          <div class="mfg-stat">
+            <div class="mfg-stat-value">25+</div>
+            <div class="mfg-stat-label">Years of industry experience</div>
+          </div>
+          <div class="mfg-stat">
+            <div class="mfg-stat-value">ISO</div>
+            <div class="mfg-stat-label">9001:2015 certified quality management</div>
+          </div>
+          <div class="mfg-stat">
+            <div class="mfg-stat-value">Pan-India</div>
+            <div class="mfg-stat-label">Delivery and installation capability</div>
+          </div>
+        </div>
+        <div class="mfg-cta reveal">
+          <a href="#enquiry-form" class="btn-primary">Explore Our Capabilities</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════ WHY SMK ══════════════════════ -->
+    <section id="why-smk" aria-labelledby="why-heading">
+      <div class="section-wrap">
+        <div class="why-header reveal">
+          <span class="section-kicker">Why SMK Modulars</span>
+          <h2 class="section-heading" id="why-heading">What Makes SMK Modulars Different</h2>
+          <p class="section-lede">For project managers, procurement teams and architects evaluating commercial interior and furniture partners, these are the capabilities and credentials that distinguish SMK Modulars from single-service contractors and catalogue suppliers.</p>
+        </div>
+        <div class="why-layout">
+          <div class="why-image reveal-left">
+            <img src="assets/why-smk-differentiators.jpg" alt="SMK Modulars manufacturing facility alongside completed commercial interior representing single-partner delivery" loading="lazy">
+          </div>
+          <div class="why-grid stagger">
+            <div class="why-card">
+              <div class="why-card-title">Single Coordinated Partner</div>
+              <div class="why-card-text">Interior execution and furniture manufacturing are managed by one team under one contract. Coordination gaps between contractors are eliminated because there is only one party responsible from design through handover.</div>
+            </div>
+            <div class="why-card">
+              <div class="why-card-title">In-House HOMAG CNC Facility</div>
+              <div class="why-card-text">Our manufacturing plant in Vadodara, Gujarat uses HOMAG CNC equipment to produce precision furniture components. Factory-controlled production means consistent dimensions, consistent finishes and consistent quality across every unit in an order.</div>
+            </div>
+            <div class="why-card">
+              <div class="why-card-title">ISO 9001:2015 Certified</div>
+              <div class="why-card-text">Our quality management system is independently certified to ISO 9001:2015, giving procurement teams a verified framework for assessing our process rigour and output standards.</div>
+            </div>
+            <div class="why-card">
+              <div class="why-card-title">25+ Years of Industry Experience</div>
+              <div class="why-card-text">Over two decades of commercial interior and furniture project experience across corporate, hospitality and healthcare segments, translating into a project team that understands the specific demands of each sector.</div>
+            </div>
+            <div class="why-card">
+              <div class="why-card-title">Pan-India Execution</div>
+              <div class="why-card-text">We execute projects across India, with manufacturing based in Vadodara, Gujarat and project management capability deployed to sites nationally.</div>
+            </div>
+            <div class="why-card">
+              <div class="why-card-title">International Export Capability</div>
+              <div class="why-card-text">We have manufactured and exported hotel FF&amp;E to international markets, including an 81-room Hampton Inn project in the USA, demonstrating the ability to meet branded hotel specifications and international logistics requirements.</div>
+            </div>
+            <div class="why-card">
+              <div class="why-card-title">Factory-Controlled Quality and Repeatability</div>
+              <div class="why-card-text">Components are manufactured in a controlled factory environment rather than assembled on site. This gives greater control over finish quality, dimensional accuracy and repeatability, particularly important for large-quantity hotel and hospital orders.</div>
+            </div>
+            <div class="why-cta">
+              <a href="#enquiry-form" class="btn-primary">Request a Project Consultation</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════ PROJECT PROOF ══════════════════════ -->
+    <section id="project-proof" aria-labelledby="proof-heading">
+      <div class="section-wrap">
+        <div class="proof-header reveal">
+          <span class="section-kicker">Projects</span>
+          <h2 class="section-heading" id="proof-heading">Selected Project References</h2>
+          <p class="section-lede">The following projects represent SMK Modulars' work across our three core segments. Full project details, specifications and scope summaries are available on enquiry.</p>
+        </div>
+        <div class="proof-grid stagger">
+          <div class="proof-card">
+            <div class="proof-card-img">
+              <img src="assets/hampton-inn-usa-project.jpg" alt="Hampton Inn USA guestroom showing manufactured FF&E casegoods and branded hotel furniture" loading="lazy">
+            </div>
+            <div class="proof-card-body">
+              <span class="proof-segment-tag">Hotel FF&amp;E</span>
+              <h3 class="proof-card-title">Hampton Inn USA</h3>
+              <p class="proof-card-text">An 81-room international hotel furniture project completed for a Hampton Inn property in the USA. Scope covered guestroom casegoods and branded FF&amp;E manufactured in our Vadodara facility and exported to specification. This project demonstrates our international export capability and our ability to manufacture at scale to meet branded hotel standards.</p>
+              <a href="#enquiry-form" class="btn-ghost">Request project detail</a>
+            </div>
+          </div>
+          <div class="proof-card">
+            <div class="proof-card-img">
+              <img src="assets/holiday-inn-express-bangalore.jpg" alt="Holiday Inn Express Bangalore showing branded hotel furniture and fit-out" loading="lazy">
+            </div>
+            <div class="proof-card-body">
+              <span class="proof-segment-tag">Hotel FF&amp;E</span>
+              <h3 class="proof-card-title">Holiday Inn Express Bangalore</h3>
+              <p class="proof-card-text">A branded IHG hotel FF&amp;E project completed in the Indian domestic market. Scope covered hotel furniture manufactured and supplied to the property's brand specifications.</p>
+              <a href="#enquiry-form" class="btn-ghost">Request project detail</a>
+            </div>
+          </div>
+          <div class="proof-card">
+            <div class="proof-card-img">
+              <img src="assets/zydus-hospital-interiors.jpg" alt="Zydus Hospital interior showing reception area, waiting room furniture and custom casework" loading="lazy">
+            </div>
+            <div class="proof-card-body">
+              <span class="proof-segment-tag">Hospital Interiors</span>
+              <h3 class="proof-card-title">Zydus Hospital</h3>
+              <p class="proof-card-text">Interior fit-out and custom furniture completed for Zydus Hospital, a named large healthcare facility. Scope covered hospital casework, nursing station furniture, reception and waiting areas and associated interior works.</p>
+              <a href="#enquiry-form" class="btn-ghost">Request project detail</a>
+            </div>
+          </div>
+        </div>
+        <div class="proof-cta reveal">
+          <a href="#enquiry-form" class="btn-primary">Discuss Your Project</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════ CERTIFICATIONS ══════════════════════ -->
+    <section id="certifications-trust" aria-labelledby="cert-heading">
+      <div class="section-wrap">
+        <div class="cert-header reveal">
+          <span class="section-kicker">Certifications</span>
+          <h2 class="section-heading" id="cert-heading">Credentials and Technical Standards</h2>
+          <p class="section-lede">For procurement teams and decision-makers conducting due diligence, the following credentials provide a verified basis for evaluating SMK Modulars as a project partner.</p>
+        </div>
+        <div class="cert-grid stagger">
+          <div class="cert-card">
+            <div class="cert-icon" aria-hidden="true">✓</div>
+            <div class="cert-card-img">
+              <img src="assets/iso-certification-quality.jpg" alt="Quality control process in SMK Modulars manufacturing facility" loading="lazy">
+            </div>
+            <div class="cert-card-title">ISO 9001:2015 Certified</div>
+            <p class="cert-card-text">Our quality management system is independently certified to ISO 9001:2015. This covers our manufacturing processes, project management procedures and quality control checkpoints, providing clients with an externally verified assurance of process consistency.</p>
+          </div>
+          <div class="cert-card">
+            <div class="cert-icon" aria-hidden="true">⚙</div>
+            <div class="cert-card-title">HOMAG CNC Manufacturing Technology</div>
+            <p class="cert-card-text">Our in-house facility operates HOMAG equipment, a globally recognised standard in precision panel processing and furniture manufacturing. The investment in HOMAG technology directly supports the dimensional accuracy, finish quality and production repeatability our clients require.</p>
+          </div>
+          <div class="cert-card">
+            <div class="cert-icon" aria-hidden="true">🏆</div>
+            <div class="cert-card-title">25+ Years of Industry Experience</div>
+            <p class="cert-card-text">More than two decades of delivered commercial interior and furniture projects across corporate offices, branded international and domestic hotels, and large healthcare facilities. Experience that spans manufacturing, project management and on-site execution.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════ ENQUIRY FORM ══════════════════════ -->
+    <section id="enquiry-form" aria-labelledby="form-heading">
+      <div class="section-wrap">
+        <div class="form-layout">
+          <div class="form-copy reveal-left">
+            <span class="section-kicker">Contact</span>
+            <h2 class="section-heading" id="form-heading">Start Your Project Conversation</h2>
+            <p>Whether you are at brief stage, in active procurement or evaluating partners for a future programme, our project team is ready to discuss your requirements. Submit your details and a member of the SMK Modulars team will respond directly.</p>
+            <p>We work with corporate decision-makers, facility managers, project managers, procurement teams, architects, consultants, hotel developers, hospitality contractors and hospital project teams. The more detail you can share about your project, the more useful our initial response will be.</p>
+            <div class="form-contact-details">
+              <div class="form-contact-item">
+                <span class="form-contact-icon" aria-hidden="true">✉</span>
+                <a href="mailto:bhagyashri.a@bestmodularfurniture.com">bhagyashri.a@bestmodularfurniture.com</a>
+              </div>
+              <div class="form-contact-item">
+                <span class="form-contact-icon" aria-hidden="true">📍</span>
+                <span>Vadodara, Gujarat, India</span>
+              </div>
+            </div>
+          </div>
+          <div class="reveal-right">
+            <form class="contact-form" id="contact-form-main" novalidate aria-label="Project enquiry form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="cf-name-main">Full Name <span aria-hidden="true">*</span></label>
+                  <input type="text" id="cf-name-main" name="name" required autocomplete="name" placeholder="Your full name">
+                </div>
+                <div class="form-group">
+                  <label for="cf-email-main">Email <span aria-hidden="true">*</span></label>
+                  <input type="email" id="cf-email-main" name="email" required autocomplete="email" placeholder="your@email.com">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="cf-phone-main">Phone</label>
+                  <input type="tel" id="cf-phone-main" name="phone" autocomplete="tel" placeholder="+91 ...">
+                </div>
+                <div class="form-group">
+                  <label for="cf-company-main">Company <span aria-hidden="true">*</span></label>
+                  <input type="text" id="cf-company-main" name="company" required autocomplete="organization" placeholder="Company name">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="cf-segment-main">Segment of Interest</label>
+                <select id="cf-segment-main" name="segment">
+                  <option value="">Select a segment...</option>
+                  <option value="corporate">Corporate Office Interiors</option>
+                  <option value="hotel">Hotel FF&amp;E</option>
+                  <option value="hospital">Hospital Interiors and Furniture</option>
+                  <option value="general">General Enquiry</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="cf-message-main">Project Description</label>
+                <textarea id="cf-message-main" name="message" rows="4" placeholder="Brief description of your project scope, scale and requirements..."></textarea>
+              </div>
+              <div class="form-submit">
+                <button type="submit" class="btn-primary">Get a Project Quote</button>
+              </div>
+              <div class="form-message" id="cf-msg-main" role="alert" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHARED FOOTER INJECTED HERE -->
+
+  </main>
+
+  <script>
+    /* ── Nav scroll state ── */
+    try {
+      const navEl = document.getElementById('nav');
+      if (navEl) {
+        const onNavScroll = () => {
+          navEl.classList.toggle('scrolled', window.scrollY > 12);
+        };
+        window.addEventListener('scroll', onNavScroll, { passive: true });
+        onNavScroll();
+      }
+    } catch(e) {}
+
+    /* ── Mobile nav toggle ── */
+    try {
+      const burger = document.getElementById('nav-burger');
+      const mobileNav = document.getElementById('nav-mobile');
+      if (burger && mobileNav) {
+        burger.addEventListener('click', () => {
+          const open = mobileNav.classList.toggle('open');
+          burger.setAttribute('aria-expanded', open);
+          document.body.style.overflow = open ? 'hidden' : '';
+        });
+        mobileNav.querySelectorAll('a').forEach(a => {
+          a.addEventListener('click', () => {
+            mobileNav.classList.remove('open');
+            burger.setAttribute('aria-expanded', 'false');
+            document.body.style.overflow = '';
+          });
+        });
+      }
+    } catch(e) {}
+
+    /* ── Intersection observer for reveals ── */
+    try {
+      const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+      const staggerEls = document.querySelectorAll('.stagger');
+
+      const revealObs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            revealObs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      revealEls.forEach(el => revealObs.observe(el));
+
+      const staggerObs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            setTimeout(() => { entry.target.classList.add('done'); }, 800);
+            staggerObs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      staggerEls.forEach(el => staggerObs.observe(el));
+    } catch(e) {}
+
+    /* ── Reduced motion: show all immediately ── */
+    try {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .stagger').forEach(el => el.classList.add('in', 'done'));
+      }
+    } catch(e) {}
+
+    /* ── Active nav link ── */
+    try {
+      document.querySelectorAll('#nav a').forEach(a => {
+        if (a.getAttribute('href') === '/' || a.getAttribute('href') === window.location.pathname) {
+          a.classList.add('active');
+        }
+      });
+    } catch(e) {}
+  </script>
+
+  <!-- CONTACT FORM SCRIPT — isolated per OPERATING MODE -->
+  <script>
+    (function() {
+      const PROJECT_ID = "smk-modulars-llp";
+
+      function setupForm(formId, msgId) {
+        try {
+          var form = document.getElementById(formId);
+          var msgEl = document.getElementById(msgId);
+          if (!form || !msgEl) return;
+
+          form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            var name = (form.querySelector('[name="name"]') || {}).value || '';
+            var email = (form.querySelector('[name="email"]') || {}).value || '';
+            var phone = (form.querySelector('[name="phone"]') || {}).value || '';
+            var company = (form.querySelector('[name="company"]') || {}).value || '';
+            var segment = (form.querySelector('[name="segment"]') || {}).value || '';
+            var message = (form.querySelector('[name="message"]') || {}).value || '';
+
+            if (!name || !email) {
+              msgEl.className = 'form-message error';
+              msgEl.textContent = 'Please fill in your name and email before submitting.';
+              return;
+            }
+
+            var btn = form.querySelector('[type="submit"]');
+            if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
+            msgEl.className = 'form-message';
+            msgEl.textContent = '';
+
+            fetch('https://studio.b2botix.ai/api/leads', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                projectId: PROJECT_ID,
+                name: name,
+                email: email,
+                phone: phone,
+                company: company,
+                message: (segment ? 'Segment: ' + segment + '\n' : '') + message
+              })
+            })
+            .then(function(res) {
+              return res.json().then(function(data) { return { ok: res.ok, data: data }; });
+            })
+            .then(function(result) {
+              if (result.ok) {
+                msgEl.className = 'form-message success';
+                msgEl.textContent = 'Thank you. A member of the SMK Modulars team will be in touch directly.';
+                form.reset();
+              } else {
+                msgEl.className = 'form-message error';
+                msgEl.textContent = (result.data && result.data.error) ? result.data.error : 'Something went wrong. Please email us directly at bhagyashri.a@bestmodularfurniture.com';
+              }
+            })
+            .catch(function() {
+              msgEl.className = 'form-message error';
+              msgEl.textContent = 'Unable to send. Please email us directly at bhagyashri.a@bestmodularfurniture.com';
+            })
+            .finally(function() {
+              if (btn) { btn.disabled = false; btn.textContent = 'Get a Project Quote'; }
+            });
+          });
+        } catch(err) {}
+      }
+
+      setupForm('contact-form-main', 'cf-msg-main');
+    })();
+  </script><footer id="footer">
+  <style>
+    #footer {
+      background: #0a1a1a;
+      color: rgba(255, 255, 255, 0.75);
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      padding: 4rem 0 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--brand-accent, #026161), var(--brand-accent-2, #f07f00), var(--brand-accent, #026161));
+    }
+
+    #footer-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    #footer-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    #footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    #footer-wordmark {
+      font-family: var(--font-display, 'Manrope', system-ui, sans-serif);
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #ffffff;
+      text-decoration: none;
+      letter-spacing: -0.01em;
+      line-height: 1;
+    }
+
+    #footer-wordmark span {
+      color: var(--brand-accent, #026161);
+    }
+
+    #footer-tagline {
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.55);
+      max-width: 28ch;
+      margin: 0;
+    }
+
+    #footer-contact-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-top: 0.5rem;
+    }
+
+    .footer-contact-line {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      font-size: 0.83rem;
+      color: rgba(255, 255, 255, 0.6);
+      line-height: 1.5;
+    }
+
+    .footer-contact-line svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+      opacity: 0.7;
+    }
+
+    .footer-contact-line a {
+      color: rgba(255, 255, 255, 0.6);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .footer-contact-line a:hover {
+      color: var(--brand-accent, #026161);
+    }
+
+    .footer-col-title {
+      font-family: var(--font-display, 'Manrope', system-ui, sans-serif);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.35);
+      margin: 0 0 1.1rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .footer-links a {
+      font-size: 0.86rem;
+      color: rgba(255, 255, 255, 0.6);
+      text-decoration: none;
+      transition: color 0.2s ease;
+      line-height: 1.4;
+    }
+
+    .footer-links a:hover {
+      color: #ffffff;
+    }
+
+    #footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.4rem 0;
+      gap: 1rem;
+    }
+
+    #footer-copy {
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.3);
+      margin: 0;
+    }
+
+    #footer-copy strong {
+      color: rgba(255, 255, 255, 0.45);
+      font-weight: 600;
+    }
+
+    #footer-legal {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    #footer-legal span {
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.25);
+    }
+
+    #footer-accent-line {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(2, 97, 97, 0.3), transparent);
+    }
+
+    @media (max-width: 960px) {
+      #footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 2.5rem;
+      }
+
+      #footer-brand {
+        grid-column: 1 / -1;
+      }
+
+      #footer-tagline {
+        max-width: 44ch;
+      }
+    }
+
+    @media (max-width: 600px) {
+      #footer {
+        padding: 3rem 0 0;
+      }
+
+      #footer-inner {
+        padding: 0 1.25rem;
+      }
+
+      #footer-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        padding-bottom: 2rem;
+      }
+
+      #footer-brand {
+        grid-column: auto;
+      }
+
+      #footer-tagline {
+        max-width: none;
+      }
+
+      #footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+        padding: 1.2rem 0;
+      }
+
+      #footer-legal {
+        gap: 1rem;
+      }
+    }
+  </style>
+
+  <div id="footer-inner">
+    <div id="footer-grid">
+
+      <div id="footer-brand">
+        <a href="#" id="footer-wordmark">SMK <span>Interiors</span></a>
+        <p id="footer-tagline">Turnkey interior contracting for commercial, hospitality, and healthcare spaces across India. Designed with intent. Built to last.</p>
+
+        <div id="footer-contact-block">
+          <div class="footer-contact-line">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+            </svg>
+            <span>Vadodara, Gujarat, India</span>
+          </div>
+          <div class="footer-contact-line">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+            </svg>
+            <a href="mailto:bhagyashri.a@bestmodularfurniture.com">bhagyashri.a@bestmodularfurniture.com</a>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <p class="footer-col-title">Segments</p>
+        <ul class="footer-links">
+          <li><a href="#corporate-office">Corporate Office</a></li>
+          <li><a href="#hotel-ffe">Hotel FF&amp;E</a></li>
+          <li><a href="#hospital-interiors">Hospital Interiors</a></li>
+          <li><a href="#manufacturing-capability">Manufacturing</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer-col-title">Company</p>
+        <ul class="footer-links">
+          <li><a href="#positioning-statement">About SMK</a></li>
+          <li><a href="#why-smk">Why SMK</a></li>
+          <li><a href="#certifications-trust">Certifications</a></li>
+          <li><a href="#project-proof">Projects</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer-col-title">Get in Touch</p>
+        <ul class="footer-links">
+          <li><a href="#enquiry-form">Send an Enquiry</a></li>
+          <li><a href="#segments">Our Capabilities</a></li>
+          <li><a href="#why-smk">Our Process</a></li>
+          <li><a href="#enquiry-form">Request a Quote</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div id="footer-bottom">
+      <p id="footer-copy">&copy; <span id="footer-year">2024</span> <strong>SMK Interiors</strong>. All rights reserved.</p>
+      <nav class="footer-legal" aria-label="Footer legal">
+        <span>Vadodara, Gujarat, India</span>
+      </nav>
+    </div>
+  </div>
+
+  <div id="footer-accent-line" aria-hidden="true"></div>
+
+  <script>
+    (function () {
+      try {
+        var yearEl = document.getElementById('footer-year');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+        // Smooth scroll for footer anchor links
+        document.querySelectorAll('#footer a[href^="#"]').forEach(function (link) {
+          link.addEventListener('click', function (e) {
+            var targetId = link.getAttribute('href').slice(1);
+            if (!targetId) return;
+            var target = document.getElementById(targetId);
+            if (target) {
+              e.preventDefault();
+              var offset = 80;
+              var top = target.getBoundingClientRect().top + window.scrollY - offset;
+              window.scrollTo({ top: top, behavior: 'smooth' });
+            }
+          });
+        });
+      } catch (e) {}
+    })();
+  </script>
+</footer>
+</body>
+</html>
+
