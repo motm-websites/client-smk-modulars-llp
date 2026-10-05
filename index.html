@@ -165,7 +165,7 @@
     }
     .section-lede {
       font-size: 1.05rem; color: var(--brand-fg-secondary);
-      max-width: 62ch; line-height: 1.7;
+      line-height: 1.7;
     }
     .section-lede-wide { max-width: 72ch; }
 
@@ -280,7 +280,7 @@
     }
     .page-hero-inner p {
       font-size: 12px; color: rgba(255,255,255,0.82);
-      max-width: 56ch; line-height: 1.72; margin-bottom: 2rem;
+      max-width: 70ch; line-height: 1.72; margin-bottom: 2rem;
     }
     .page-hero-actions {
       display: flex; flex-wrap: wrap; gap: 0.85rem;
@@ -603,7 +603,7 @@
     }
 
     #nav-inner {
-      max-width: 1320px;
+      width: 100%;
       margin: 0 auto;
       padding: 0 2rem;
       display: flex;
@@ -614,19 +614,16 @@
     }
 
     #nav-wordmark {
-      font-family: var(--font-display, 'Manrope', system-ui, sans-serif);
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--brand-fg, #111111);
-      text-decoration: none;
-      letter-spacing: -0.01em;
-      white-space: nowrap;
-      flex-shrink: 0;
-      line-height: 1;
+      display: block;
+      flex: 0 1 auto;
+      min-width: 0;
     }
 
-    #nav-wordmark span {
-      color: var(--brand-accent, #026161);
+    #nav-wordmark img {
+      display: block;
+      width: 220px;
+      max-width: 100%;
+      height: auto;
     }
 
     #nav-links {
@@ -815,6 +812,10 @@
         font-size: 0.73rem;
         padding: 0.35rem 0.45rem;
       }
+
+      #nav-wordmark img {
+        width: 180px;
+      }
     }
 
     @media (max-width: 900px) {
@@ -832,22 +833,28 @@
       #nav-inner {
         padding: 0 1.25rem;
       }
+
+      #nav-wordmark img {
+        width: 160px;
+      }
     }
   </style>
 
   <div id="nav-inner">
-    <a href="#" id="nav-wordmark">SMK <span>Interiors</span></a>
+    <a href="#" id="nav-wordmark" aria-label="SMK Modulars LLP home">
+      <img src="assets/SMK-Logo.webp" alt="SMK Modulars LLP" width="360" height="68" />
+    </a>
 
     <ul id="nav-links">
       <li><a href="#positioning-statement">About</a></li>
-      <li><a href="#segments">Capabilities</a></li>
+      <!-- <li><a href="#segments">Capabilities</a></li> -->
       <li><a href="#corporate-office">Office Interiors</a></li>
       <li><a href="#hotel-ffe">Hotel FF&amp;E</a></li>
       <li><a href="#hospital-interiors">Hospital Interiors</a></li>
-      <li><a href="#manufacturing-capability">Manufacturing</a></li>
+      <!-- <li><a href="#manufacturing-capability">Manufacturing</a></li> -->
       <li><a href="#why-smk">Why SMK</a></li>
       <li><a href="#project-proof">Projects</a></li>
-      <li><a href="#certifications-trust">Certifications</a></li>
+      <!-- <li><a href="#certifications-trust">Certifications</a></li> -->
     </ul>
 
     <a href="#enquiry-form" id="nav-cta">Contact Us</a>
@@ -1065,15 +1072,15 @@
           <div class="positioning-copy reveal-left">
             <span class="section-kicker">About SMK Modulars</span>
             <h2 class="section-heading" id="pos-heading">A Single Coordinated Partner for Complex Commercial Projects</h2>
+            <div class="positioning-body reveal" style="margin-top: 2.5rem; max-width: 82ch;">
+          <p>Most large commercial interior projects involve multiple contractors: an interior fit-out team, a furniture manufacturer, a logistics partner, each working to their own schedule and their own standards. The result is coordination gaps, finish inconsistencies and timelines that drift as parties wait on one another.</p>
+          <p>SMK Modulars was built to remove that friction. We combine turnkey interior execution with factory-controlled furniture manufacturing under a single project team. Design, production planning, site scheduling and installation are coordinated together from the outset, so the office fit-out, the hotel guestroom furniture and the hospital casework all arrive on time, dimensionally accurate and finished to specification.</p>
+          <p>We are not a furniture catalogue. We are not a sub-contractor. We are a commercially focused project partner operating across corporate offices, branded hotels and large healthcare facilities, with the manufacturing infrastructure and project management depth to deliver at scale.</p>
+        </div>
           </div>
           <div class="positioning-image reveal-right">
             <img src="assets/single-partner-coordination.jpg" alt="Commercial interior project showing coordinated manufacturing and site installation under one project team" loading="lazy">
           </div>
-        </div>
-        <div class="positioning-body reveal" style="margin-top: 2.5rem; max-width: 82ch;">
-          <p>Most large commercial interior projects involve multiple contractors: an interior fit-out team, a furniture manufacturer, a logistics partner, each working to their own schedule and their own standards. The result is coordination gaps, finish inconsistencies and timelines that drift as parties wait on one another.</p>
-          <p>SMK Modulars was built to remove that friction. We combine turnkey interior execution with factory-controlled furniture manufacturing under a single project team. Design, production planning, site scheduling and installation are coordinated together from the outset, so the office fit-out, the hotel guestroom furniture and the hospital casework all arrive on time, dimensionally accurate and finished to specification.</p>
-          <p>We are not a furniture catalogue. We are not a sub-contractor. We are a commercially focused project partner operating across corporate offices, branded hotels and large healthcare facilities, with the manufacturing infrastructure and project management depth to deliver at scale.</p>
         </div>
       </div>
     </section>
@@ -1286,7 +1293,7 @@
             <div class="proof-card-body">
               <span class="proof-segment-tag">Hotel FF&amp;E</span>
               <h3 class="proof-card-title">Hampton Inn USA</h3>
-              <p class="proof-card-text">An 81-room international hotel furniture project completed for a Hampton Inn property in the USA. Scope covered guestroom casegoods and branded FF&amp;E manufactured in our Vadodara facility and exported to specification. This project demonstrates our international export capability and our ability to manufacture at scale to meet branded hotel standards.</p>
+              <p class="proof-card-text">An 81-room international hotel furniture project completed for a Hampton Inn property in the USA. Scope covered guestroom casegoods and branded FF&amp;E manufactured in our Vadodara facility and exported to specification.</p>
               <a href="#enquiry-form" class="btn-ghost">Request project detail</a>
             </div>
           </div>
@@ -1330,9 +1337,9 @@
         <div class="cert-grid stagger">
           <div class="cert-card">
             <div class="cert-icon" aria-hidden="true">✓</div>
-            <div class="cert-card-img">
+            <!-- <div class="cert-card-img">
               <img src="assets/iso-certification-quality.jpg" alt="Quality control process in SMK Modulars manufacturing facility" loading="lazy">
-            </div>
+            </div> -->
             <div class="cert-card-title">ISO 9001:2015 Certified</div>
             <p class="cert-card-text">Our quality management system is independently certified to ISO 9001:2015. This covers our manufacturing processes, project management procedures and quality control checkpoints, providing clients with an externally verified assurance of process consistency.</p>
           </div>
@@ -1610,17 +1617,18 @@
     }
 
     #footer-wordmark {
-      font-family: var(--font-display, 'Manrope', system-ui, sans-serif);
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: #ffffff;
-      text-decoration: none;
-      letter-spacing: -0.01em;
-      line-height: 1;
+      display: block;
+      align-self: flex-start;
+      max-width: 100%;
     }
 
-    #footer-wordmark span {
-      color: var(--brand-accent, #026161);
+    /* Logo asset is dark on transparent; render it white on the dark footer */
+    #footer-wordmark img {
+      display: block;
+      width: 220px;
+      max-width: 100%;
+      height: auto;
+      filter: brightness(0) invert(1);
     }
 
     #footer-tagline {
@@ -1788,7 +1796,9 @@
     <div id="footer-grid">
 
       <div id="footer-brand">
-        <a href="#" id="footer-wordmark">SMK <span>Interiors</span></a>
+        <a href="#" id="footer-wordmark" aria-label="SMK Modulars LLP home">
+          <img src="assets/SMK-Logo.webp" alt="SMK Modulars LLP" width="360" height="68" loading="lazy" />
+        </a>
         <p id="footer-tagline">Turnkey interior contracting for commercial, hospitality, and healthcare spaces across India. Designed with intent. Built to last.</p>
 
         <div id="footer-contact-block">
