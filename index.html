@@ -17,6 +17,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/hero-commercial-interiors.jpg" fetchpriority="high">
+  <!-- Marks JS as available so scroll-reveal states only hide content when they can be revealed -->
+  <script>document.documentElement.classList.add('js');</script>
 
   <style>
     /* ── Root tokens ── */
@@ -524,9 +527,63 @@
     .form-copy .section-heading { font-size: clamp(1.6rem, 2.8vw, 2.2rem); margin-bottom: 1.25rem; }
     .form-copy p { font-size: 0.96rem; color: var(--brand-fg-secondary); line-height: 1.75; margin-bottom: 1rem; }
     .form-copy p:last-child { margin-bottom: 0; }
-    .form-contact-details { margin-top: 2rem; display: flex; flex-direction: column; gap: 0.6rem; }
-    .form-contact-item { display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.9rem; color: var(--brand-fg-secondary); }
-    .form-contact-icon { color: var(--brand-accent); flex-shrink: 0; margin-top: 0.1rem; }
+    .form-contact-details { margin-top: 2rem; display: flex; flex-direction: column; gap: 0.85rem; }
+    .form-contact-item { display: flex; align-items: center; gap: 0.9rem; font-size: 0.9rem; color: var(--brand-fg-secondary); min-width: 0; }
+    .form-contact-item > a, .form-contact-item > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+    /* Contact icon tile: layered light surface, hairline edge, soft stacked shadow */
+    .form-contact-icon {
+      position: relative; flex-shrink: 0;
+      width: 44px; height: 44px; border-radius: 12px;
+      display: grid; place-items: center;
+      color: var(--brand-accent);
+      background: linear-gradient(145deg, #ffffff 0%, var(--brand-panel) 100%);
+      border: 1px solid var(--brand-border);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.95),
+        inset 0 -1px 0 rgba(2,97,97,0.06),
+        0 1px 2px rgba(17,17,17,0.06),
+        0 6px 14px -6px rgba(2,97,97,0.22);
+      transform: perspective(240px) rotateX(0deg) rotateY(0deg);
+      transition: transform 0.35s cubic-bezier(0.2,0.7,0.2,1), box-shadow 0.35s ease, color 0.3s ease, border-color 0.3s ease;
+      isolation: isolate; overflow: hidden;
+    }
+    /* Teal fill that fades in on hover, plus a soft top-left light sheen */
+    .form-contact-icon::before,
+    .form-contact-icon::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1; }
+    .form-contact-icon::before {
+      background: linear-gradient(145deg, #0a7a78 0%, var(--brand-accent) 55%, var(--brand-accent-hover) 100%);
+      opacity: 0; transition: opacity 0.35s ease;
+    }
+    .form-contact-icon::after {
+      background: radial-gradient(120% 90% at 20% 0%, rgba(255,255,255,0.55), rgba(255,255,255,0) 55%);
+      opacity: 0.6; transition: opacity 0.35s ease, transform 0.45s ease;
+    }
+    .form-contact-icon svg { display: block; width: 20px; height: 20px; transition: transform 0.35s cubic-bezier(0.2,0.7,0.2,1); }
+    .form-contact-item:hover .form-contact-icon,
+    .form-contact-item:focus-within .form-contact-icon {
+      color: #fff; border-color: transparent;
+      transform: perspective(240px) translateY(-2px) rotateX(8deg) rotateY(-10deg);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.25),
+        0 2px 4px rgba(17,17,17,0.08),
+        0 12px 22px -8px rgba(2,97,97,0.45);
+    }
+    .form-contact-item:hover .form-contact-icon::before,
+    .form-contact-item:focus-within .form-contact-icon::before { opacity: 1; }
+    .form-contact-item:hover .form-contact-icon::after,
+    .form-contact-item:focus-within .form-contact-icon::after { opacity: 0.35; transform: translate(6%, 6%); }
+    .form-contact-item:hover .form-contact-icon svg,
+    .form-contact-item:focus-within .form-contact-icon svg { transform: translate(1px, -1px) scale(1.06); }
+    @media (prefers-reduced-motion: reduce) {
+      .form-contact-icon, .form-contact-icon svg, .form-contact-icon::after { transition: color 0.2s, opacity 0.2s, box-shadow 0.2s; }
+      .form-contact-item:hover .form-contact-icon,
+      .form-contact-item:focus-within .form-contact-icon,
+      .form-contact-item:hover .form-contact-icon svg,
+      .form-contact-item:focus-within .form-contact-icon svg,
+      .form-contact-item:hover .form-contact-icon::after,
+      .form-contact-item:focus-within .form-contact-icon::after { transform: none; }
+    }
+    @media (max-width: 480px) { .form-contact-icon { width: 40px; height: 40px; border-radius: 11px; } .form-contact-icon svg { width: 18px; height: 18px; } }
     .contact-form {
       background: var(--brand-panel); border-radius: var(--radius-lg);
       padding: 2.5rem; border: 1px solid var(--brand-border);
@@ -580,6 +637,660 @@
     }
   </style>
 <style id="split-band-fix">.split-band{align-items:stretch}.split-image-col img{height:100%;object-fit:cover}</style>
+<style id="premium-experience">
+  /* ════════════ Premium experience layer ════════════
+     Additive styles: hero depth, workspace explorer, media reveals,
+     card tilt, manufacturing process, portfolio layout. */
+  @property --fx { syntax: '<percentage>'; inherits: true; initial-value: 50%; }
+  @property --fy { syntax: '<percentage>'; inherits: true; initial-value: 50%; }
+  :root { --ease-premium: cubic-bezier(.22,1,.36,1); --teal-light: #5ecece; }
+
+  html { scroll-padding-top: 84px; }
+
+  /* No-JS: never leave content hidden */
+  html:not(.js) .reveal, html:not(.js) .reveal-left, html:not(.js) .reveal-right,
+  html:not(.js) .stagger > * { opacity: 1; transform: none; }
+
+  /* ── Focus & press feedback ── */
+  :where(a, button, select, [tabindex]):focus-visible { outline: 2px solid var(--brand-accent-2); outline-offset: 3px; border-radius: 4px; }
+  #nav-links a:focus-visible::after { transform: scaleX(1); }
+  .btn-primary, .btn-secondary, #nav-cta { position: relative; overflow: hidden; isolation: isolate; }
+  .btn-primary::before, #nav-cta::before {
+    content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.28) 50%, transparent 70%);
+    transform: translateX(-120%); transition: transform .75s var(--ease-premium);
+  }
+  .btn-primary:hover::before, #nav-cta:hover::before { transform: translateX(120%); }
+  .btn-primary:active, .btn-secondary:active, #nav-cta:active { transform: translateY(0) scale(.97); transition-duration: .08s; }
+
+  /* ── Header: glass on scroll + reading progress ── */
+  html #nav.scrolled { background: rgba(255,255,255,.88); }
+  .scroll-progress {
+    position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; pointer-events: none;
+    transform-origin: 0 50%; transform: scaleX(0);
+    background: linear-gradient(90deg, var(--brand-accent), var(--teal-light) 60%, var(--brand-accent-2));
+  }
+
+  /* ── HERO: layered depth ── */
+  .page-hero { background: #0b1414; isolation: isolate; }
+  .page-hero-bg {
+    inset: -4%; transform: none;
+    animation: heroReveal 1.8s var(--ease-premium) both;
+    will-change: translate;
+  }
+  @keyframes heroReveal {
+    from { clip-path: inset(7% 7% 7% 7% round 18px); scale: 1.16; opacity: .4; }
+    to   { clip-path: inset(0 0 0 0 round 0); scale: 1.04; opacity: 1; }
+  }
+  .page-hero-scrim {
+    background:
+      linear-gradient(0deg, rgba(8,16,16,.5) 0%, transparent 32%),
+      linear-gradient(105deg, rgba(10,18,18,0.74) 0%, rgba(10,18,18,0.5) 55%, rgba(10,18,18,0.24) 100%);
+  }
+  .hero-light {
+    position: absolute; left: 0; top: 0; width: 900px; height: 900px; margin: -450px 0 0 -450px;
+    border-radius: 50%; pointer-events: none;
+    background: radial-gradient(closest-side, rgba(255,228,186,.2), rgba(255,228,186,.06) 55%, transparent);
+    translate: 60vw 35vh; opacity: 0; animation: heroFade 1.6s ease 1s forwards;
+  }
+  .hero-sweep {
+    position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(105deg, transparent 35%, rgba(255,240,215,.14) 48%, transparent 60%);
+    translate: -100% 0; animation: heroSweep 2.8s var(--ease-premium) 1.1s forwards;
+  }
+  @keyframes heroSweep { to { translate: 100% 0; } }
+  @keyframes heroFade { to { opacity: 1; } }
+
+  .page-hero-content { will-change: translate, opacity; }
+  .page-hero-inner > * { animation: heroText 1.1s var(--ease-premium) both; }
+  .page-hero-inner > :nth-child(1) { animation-delay: .35s; }
+  .page-hero-inner > :nth-child(2) { animation-delay: .5s; }
+  .page-hero-inner > :nth-child(3) { animation-delay: .68s; }
+  .page-hero-inner > :nth-child(4) { animation-delay: .84s; }
+  @keyframes heroText { from { opacity: 0; translate: 0 28px; } to { opacity: 1; translate: 0 0; } }
+  .page-hero-actions .btn-secondary { backdrop-filter: blur(6px); }
+
+  /* ── Section headings: progressive reveal ── */
+  html.js .reveal > :is(.section-kicker, .section-heading, .section-lede) {
+    opacity: 0; translate: 0 14px;
+    transition: opacity .8s var(--ease-premium), translate .8s var(--ease-premium);
+  }
+  html.js .reveal.in > :is(.section-kicker, .section-heading, .section-lede) { opacity: 1; translate: 0 0; }
+  html.js .reveal.in > .section-heading { transition-delay: .1s; }
+  html.js .reveal.in > .section-lede { transition-delay: .2s; }
+
+  /* ── Media: clip reveal + scroll parallax ── */
+  .split-image-col, .mfg-image, .positioning-image { position: relative; }
+  html.js :is(.split-image-col, .mfg-image, .positioning-image) {
+    clip-path: inset(0 round var(--radius-lg));
+    transition: opacity .6s cubic-bezier(.4,0,.2,1), transform .6s cubic-bezier(.4,0,.2,1), clip-path 1.3s var(--ease-premium);
+  }
+  html.js :is(.split-image-col, .mfg-image, .positioning-image):not(.in) { clip-path: inset(9% 9% 9% 9% round var(--radius-lg)); }
+  html.js :is(.split-image-col, .mfg-image, .positioning-image) img { scale: 1.12; transition: scale 1.8s var(--ease-premium); will-change: translate; }
+  html.js :is(.split-image-col, .mfg-image, .positioning-image):not(.in) img { scale: 1.3; }
+  @media (max-width: 860px) {
+    html.js :is(.split-image-col, .mfg-image, .positioning-image) img { scale: 1; }
+    html.js :is(.split-image-col, .mfg-image, .positioning-image):not(.in) img { scale: 1.12; }
+  }
+  .media-chip {
+    position: absolute; left: 16px; bottom: 16px; z-index: 1;
+    padding: .4rem .8rem; border-radius: 40px; font-size: .72rem; font-weight: 600; letter-spacing: .06em;
+    text-transform: uppercase; color: #fff; pointer-events: none;
+    background: rgba(10,18,18,.55); border: 1px solid rgba(255,255,255,.2); backdrop-filter: blur(8px);
+  }
+  .media-chip b { color: var(--brand-accent-2); font-weight: 700; margin-right: .35rem; }
+
+  /* Capability copy follows its image */
+  html.js .split-content-col > :is(.section-kicker, .section-heading, p) {
+    opacity: 0; translate: 0 16px;
+    transition: opacity .8s var(--ease-premium), translate .8s var(--ease-premium);
+  }
+  html.js .split-content-col.in > :is(.section-kicker, .section-heading, p) { opacity: 1; translate: 0 0; }
+  html.js .split-content-col.in > :nth-child(2) { transition-delay: .1s; }
+  html.js .split-content-col.in > :nth-child(3) { transition-delay: .2s; }
+  html.js .split-content-col.in > :nth-child(4) { transition-delay: .3s; }
+  html.js .split-content-col.in > :nth-child(5) { transition-delay: .4s; }
+
+  /* Stop min-height + aspect-ratio from forcing images wider than small screens */
+  .split-band > * { min-width: 0; }
+  @media (max-width: 860px) { .split-image-col { width: 100%; } }
+
+  /* Keep the original alternating backgrounds after the new workspace section */
+  #corporate-office, #hospital-interiors { background: var(--brand-panel); }
+  #hotel-ffe { background: transparent; }
+
+  /* ── Card tilt (fine pointers only; class added by JS) ── */
+  .segment-card, .proof-card { position: relative; }
+  .stagger.in > .tilt.tilt {
+    transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px));
+    transition-property: opacity, transform, box-shadow;
+    transition-duration: .5s, .6s, .4s;
+    transition-timing-function: cubic-bezier(.4,0,.2,1), var(--ease-premium), ease;
+  }
+  .stagger.in > .tilt.tilt.is-tilting { transition-duration: .5s, .14s, .4s; }
+  .tilt:hover { --lift: -6px; box-shadow: 0 26px 60px rgba(2,40,40,.16); }
+  .tilt::after {
+    content: ''; position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit;
+    background: radial-gradient(520px circle at var(--gx, 50%) var(--gy, 0%), rgba(255,255,255,.2), transparent 45%);
+    opacity: 0; transition: opacity .4s ease;
+  }
+  .tilt:hover::after { opacity: 1; }
+  .segment-card-img img, .proof-card-img img { transition: transform .9s var(--ease-premium); }
+  .segment-card:hover .segment-card-img img, .proof-card:hover .proof-card-img img { transform: scale(1.06); }
+
+  /* Card images unclip as the grid enters */
+  html.js :is(.segments-grid, .proof-grid) :is(.segment-card-img, .proof-card-img) { clip-path: inset(0); transition: clip-path 1.2s var(--ease-premium); }
+  html.js :is(.segments-grid, .proof-grid):not(.in) :is(.segment-card-img, .proof-card-img) { clip-path: inset(0 0 100% 0); }
+  :is(.segments-grid, .proof-grid).in > :nth-child(2) :is(.segment-card-img, .proof-card-img) { transition-delay: .12s; }
+  :is(.segments-grid, .proof-grid).in > :nth-child(3) :is(.segment-card-img, .proof-card-img) { transition-delay: .24s; }
+
+  /* ── WORKSPACE EXPLORER ── */
+  #workspace-showcase {
+    position: relative; padding: 6rem 0; color: #fff; overflow: hidden;
+    background:
+      radial-gradient(900px 520px at 88% 0%, rgba(2,97,97,.38), transparent 60%),
+      radial-gradient(700px 420px at 0% 100%, rgba(240,127,0,.08), transparent 60%),
+      #0c1515;
+  }
+  .ws-header { max-width: 880px; margin-bottom: 3rem; }
+  .ws-header .section-kicker { color: var(--teal-light); }
+  .ws-header .section-heading { color: #fff; font-size: clamp(1.7rem, 3vw, 2.4rem); margin-bottom: 1rem; }
+  .ws-header .section-lede { color: rgba(255,255,255,.72); }
+  .ws-layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 3rem; align-items: center; }
+  .ws-stage { perspective: 1600px; }
+  .ws-scene {
+    position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--radius-lg); background: #0b1414;
+    box-shadow: 0 40px 90px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.08);
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform .7s var(--ease-premium), --fx 1.1s var(--ease-premium), --fy 1.1s var(--ease-premium);
+  }
+  .ws-zoom { position: absolute; inset: 0; transform-origin: var(--fx) var(--fy); transition: transform 1.1s var(--ease-premium); }
+  .ws-scene.is-zoomed .ws-zoom { transform: scale(1.08); }
+  .ws-zoom > img { width: 100%; height: 100%; object-fit: cover; }
+  .ws-vignette {
+    position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .7s ease;
+    background: radial-gradient(circle at var(--fx) var(--fy), transparent 0 12%, rgba(6,14,14,.42) 58%);
+  }
+  .ws-scene.is-zoomed .ws-vignette { opacity: 1; }
+  .ws-hotspot {
+    position: absolute; left: var(--x); top: var(--y); z-index: 2;
+    width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%;
+    display: grid; place-items: center; color: #fff;
+  }
+  .ws-hotspot::before {
+    content: ''; position: absolute; inset: 8px; border-radius: 50%;
+    border: 2px solid rgba(255,255,255,.85); animation: wsPulse 2.4s ease-out infinite;
+  }
+  #workspace-showcase.ws-ready:not(.is-visible) .ws-hotspot::before { animation-play-state: paused; }
+  @keyframes wsPulse { from { transform: scale(.55); opacity: .9; } to { transform: scale(1.6); opacity: 0; } }
+  .ws-hotspot-dot {
+    width: 14px; height: 14px; border-radius: 50%; background: #fff;
+    box-shadow: 0 0 0 4px rgba(2,97,97,.9), 0 6px 16px rgba(0,0,0,.4);
+    transition: transform .3s var(--ease-premium), background .3s ease, box-shadow .3s ease;
+  }
+  .ws-hotspot:hover .ws-hotspot-dot { transform: scale(1.25); }
+  .ws-hotspot.is-active .ws-hotspot-dot { background: var(--brand-accent-2); box-shadow: 0 0 0 4px rgba(255,255,255,.95), 0 0 0 11px rgba(240,127,0,.3); }
+  .ws-hotspot-label {
+    position: absolute; left: 50%; bottom: calc(100% + 2px); white-space: nowrap; pointer-events: none;
+    padding: .3rem .7rem; border-radius: 40px; font-size: .72rem; font-weight: 600;
+    background: rgba(10,18,18,.8); border: 1px solid rgba(255,255,255,.16); backdrop-filter: blur(6px);
+    opacity: 0; transform: translate(-50%, 6px); transition: opacity .25s ease, transform .25s ease;
+  }
+  .ws-hotspot--left .ws-hotspot-label { left: auto; right: 50%; transform: translate(22px, 6px); }
+  .ws-hotspot:is(:hover, :focus-visible, .is-active) .ws-hotspot-label { opacity: 1; transform: translate(-50%, 0); }
+  .ws-hotspot--left:is(:hover, :focus-visible, .is-active) .ws-hotspot-label { transform: translate(22px, 0); }
+  .ws-caption { margin-top: 1rem; font-size: .78rem; color: rgba(255,255,255,.55); }
+  .ws-panel {
+    padding: 2rem; border-radius: var(--radius-lg);
+    background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1);
+  }
+  .ws-chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.75rem; }
+  .ws-chip {
+    min-height: 40px; padding: .45rem .9rem; border-radius: 40px; font-size: .8rem; font-weight: 600;
+    color: rgba(255,255,255,.82); border: 1px solid rgba(255,255,255,.2);
+    transition: background .25s ease, color .25s ease, border-color .25s ease;
+  }
+  .ws-chip:hover { border-color: var(--teal-light); color: #fff; }
+  .ws-chip.is-active { background: var(--teal-light); border-color: var(--teal-light); color: #062424; }
+  .ws-items { display: grid; gap: 1.75rem; }
+  html.js .ws-item:not([hidden]) { animation: wsItemIn .6s var(--ease-premium) both; }
+  @keyframes wsItemIn { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
+  .ws-item-index { font-family: var(--font-display); font-size: .75rem; font-weight: 700; letter-spacing: .12em; color: var(--brand-accent-2); }
+  .ws-item h3 { font-family: var(--font-display); font-size: 1.45rem; font-weight: 700; letter-spacing: -.02em; color: #fff; margin: .35rem 0 .75rem; }
+  .ws-item p { font-size: .95rem; line-height: 1.75; color: rgba(255,255,255,.75); }
+  .ws-actions {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem;
+    margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,.1);
+  }
+  .ws-actions .btn-ghost { color: var(--teal-light); }
+  .ws-actions .btn-ghost:hover { border-color: var(--teal-light); }
+  html:not(.js) .ws-hotspot, html:not(.js) .ws-chips { display: none; }
+  html:not(.js) .ws-layout { align-items: start; }
+  /* No-JS mobile: the menu button cannot open, so show the Contact link instead */
+  @media (max-width: 900px) {
+    html:not(.js) #nav-hamburger { display: none; }
+    html:not(.js) #nav-cta { display: inline-flex; }
+  }
+  @media (max-width: 960px) { .ws-layout { grid-template-columns: 1fr; gap: 2rem; } }
+  @media (max-width: 640px) {
+    #workspace-showcase { padding: 4.5rem 0; }
+    .ws-panel { padding: 1.5rem; }
+    .ws-hotspot-label { display: none; }
+  }
+
+  /* ── MANUFACTURING: technical layer + process ── */
+  #manufacturing-capability { position: relative; overflow: hidden; isolation: isolate; }
+  #manufacturing-capability > .section-wrap { position: relative; z-index: 1; }
+  .tech-grid {
+    position: absolute; inset: -15% 0; z-index: 0; pointer-events: none; will-change: translate;
+    background-image:
+      linear-gradient(rgba(94,206,206,.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(94,206,206,.07) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 55% at 50% 40%, #000 20%, transparent 75%);
+    mask-image: radial-gradient(ellipse 70% 55% at 50% 40%, #000 20%, transparent 75%);
+  }
+  .mfg-image::before, .mfg-image::after {
+    content: ''; position: absolute; z-index: 1; width: 28px; height: 28px; pointer-events: none;
+    border: 0 solid rgba(94,206,206,.9);
+  }
+  .mfg-image::before { top: 14px; left: 14px; border-width: 2px 0 0 2px; }
+  .mfg-image::after { bottom: 14px; right: 14px; border-width: 0 2px 2px 0; }
+  .tech-chip {
+    position: absolute; top: 14px; right: 14px; z-index: 1; pointer-events: none;
+    padding: .35rem .75rem; border-radius: 4px; font-size: .68rem; font-weight: 600; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--teal-light);
+    background: rgba(8,16,16,.7); border: 1px solid rgba(94,206,206,.35); backdrop-filter: blur(6px);
+  }
+  /* Timeline geometry: --mk = marker size, --gap = column gap. The track runs from the
+     centre of marker 01 to the centre of marker 05 and sits underneath the markers. */
+  .mfg-process {
+    --mk: 48px; --gap: 2rem;
+    list-style: none; position: relative; margin: 0 0 3.5rem; isolation: isolate;
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--gap);
+  }
+  .mfg-process::before {
+    content: ''; position: absolute; z-index: 0; height: 1px;
+    left: calc(var(--mk) / 2); right: calc((100% - 4 * var(--gap)) / 5 - var(--mk) / 2); top: calc(var(--mk) / 2 - .5px);
+    background: linear-gradient(90deg, var(--teal-light), var(--brand-accent-2));
+    transform-origin: 0 50%; transition: transform 1.8s var(--ease-premium) .2s;
+  }
+  html.js .mfg-process:not(.in)::before { transform: scaleX(0); }
+  .mfg-step { position: relative; z-index: 1; padding-top: calc(var(--mk) + 1.15rem); padding-right: .25rem; transition: opacity .7s ease, translate .7s var(--ease-premium); }
+  html.js .mfg-process:not(.in) .mfg-step { opacity: 0; translate: 0 14px; }
+  .mfg-process.in .mfg-step:nth-child(2) { transition-delay: .25s; }
+  .mfg-process.in .mfg-step:nth-child(3) { transition-delay: .5s; }
+  .mfg-process.in .mfg-step:nth-child(4) { transition-delay: .75s; }
+  .mfg-process.in .mfg-step:nth-child(5) { transition-delay: 1s; }
+  /* Marker: opaque layered disc + a ring in the section colour that masks the track around it */
+  .mfg-step-num {
+    position: absolute; z-index: 2; top: 0; left: 0; width: var(--mk); height: var(--mk); border-radius: 50%;
+    display: grid; place-items: center;
+    background: radial-gradient(circle at 32% 28%, #263232 0%, #161d1d 55%, #0e1313 100%);
+    border: 1px solid rgba(94,206,206,.5);
+    box-shadow: 0 0 0 6px var(--brand-fg), 0 0 0 7px rgba(94,206,206,.1), inset 0 1px 0 rgba(255,255,255,.08), 0 8px 18px rgba(0,0,0,.45);
+    font-family: var(--font-display); font-size: .9rem; font-weight: 700; line-height: 1; letter-spacing: .02em;
+    font-variant-numeric: tabular-nums; color: var(--teal-light);
+  }
+  .mfg-step-title { display: block; font-family: var(--font-display); font-size: .98rem; font-weight: 700; color: #fff; margin-bottom: .35rem; }
+  .mfg-step-text { display: block; font-size: .84rem; line-height: 1.6; color: rgba(255,255,255,.66); }
+  .mfg-stat-value { font-variant-numeric: tabular-nums; }
+  .mfg-stat { transition: border-color .3s ease, background .3s ease; }
+  .mfg-stat:hover { border-color: rgba(94,206,206,.4); background: rgba(255,255,255,.1); }
+  @media (max-width: 860px) {
+    .mfg-process { --mk: 44px; --gap: 1.75rem; grid-template-columns: 1fr; }
+    /* Vertical track beside the text, centre of marker 01 to centre of marker 05 (--tail set by JS) */
+    .mfg-process::before { left: calc(var(--mk) / 2 - .5px); right: auto; top: calc(var(--mk) / 2); bottom: var(--tail, calc(var(--mk) / 2)); width: 1px; height: auto; transform-origin: 50% 0; background: linear-gradient(180deg, var(--teal-light), var(--brand-accent-2)); }
+    html.js .mfg-process:not(.in)::before { transform: scaleY(0); }
+    .mfg-step { padding: .6rem 0 0 calc(var(--mk) + 1.25rem); min-height: var(--mk); }
+  }
+
+  /* ── PROJECTS: portfolio layout ── */
+  .proof-card-img { position: relative; }
+  .proof-segment-tag { align-self: flex-start; }
+  .proof-card-img::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, transparent 55%, rgba(8,18,18,.45)); opacity: .7; transition: opacity .4s ease;
+  }
+  .proof-card:hover .proof-card-img::after { opacity: 1; }
+  .proof-index {
+    position: absolute; top: 14px; left: 14px; z-index: 1; pointer-events: none;
+    padding: .4rem .65rem; border-radius: 40px; font-family: var(--font-display); font-size: .72rem; font-weight: 700;
+    letter-spacing: .12em; color: #fff; background: rgba(10,18,18,.5); border: 1px solid rgba(255,255,255,.22); backdrop-filter: blur(6px);
+  }
+  @media (min-width: 1024px) {
+    .proof-grid { grid-template-columns: 1.25fr 1fr; }
+    .proof-card:first-child { grid-row: span 2; }
+    .proof-card:first-child .proof-card-img { aspect-ratio: auto; flex: 1; min-height: 340px; }
+    .proof-card:first-child .proof-card-title { font-size: 1.3rem; }
+    .proof-card:first-child .proof-card-body { flex: 0 0 auto; }
+    .proof-card:not(:first-child) { flex-direction: row; }
+    .proof-card:not(:first-child) .proof-card-img { aspect-ratio: auto; width: 42%; flex-shrink: 0; min-height: 240px; }
+    .proof-card-img img { position: absolute; inset: 0; }
+  }
+
+  /* ── Reduced motion ── */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-delay: 0s !important; }
+    .page-hero-bg { animation: none; scale: 1.04; }
+    .hero-light { opacity: 1; }
+    .ws-hotspot::before { animation: none; opacity: .6; }
+  }
+</style>
+<style id="premium-3d">
+  /* ════════════ Premium 3D layer ════════════
+     WebGL hero depth, editorial service layouts, 3D explorer + furniture
+     showcase, scroll-linked manufacturing process, headline word reveal. */
+
+  /* ── Hero: WebGL depth canvas sits between photo and scrim ── */
+  .page-hero-bg, .hero-gl { z-index: 0; }
+  .page-hero-scrim, .hero-light, .hero-sweep, .hero-grade { z-index: 1; }
+  .hero-gl {
+    position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none;
+    opacity: 0; transition: opacity 1.4s var(--ease-premium);
+  }
+  .page-hero.gl-on .hero-gl { opacity: 1; }
+  .hero-grade {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(130% 95% at 68% 42%, transparent 45%, rgba(4,10,10,.5) 100%);
+  }
+  .page-hero { min-height: 94vh; }
+  .page-hero-inner h1 { font-size: clamp(2.4rem, 5.6vw, 4.4rem); letter-spacing: -.035em; line-height: 1.04; }
+  .hero-sectors {
+    position: absolute; z-index: 3; bottom: 2.25rem; right: max(2rem, calc((100% - 1200px) / 2 + 2rem));
+    display: flex; border-radius: 12px; overflow: hidden;
+    background: rgba(8,16,16,.38); border: 1px solid rgba(255,255,255,.16); backdrop-filter: blur(12px);
+    animation: heroText 1.1s var(--ease-premium) 1.2s both;
+  }
+  .hero-sectors a {
+    display: flex; align-items: center; gap: .6rem; padding: .95rem 1.3rem;
+    color: #fff; font-size: .82rem; font-weight: 600; border-left: 1px solid rgba(255,255,255,.12);
+    transition: background .3s ease;
+  }
+  .hero-sectors a:first-child { border-left: 0; }
+  .hero-sectors a span { font-family: var(--font-display); font-size: .7rem; letter-spacing: .1em; color: var(--brand-accent-2); }
+  .hero-sectors a:hover { background: rgba(255,255,255,.1); }
+  @media (min-width: 1101px) { .hero-scroll-cue { left: max(2rem, calc((100% - 1200px) / 2 + 2rem)); transform: none; animation: none; } }
+  @media (max-width: 1100px) { .hero-sectors { display: none; } }
+
+  /* ── Headline word-mask reveal (JS adds .split-words; skipped for reduced motion) ── */
+  .split-words .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
+  .split-words .w > span { display: inline-block; transform: translateY(108%); transition: transform 1.1s var(--ease-premium); transition-delay: calc(var(--i, 0) * 45ms); }
+  .split-words.words-in .w > span { transform: none; }
+  .page-hero-inner h1.split-words { animation: none; }
+  html.js .reveal > .section-heading.split-words,
+  html.js .split-content-col > .section-heading.split-words { opacity: 1; translate: 0 0; }
+
+  /* ── Service sections: three distinct editorial compositions ── */
+  .media-stack { position: relative; min-width: 0; display: flex; }
+  .media-stack > .split-image-col, .media-stack > .mfg-image { flex: 1; position: relative; z-index: 1; }
+  .split-band.reverse .media-stack { order: 2; }
+  .media-numeral {
+    position: absolute; z-index: 0; pointer-events: none; user-select: none;
+    font-family: var(--font-display); font-weight: 700; line-height: .8; letter-spacing: -.06em;
+    font-size: clamp(7rem, 15vw, 14rem); color: transparent; -webkit-text-stroke: 1.5px rgba(2,97,97,.2);
+    will-change: translate;
+  }
+  .media-inset {
+    position: absolute; z-index: 2; margin: 0; overflow: hidden; aspect-ratio: 4 / 3;
+    border-radius: 12px; border: 6px solid var(--brand-bg); box-shadow: 0 30px 70px rgba(10,30,30,.28);
+    will-change: translate;
+  }
+  .media-inset img { width: 100%; height: 100%; object-fit: cover; }
+  .media-inset figcaption {
+    position: absolute; left: 10px; bottom: 10px; padding: .3rem .65rem; border-radius: 4px;
+    font-size: .66rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--teal-light); background: rgba(8,16,16,.75); border: 1px solid rgba(94,206,206,.35);
+  }
+  .segment-detail-section { padding: 7.5rem 0; overflow: hidden; }
+  .split-content-col .section-heading { font-size: clamp(1.8rem, 3vw, 2.6rem); letter-spacing: -.03em; }
+
+  @media (min-width: 861px) {
+    /* 01 Corporate — wide image left, inset breaking out bottom-right */
+    #corporate-office .split-band { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 5.5rem; }
+    #corporate-office .split-image-col { min-height: 580px; }
+    #corporate-office .media-numeral { top: -4.5rem; left: -2.5rem; }
+    #corporate-office .media-inset { width: 44%; right: -3.5rem; bottom: -3.5rem; border-color: var(--brand-panel); }
+
+    /* 02 Hotel — copy card overlaps a tall image on the right */
+    #hotel-ffe .split-band { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0; align-items: center; }
+    #hotel-ffe .split-image-col { min-height: 640px; }
+    #hotel-ffe .split-content-col {
+      position: relative; z-index: 3; margin-right: -6rem; padding: 3rem 3rem 3.25rem;
+      background: rgba(255,255,255,.94); border-radius: 18px; backdrop-filter: blur(10px);
+      box-shadow: 0 40px 90px rgba(10,30,30,.16), 0 0 0 1px rgba(2,97,97,.08);
+    }
+    #hotel-ffe .media-numeral { top: -4.5rem; right: -1rem; }
+    #hotel-ffe .media-inset { width: 34%; left: 7.5rem; bottom: -3rem; }
+
+    /* 03 Hospital — cinematic banner, then editorial two-column copy */
+    #hospital-interiors .split-band { grid-template-columns: 1fr; gap: 4.5rem; }
+    #hospital-interiors .split-image-col { min-height: 0; aspect-ratio: 21 / 9; }
+    #hospital-interiors .media-numeral { top: -4.5rem; right: 0; }
+    #hospital-interiors .media-inset { width: 26%; right: 3.5rem; bottom: -3.5rem; border-color: var(--brand-panel); }
+    #hospital-interiors .split-content-col {
+      display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 4.5rem; row-gap: 1.25rem; align-items: start;
+    }
+    #hospital-interiors .split-content-col > .section-kicker { grid-column: 1; grid-row: 1; }
+    #hospital-interiors .split-content-col > .section-heading { grid-column: 1; grid-row: 2; font-size: clamp(2rem, 3.6vw, 3rem); }
+    #hospital-interiors .split-content-col > p { grid-column: 2; }
+    #hospital-interiors .split-content-col > p:nth-of-type(1) { grid-row: 1 / span 2; }
+    #hospital-interiors .split-content-col > p:nth-of-type(2) { grid-row: 3; }
+    #hospital-interiors .split-content-col > p:nth-of-type(3) { grid-row: 4; }
+    #hospital-interiors .split-content-col > .btn-primary { grid-column: 2; grid-row: 5; justify-self: start; }
+
+    /* Manufacturing — QA close-up layered over the factory floor */
+    .media-stack--mfg .media-inset { width: 42%; right: -2.5rem; bottom: -3rem; border-color: var(--brand-fg); }
+  }
+  @media (max-width: 860px) {
+    .split-band.reverse .media-stack { order: -1; }
+    .media-numeral { font-size: 6rem; top: -2.5rem; right: 0; }
+    .media-inset { width: 40%; right: .75rem; bottom: -1.75rem; border-width: 4px; }
+    .media-stack { margin-bottom: 1.75rem; }
+    .segment-detail-section { padding: 5rem 0; }
+  }
+  @media (max-width: 480px) { .media-inset { display: none; } .media-stack { margin-bottom: 0; } }
+
+  /* ── 3D workspace explorer ── */
+  .ws-3d {
+    position: absolute; inset: 0; z-index: 4; opacity: 0; visibility: hidden;
+    transition: opacity .9s var(--ease-premium), visibility .9s;
+    background: radial-gradient(120% 100% at 50% 20%, #f7f5f1, #d8d3ca);
+  }
+  .ws-scene.mode-3d { transform: none !important; }
+  .ws-scene.mode-3d .ws-3d { opacity: 1; visibility: visible; }
+  .ws-scene.mode-3d .ws-hotspot { visibility: hidden; }
+  .ws-3d canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
+  .ws-3d canvas.is-hover { cursor: pointer; }
+  .ws-3d canvas.is-dragging { cursor: grabbing; }
+  .ws-3d-label {
+    position: absolute; left: 0; top: 0; pointer-events: none; white-space: nowrap;
+    padding: .4rem .8rem; border-radius: 40px; font-size: .76rem; font-weight: 600; color: #fff;
+    background: rgba(10,18,18,.85); box-shadow: 0 8px 24px rgba(0,0,0,.2);
+    opacity: 0; transition: opacity .35s ease;
+  }
+  .ws-3d-label.show { opacity: 1; }
+  .ws-3d-hint {
+    position: absolute; left: 14px; bottom: 12px; padding: .3rem .65rem; border-radius: 6px;
+    font-size: .72rem; font-weight: 600; letter-spacing: .03em; color: rgba(20,32,32,.7); background: rgba(255,255,255,.7);
+  }
+  .ws-view { display: inline-flex; margin-top: 1rem; padding: 3px; border-radius: 40px; border: 1px solid rgba(255,255,255,.18); }
+  .ws-view[hidden] { display: none; }
+  .ws-view button { padding: .45rem 1.1rem; border-radius: 40px; font-size: .78rem; font-weight: 600; color: rgba(255,255,255,.78); transition: background .25s, color .25s; }
+  .ws-view button[aria-pressed="true"] { background: #fff; color: #0c1515; }
+  .ws-view + .ws-caption { display: inline-block; margin-left: 1rem; }
+
+  /* ── Furniture showcase ── */
+  #furniture-showcase { position: relative; padding: 7.5rem 0; overflow: hidden; background: linear-gradient(180deg, #f7f5f1 0%, #ebe6de 100%); }
+  .fs-layout { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4.5rem; align-items: center; }
+  .fs-copy .section-heading { font-size: clamp(1.8rem, 3vw, 2.6rem); letter-spacing: -.03em; margin-bottom: 1rem; }
+  .fs-features { list-style: none; margin: 2rem 0 2.25rem; display: grid; gap: .3rem; }
+  .fs-features li {
+    display: flex; gap: 1rem; padding: .95rem 1.1rem; border-radius: 12px; border: 1px solid transparent;
+    transition: background .35s ease, box-shadow .35s ease, border-color .35s ease;
+  }
+  .fs-features li > span { font-family: var(--font-display); font-size: .75rem; font-weight: 700; color: var(--brand-accent-2); padding-top: .2rem; }
+  .fs-features li strong { display: block; font-family: var(--font-display); font-size: 1rem; color: var(--brand-fg); margin-bottom: .15rem; }
+  .fs-features li div { font-size: .9rem; line-height: 1.6; color: var(--brand-fg-secondary); }
+  .fs-features li.is-active { background: #fff; border-color: rgba(2,97,97,.12); box-shadow: 0 14px 34px rgba(20,40,40,.08); }
+  .fs-stage {
+    position: relative; aspect-ratio: 5 / 4; border-radius: 22px; overflow: hidden;
+    background: radial-gradient(110% 90% at 50% 22%, #ffffff 0%, #e6e1d8 100%);
+    box-shadow: 0 50px 100px rgba(30,40,40,.14), inset 0 0 0 1px rgba(0,0,0,.05);
+  }
+  .fs-fallback, .fs-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .fs-fallback { object-fit: cover; transition: opacity .9s ease; }
+  .fs-canvas { display: block; opacity: 0; transition: opacity 1.1s var(--ease-premium); cursor: grab; touch-action: pan-y; }
+  .fs-canvas.is-dragging { cursor: grabbing; }
+  .fs-stage.is-3d .fs-canvas { opacity: 1; }
+  .fs-stage.is-3d .fs-fallback { opacity: 0; }
+  .fs-pins { position: absolute; inset: 0; pointer-events: none; }
+  .fs-pin {
+    position: absolute; left: 0; top: 0; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%;
+    display: grid; place-items: center; pointer-events: auto; cursor: pointer;
+    font-family: var(--font-display); font-size: .68rem; font-weight: 700; color: var(--brand-accent); background: #fff;
+    box-shadow: 0 0 0 5px rgba(2,97,97,.18), 0 6px 18px rgba(0,0,0,.18);
+    transition: opacity .3s ease, background .3s ease, color .3s ease, scale .3s var(--ease-premium);
+  }
+  .fs-pin.is-active { background: var(--brand-accent-2); color: #fff; scale: 1.15; box-shadow: 0 0 0 6px rgba(240,127,0,.22), 0 6px 18px rgba(0,0,0,.18); }
+  .fs-pin.is-hidden { opacity: 0; pointer-events: none; }
+  .fs-caption {
+    position: absolute; left: 16px; bottom: 14px; z-index: 2; padding: .3rem .65rem; border-radius: 6px;
+    font-size: .74rem; font-weight: 600; color: rgba(20,32,32,.68); background: rgba(255,255,255,.75);
+  }
+  .fs-stage:not(.is-3d) .fs-caption { display: none; }
+  @media (max-width: 960px) { .fs-layout { grid-template-columns: 1fr; gap: 3rem; } }
+  @media (max-width: 640px) { #furniture-showcase { padding: 5rem 0; } .fs-features li { padding: .85rem .5rem; } }
+
+  /* ── Manufacturing: scroll-linked process ── */
+  .mfg-process::before { background: rgba(255,255,255,.14); }
+  .mfg-process::after {
+    content: ''; position: absolute; z-index: 0; height: 2px; border-radius: 2px;
+    left: calc(var(--mk) / 2); right: calc((100% - 4 * var(--gap)) / 5 - var(--mk) / 2); top: calc(var(--mk) / 2 - 1px);
+    background: linear-gradient(90deg, var(--teal-light), var(--brand-accent-2));
+    transform-origin: 0 50%; transform: scaleX(var(--p, 1));
+  }
+  .mfg-step-num { transition: background .45s ease, color .45s ease, box-shadow .45s ease, border-color .45s ease, scale .45s var(--ease-premium); }
+  .mfg-step.is-lit .mfg-step-num {
+    background: radial-gradient(circle at 32% 28%, #8ae0e0 0%, var(--teal-light) 55%, #3fb2b2 100%);
+    border-color: var(--teal-light); color: #062424;
+    box-shadow: 0 0 0 6px var(--brand-fg), 0 0 0 7px rgba(94,206,206,.3), inset 0 1px 0 rgba(255,255,255,.4), 0 8px 18px rgba(0,0,0,.45);
+  }
+  /* Step the progress line has most recently reached */
+  .mfg-step.is-current .mfg-step-num {
+    scale: 1.08;
+    box-shadow: 0 0 0 6px var(--brand-fg), 0 0 0 7px rgba(94,206,206,.55), 0 0 0 12px rgba(94,206,206,.1), inset 0 1px 0 rgba(255,255,255,.4), 0 10px 22px rgba(0,0,0,.5);
+  }
+  .mfg-step-title { transition: color .45s ease; }
+  html.js .mfg-process.is-scrubbed .mfg-step:not(.is-lit) .mfg-step-title { color: rgba(255,255,255,.55); }
+  @media (max-width: 860px) {
+    .mfg-process::after { left: calc(var(--mk) / 2 - 1px); right: auto; top: calc(var(--mk) / 2); bottom: var(--tail, calc(var(--mk) / 2)); width: 2px; height: auto; transform-origin: 50% 0; transform: scaleY(var(--p, 1)); background: linear-gradient(180deg, var(--teal-light), var(--brand-accent-2)); }
+  }
+  @media (prefers-reduced-motion: reduce) { .mfg-step.is-current .mfg-step-num { scale: none; } }
+
+  /* ── Projects: architectural studio presentation ── */
+  #project-proof { padding: 7.5rem 0; }
+  .proof-header .section-heading { font-size: clamp(2rem, 3.6vw, 3rem); letter-spacing: -.03em; }
+  .proof-card-title { letter-spacing: -.02em; }
+  .proof-card-img::before {
+    content: '\2197'; position: absolute; right: 16px; bottom: 16px; z-index: 2; width: 44px; height: 44px;
+    display: grid; place-items: center; border-radius: 50%; font-size: 1.1rem; color: var(--brand-fg); background: #fff;
+    opacity: 0; translate: 0 10px; transition: opacity .4s ease, translate .5s var(--ease-premium);
+  }
+  .proof-card:hover .proof-card-img::before { opacity: 1; translate: 0 0; }
+  @media (min-width: 1024px) {
+    .proof-grid { gap: 2rem; }
+    .proof-card:first-child .proof-card-title { font-size: 1.75rem; }
+    .proof-card:first-child .proof-card-img { min-height: 420px; }
+  }
+
+  /* ── Projects: interactive 3D portfolio ──
+     Builds on the shared card tilt (JS sets --rx/--ry/--gx/--gy on mouse move). */
+  .proof-card {
+    box-shadow: 0 1px 2px rgba(2,40,40,.05), 0 10px 28px -18px rgba(2,40,40,.25);
+  }
+  /* Tilt + slight enlarge for project cards only */
+  .proof-grid.stagger.in > .tilt.tilt {
+    transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px)) scale(var(--grow, 1));
+  }
+  .proof-card.tilt:hover {
+    --lift: -8px; --grow: 1.012;
+    border-color: rgba(2,97,97,.28);
+    box-shadow: 0 2px 4px rgba(2,40,40,.05), 0 18px 40px -16px rgba(2,40,40,.28), 0 40px 80px -40px rgba(2,97,97,.35);
+  }
+  /* Image: slightly muted at rest, full colour + zoom on hover; drifts against the cursor */
+  .proof-card-img img {
+    filter: saturate(.88) brightness(.97);
+    transition: transform .9s var(--ease-premium), translate .6s var(--ease-premium), filter .6s ease;
+  }
+  .proof-card:is(:hover, :focus-within) .proof-card-img img { filter: none; transform: scale(1.06); }
+  .proof-card.tilt:hover .proof-card-img img {
+    translate: calc((50% - var(--gx, 50%)) * .04) calc((50% - var(--gy, 50%)) * .03);
+  }
+  /* Foreground layer (index badge) drifts the other way for depth */
+  .proof-index { transition: translate .6s var(--ease-premium), background-color .4s ease, border-color .4s ease; }
+  .proof-card.tilt:hover .proof-index {
+    translate: calc((var(--gx, 50%) - 50%) * .25) calc((var(--gy, 50%) - 50%) * .25);
+  }
+  .proof-card:is(:hover, :focus-within) .proof-index { background-color: rgba(2,97,97,.85); border-color: rgba(255,255,255,.35); }
+  .proof-card:focus-within .proof-card-img::before { opacity: 1; translate: 0 0; }
+  .proof-card:focus-within .proof-card-img::after { opacity: 1; }
+
+  /* Category + title + text rise in after the image unclips */
+  .proof-card-body > * { transition: opacity .6s ease, translate .7s var(--ease-premium); }
+  html.js .proof-grid:not(.in) .proof-card-body > * { opacity: 0; }
+  html.js .proof-grid:not(.in) .proof-card-body > :not(.btn-ghost) { translate: 0 12px; }
+  .proof-grid.in .proof-card-body > :nth-child(1) { transition-delay: .35s; }
+  .proof-grid.in .proof-card-body > :nth-child(2) { transition-delay: .45s; }
+  .proof-grid.in .proof-card-body > :nth-child(3) { transition-delay: .55s; }
+  .proof-grid.in .proof-card-body > :nth-child(4) { transition-delay: .65s; }
+  .proof-grid.in > :nth-child(2) .proof-card-body > * { transition-delay: .5s; }
+  .proof-grid.in > :nth-child(3) .proof-card-body > * { transition-delay: .62s; }
+  /* Category chip and title respond on hover */
+  .proof-segment-tag { transition: background-color .35s ease, color .35s ease; }
+  .proof-card:is(:hover, :focus-within) .proof-segment-tag { background: var(--brand-accent); color: #fff; }
+  .proof-card-title { transition: color .35s ease; }
+  .proof-card:is(:hover, :focus-within) .proof-card-title { color: var(--brand-accent-hover); }
+
+  /* Whole card is a tap target for its existing "Request project detail" link */
+  .proof-card .btn-ghost::before { content: ''; position: absolute; inset: 0; z-index: 4; border-radius: inherit; }
+  .proof-card .btn-ghost:focus-visible { outline: none; }
+  .proof-card:has(.btn-ghost:focus-visible) { outline: 2px solid var(--brand-accent); outline-offset: 3px; }
+
+  /* Tablet: lead project full width, the other two side by side */
+  @media (min-width: 640px) and (max-width: 860px) {
+    .proof-card:first-child { grid-column: 1 / -1; }
+    .proof-card:first-child .proof-card-img { aspect-ratio: 16 / 9; }
+    .proof-card:not(:first-child) .proof-card-img { aspect-ratio: 4 / 3; }
+  }
+  /* Mobile: lead project slightly taller */
+  @media (max-width: 639px) {
+    .proof-card:first-child .proof-card-img { aspect-ratio: 4 / 3; }
+  }
+  /* Touch / no-hover devices: show the arrow cue and full-colour images without hover */
+  @media (hover: none) {
+    .proof-card-img img { filter: none; }
+    .proof-card-img::before { opacity: .92; translate: 0 0; width: 40px; height: 40px; }
+    .proof-grid.in > .proof-card:active { transform: scale(.99); transition: transform .15s ease; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .proof-grid.stagger.in > .tilt.tilt { transform: none; }
+    .proof-card .proof-card-img img, .proof-card .proof-index { translate: none !important; }
+    .proof-card:is(:hover, :focus-within) .proof-card-img img { transform: none; }
+    html.js .proof-grid:not(.in) .proof-card-body > * { opacity: 1; translate: none; }
+    .proof-grid.in > .proof-card:active { transform: none; }
+  }
+
+  /* ── Section rhythm ── */
+  #segments { padding: 7.5rem 0; }
+  .segments-header .section-heading, .why-header .section-heading, .mfg-header .section-heading, .ws-header .section-heading { letter-spacing: -.03em; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .split-words .w > span { transform: none; }
+    .hero-sectors { animation: none; }
+  }
+</style>
 </head>
 <body>
 <nav id="nav">
@@ -990,6 +1701,11 @@
     <section class="page-hero" id="hero" aria-label="Hero">
       <div class="page-hero-bg" role="img" aria-label="Premium corporate office interior"></div>
       <div class="page-hero-scrim" aria-hidden="true"></div>
+      <div class="hero-light" aria-hidden="true"></div>
+      <div class="hero-sweep" aria-hidden="true"></div>
+      <!-- WebGL depth layer: drawn over the photo once ready; the photo above is the fallback -->
+      <canvas class="hero-gl" aria-hidden="true"></canvas>
+      <div class="hero-grade" aria-hidden="true"></div>
       <div class="page-hero-content">
         <div class="page-hero-inner">
           <p class="page-hero-kicker">Commercial Interiors &amp; Modular Furniture Manufacturing</p>
@@ -1001,6 +1717,11 @@
           </div>
         </div>
       </div>
+      <nav class="hero-sectors" aria-label="Sectors">
+        <a href="#corporate-office"><span>01</span>Corporate Offices</a>
+        <a href="#hotel-ffe"><span>02</span>Hotel FF&amp;E</a>
+        <a href="#hospital-interiors"><span>03</span>Hospital Interiors</a>
+      </nav>
       <div class="hero-scroll-cue" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
         <span>Scroll</span>
@@ -1131,14 +1852,96 @@
       </div>
     </section>
 
+    <!-- ══════════════════════ WORKSPACE EXPLORER ══════════════════════ -->
+    <section id="workspace-showcase" aria-labelledby="ws-heading">
+      <div class="section-wrap">
+        <div class="ws-header reveal">
+          <span class="section-kicker">Workspace Explorer</span>
+          <h2 class="section-heading" id="ws-heading">Explore the Elements of a Corporate Fit&#8209;Out</h2>
+          <p class="section-lede">Select a point in the workspace to see how each element fits into an SMK Modulars turnkey office project.</p>
+        </div>
+        <div class="ws-layout">
+          <div class="ws-stage reveal">
+            <div class="ws-scene">
+              <div class="ws-zoom">
+                <img src="assets/segment-corporate-office.jpg" alt="Corporate office interior with open-plan workstations, a glass-walled executive cabin, a meeting room and office storage" width="800" height="600" loading="lazy" decoding="async">
+                <div class="ws-vignette" aria-hidden="true"></div>
+                <button type="button" class="ws-hotspot" data-ws-target="workstations" style="--x:70%;--y:66%" aria-label="Workstations" aria-controls="ws-items"><span class="ws-hotspot-dot"></span><span class="ws-hotspot-label" aria-hidden="true">Workstations</span></button>
+                <button type="button" class="ws-hotspot" data-ws-target="cabins" style="--x:22%;--y:66%" aria-label="Executive cabins" aria-controls="ws-items"><span class="ws-hotspot-dot"></span><span class="ws-hotspot-label" aria-hidden="true">Executive Cabins</span></button>
+                <button type="button" class="ws-hotspot" data-ws-target="conference" style="--x:51%;--y:56%" aria-label="Meeting and conference rooms" aria-controls="ws-items"><span class="ws-hotspot-dot"></span><span class="ws-hotspot-label" aria-hidden="true">Meeting Rooms</span></button>
+                <button type="button" class="ws-hotspot" data-ws-target="partitions" style="--x:40%;--y:38%" aria-label="Partitions" aria-controls="ws-items"><span class="ws-hotspot-dot"></span><span class="ws-hotspot-label" aria-hidden="true">Partitions</span></button>
+                <button type="button" class="ws-hotspot ws-hotspot--left" data-ws-target="storage" style="--x:91%;--y:82%" aria-label="Office storage" aria-controls="ws-items"><span class="ws-hotspot-dot"></span><span class="ws-hotspot-label" aria-hidden="true">Storage</span></button>
+              </div>
+              <!-- Interactive 3D model (desktop + WebGL only). Keyboard users use the topic buttons. -->
+              <div class="ws-3d" aria-hidden="true">
+                <canvas></canvas>
+                <div class="ws-3d-label"></div>
+                <p class="ws-3d-hint">Drag to rotate &middot; Click an element</p>
+              </div>
+            </div>
+            <div class="ws-view" role="group" aria-label="Explorer view" hidden>
+              <button type="button" data-view="3d" aria-pressed="true">3D Model</button>
+              <button type="button" data-view="photo" aria-pressed="false">Photo</button>
+            </div>
+            <p class="ws-caption">Representative office interior. Select a marker or a topic to explore.</p>
+          </div>
+          <div class="ws-panel">
+            <div class="ws-chips" role="group" aria-label="Workspace elements">
+              <button type="button" class="ws-chip" data-ws-target="workstations" aria-controls="ws-items">Workstations</button>
+              <button type="button" class="ws-chip" data-ws-target="cabins" aria-controls="ws-items">Executive Cabins</button>
+              <button type="button" class="ws-chip" data-ws-target="conference" aria-controls="ws-items">Meeting Rooms</button>
+              <button type="button" class="ws-chip" data-ws-target="partitions" aria-controls="ws-items">Partitions</button>
+              <button type="button" class="ws-chip" data-ws-target="storage" aria-controls="ws-items">Storage</button>
+            </div>
+            <div class="ws-items" id="ws-items" aria-live="polite">
+              <article class="ws-item" data-ws-item="workstations">
+                <span class="ws-item-index">01 / 05</span>
+                <h3>Workstations</h3>
+                <p>Workstations and open-plan layouts planned to maximise usable floor area and improve circulation. Because our furniture is manufactured in-house, workstation dimensions are produced to the same tolerances, in the same facility, on a schedule aligned to the site programme.</p>
+              </article>
+              <article class="ws-item" data-ws-item="cabins">
+                <span class="ws-item-index">02 / 05</span>
+                <h3>Executive Cabins</h3>
+                <p>Executive cabins delivered as part of a complete turnkey office fit-out, with the cabin joinery manufactured in our own facility alongside the rest of the project's furniture.</p>
+              </article>
+              <article class="ws-item" data-ws-item="conference">
+                <span class="ws-item-index">03 / 05</span>
+                <h3>Meeting and Conference Rooms</h3>
+                <p>Meeting and conference rooms planned into the brief from day one, so the conference table specification and the room layout are coordinated rather than handled as separate exercises by separate parties.</p>
+              </article>
+              <article class="ws-item" data-ws-item="partitions">
+                <span class="ws-item-index">04 / 05</span>
+                <h3>Partitions</h3>
+                <p>Partitions included in the turnkey office fit-out scope and planned together with the layout, so circulation routes, collaboration areas and private spaces work as intended.</p>
+              </article>
+              <article class="ws-item" data-ws-item="storage">
+                <span class="ws-item-index">05 / 05</span>
+                <h3>Office Storage</h3>
+                <p>Office storage systems specified with the layout and produced in-house, avoiding the insufficient storage that emerges when interior planning and furniture specification are handled separately.</p>
+              </article>
+            </div>
+            <div class="ws-actions">
+              <a href="#enquiry-form" class="btn-primary">Discuss Your Office Project</a>
+              <a href="#corporate-office" class="btn-ghost">Office interiors</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <div class="section-divider"></div>
 
     <!-- ══════════════════════ CORPORATE OFFICE DETAIL ══════════════════════ -->
     <section id="corporate-office" class="segment-detail-section" aria-labelledby="corp-heading">
       <div class="section-wrap">
         <div class="split-band">
-          <div class="split-image-col reveal-left">
-            <img src="assets/corporate-office-fitout.jpg" alt="Complete corporate office fit-out showing workstations, partitions, and reception area" loading="lazy">
+          <div class="media-stack">
+            <span class="media-numeral" aria-hidden="true">01</span>
+            <div class="split-image-col reveal-left">
+              <span class="media-chip" aria-hidden="true"><b>01</b>Office Interiors</span>
+              <img src="assets/corporate-office-fitout.jpg" alt="Complete corporate office fit-out showing workstations, partitions, and reception area" loading="lazy">
+            </div>
+            <figure class="media-inset reveal" aria-hidden="true"><img src="assets/segment-corporate-office.jpg" alt="" width="800" height="600" loading="lazy" decoding="async"></figure>
           </div>
           <div class="split-content-col reveal-right">
             <span class="section-kicker">Office Interiors</span>
@@ -1156,8 +1959,13 @@
     <section id="hotel-ffe" class="segment-detail-section" aria-labelledby="hotel-heading">
       <div class="section-wrap">
         <div class="split-band reverse">
-          <div class="split-image-col reveal-right">
-            <img src="assets/hotel-guestroom-casegoods.jpg" alt="Hotel guestroom featuring factory-manufactured casegoods including bedside unit, desk and wardrobe" loading="lazy">
+          <div class="media-stack">
+            <span class="media-numeral" aria-hidden="true">02</span>
+            <div class="split-image-col reveal-right">
+              <span class="media-chip" aria-hidden="true"><b>02</b>Hotel FF&amp;E</span>
+              <img src="assets/hotel-guestroom-casegoods.jpg" alt="Hotel guestroom featuring factory-manufactured casegoods including bedside unit, desk and wardrobe" loading="lazy">
+            </div>
+            <figure class="media-inset reveal" aria-hidden="true"><img src="assets/segment-hotel-ffe.jpg" alt="" width="800" height="600" loading="lazy" decoding="async"></figure>
           </div>
           <div class="split-content-col reveal-left">
             <span class="section-kicker">Hotel FF&amp;E</span>
@@ -1175,8 +1983,13 @@
     <section id="hospital-interiors" class="segment-detail-section" aria-labelledby="hosp-heading">
       <div class="section-wrap">
         <div class="split-band">
-          <div class="split-image-col reveal-left">
-            <img src="assets/hospital-nursing-station.jpg" alt="Hospital nursing station with custom-built casework and clinical storage solutions" loading="lazy">
+          <div class="media-stack">
+            <span class="media-numeral" aria-hidden="true">03</span>
+            <div class="split-image-col reveal-left">
+              <span class="media-chip" aria-hidden="true"><b>03</b>Hospital Interiors</span>
+              <img src="assets/hospital-nursing-station.jpg" alt="Hospital nursing station with custom-built casework and clinical storage solutions" loading="lazy">
+            </div>
+            <figure class="media-inset reveal" aria-hidden="true"><img src="assets/zydus-hospital-interiors.jpg" alt="" width="800" height="600" loading="lazy" decoding="async"></figure>
           </div>
           <div class="split-content-col reveal-right">
             <span class="section-kicker">Hospital Interiors</span>
@@ -1192,6 +2005,7 @@
 
     <!-- ══════════════════════ MANUFACTURING CAPABILITY ══════════════════════ -->
     <section id="manufacturing-capability" aria-labelledby="mfg-heading">
+      <div class="tech-grid" aria-hidden="true"></div>
       <div class="section-wrap">
         <div class="mfg-header reveal">
           <span class="section-kicker">Manufacturing</span>
@@ -1199,8 +2013,15 @@
           <p class="section-lede">Our CNC facility in Vadodara, Gujarat delivers dimensional accuracy and finish consistency that site-based assembly cannot match.</p>
         </div>
         <div class="mfg-grid">
-          <div class="mfg-image reveal-left">
-            <img src="assets/homag-cnc-manufacturing.jpg" alt="In-house CNC manufacturing facility with HOMAG equipment producing precision furniture components" loading="lazy">
+          <div class="media-stack media-stack--mfg">
+            <div class="mfg-image reveal-left">
+              <span class="tech-chip" aria-hidden="true">HOMAG CNC · Vadodara</span>
+              <img src="assets/homag-cnc-manufacturing.jpg" alt="In-house CNC manufacturing facility with HOMAG equipment producing precision furniture components" loading="lazy">
+            </div>
+            <figure class="media-inset reveal">
+              <img src="assets/iso-certification-quality.jpg" alt="Quality control process in SMK Modulars manufacturing facility" width="800" height="600" loading="lazy" decoding="async">
+              <figcaption>Quality checkpoint</figcaption>
+            </figure>
           </div>
           <div class="mfg-copy reveal-right">
             <p>SMK Modulars operates its own CNC manufacturing facility in Vadodara, Gujarat, equipped with HOMAG technology. HOMAG is a globally recognised name in woodworking and panel processing equipment, and our investment in this infrastructure is a direct reflection of the output quality and dimensional precision our clients require.</p>
@@ -1208,6 +2029,13 @@
             <p>Beyond the quality dimension, in-house manufacturing gives us direct control over production scheduling. When the same organisation is managing the interior programme and producing the furniture, production timelines can be planned alongside site activities from the start of a project rather than added reactively. Fewer delays, fewer instances of rework, and a more predictable handover date.</p>
           </div>
         </div>
+        <ol class="mfg-process reveal" aria-label="From design through handover">
+          <li class="mfg-step"><span class="mfg-step-num" aria-hidden="true">01</span><span class="mfg-step-title">Design &amp; Planning</span><span class="mfg-step-text">Design, production planning and site scheduling coordinated together from the outset.</span></li>
+          <li class="mfg-step"><span class="mfg-step-num" aria-hidden="true">02</span><span class="mfg-step-title">CNC Manufacturing</span><span class="mfg-step-text">Precision components produced on HOMAG CNC equipment in Vadodara, Gujarat.</span></li>
+          <li class="mfg-step"><span class="mfg-step-num" aria-hidden="true">03</span><span class="mfg-step-title">Factory Finishing</span><span class="mfg-step-text">Edges sealed and surfaces finished before components leave the facility.</span></li>
+          <li class="mfg-step"><span class="mfg-step-num" aria-hidden="true">04</span><span class="mfg-step-title">Delivery</span><span class="mfg-step-text">Production timelines planned alongside site activities, with pan-India delivery.</span></li>
+          <li class="mfg-step"><span class="mfg-step-num" aria-hidden="true">05</span><span class="mfg-step-title">Installation</span><span class="mfg-step-text">Ready-to-assemble components reduce installation time on site through to handover.</span></li>
+        </ol>
         <div class="mfg-stats stagger">
           <div class="mfg-stat">
             <div class="mfg-stat-value">25+</div>
@@ -1224,6 +2052,30 @@
         </div>
         <div class="mfg-cta reveal">
           <a href="#enquiry-form" class="btn-primary">Explore Our Capabilities</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════ FURNITURE SHOWCASE (3D) ══════════════════════ -->
+    <section id="furniture-showcase" aria-labelledby="fs-heading">
+      <div class="section-wrap fs-layout">
+        <div class="fs-copy reveal">
+          <span class="section-kicker">Factory-Built Furniture</span>
+          <h2 class="section-heading" id="fs-heading">Built in Our Facility. Assembled on Your Site.</h2>
+          <p class="section-lede">Every furniture component produced in our facility is factory-finished before it leaves Vadodara.</p>
+          <ol class="fs-features">
+            <li data-fs="cnc"><span>01</span><div><strong>CNC-cut components</strong>Produced on HOMAG CNC equipment for dimensional accuracy.</div></li>
+            <li data-fs="finish"><span>02</span><div><strong>Factory-finished</strong>Edges are sealed and surfaces are finished before dispatch.</div></li>
+            <li data-fs="tolerance"><span>03</span><div><strong>Consistent tolerances</strong>Workstations and storage units produced to the same tolerances, in the same facility.</div></li>
+            <li data-fs="assemble"><span>04</span><div><strong>Ready to assemble</strong>Built to be ready-to-assemble on site, reducing installation time.</div></li>
+          </ol>
+          <a href="#enquiry-form" class="btn-primary">Discuss Your Office Project</a>
+        </div>
+        <div class="fs-stage reveal">
+          <img class="fs-fallback" src="assets/segment-corporate-office.jpg" alt="Modular workstations with integrated storage in a corporate office" width="800" height="600" loading="lazy" decoding="async">
+          <canvas class="fs-canvas" aria-hidden="true"></canvas>
+          <div class="fs-pins" aria-hidden="true"></div>
+          <p class="fs-caption">Illustrative 3D model of a modular workstation cluster. Drag to rotate.</p>
         </div>
       </div>
     </section>
@@ -1288,6 +2140,7 @@
         <div class="proof-grid stagger">
           <div class="proof-card">
             <div class="proof-card-img">
+              <span class="proof-index" aria-hidden="true">01</span>
               <img src="assets/hampton-inn-usa-project.jpg" alt="Hampton Inn USA guestroom showing manufactured FF&E casegoods and branded hotel furniture" loading="lazy">
             </div>
             <div class="proof-card-body">
@@ -1299,6 +2152,7 @@
           </div>
           <div class="proof-card">
             <div class="proof-card-img">
+              <span class="proof-index" aria-hidden="true">02</span>
               <img src="assets/holiday-inn-express-bangalore.jpg" alt="Holiday Inn Express Bangalore showing branded hotel furniture and fit-out" loading="lazy">
             </div>
             <div class="proof-card-body">
@@ -1310,6 +2164,7 @@
           </div>
           <div class="proof-card">
             <div class="proof-card-img">
+              <span class="proof-index" aria-hidden="true">03</span>
               <img src="assets/zydus-hospital-interiors.jpg" alt="Zydus Hospital interior showing reception area, waiting room furniture and custom casework" loading="lazy">
             </div>
             <div class="proof-card-body">
@@ -1368,11 +2223,15 @@
             <p>We work with corporate decision-makers, facility managers, project managers, procurement teams, architects, consultants, hotel developers, hospitality contractors and hospital project teams. The more detail you can share about your project, the more useful our initial response will be.</p>
             <div class="form-contact-details">
               <div class="form-contact-item">
-                <span class="form-contact-icon" aria-hidden="true">✉</span>
+                <span class="form-contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="2.75" y="5" width="18.5" height="14" rx="2.5"/><path d="m3.5 6.5 7.33 5.5a2 2 0 0 0 2.34 0l7.33-5.5"/></svg>
+                </span>
                 <a href="mailto:bhagyashri.a@bestmodularfurniture.com">bhagyashri.a@bestmodularfurniture.com</a>
               </div>
               <div class="form-contact-item">
-                <span class="form-contact-icon" aria-hidden="true">📍</span>
+                <span class="form-contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M19 10c0 4.6-5.1 9.4-6.4 10.6a.9.9 0 0 1-1.2 0C10.1 19.4 5 14.6 5 10a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                </span>
                 <span>Vadodara, Gujarat, India</span>
               </div>
             </div>
@@ -1656,41 +2515,172 @@
     #footer-contact-block {
       display: flex;
       flex-direction: column;
-      gap: 0.75rem;
+      gap: 0.35rem;
       margin-top: 0.25rem;
       padding-top: 1.25rem;
       border-top: 1px solid var(--ft-line);
-      max-width: 380px;
+      max-width: 440px;
     }
 
+    /* Contact rows: icon tile + small label + value. Padding is offset by negative
+       margins so the icons stay aligned with the tagline above. */
     .footer-contact-line {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
-      font-size: 0.86rem;
+      gap: 0.9rem;
+      margin: 0 0 0 -0.65rem;
+      padding: 0.55rem 0.65rem;
+      border: 1px solid transparent;
+      border-radius: 14px;
       color: var(--ft-ink);
-      line-height: 1.5;
+      text-decoration: none;
+      min-width: 0;
+      transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .fc-icon {
+      position: relative;
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      color: var(--ft-teal);
+      background: linear-gradient(145deg, #ffffff 0%, #e8efee 100%);
+      border: 1px solid rgba(2, 97, 97, 0.16);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        inset 0 -1px 0 rgba(2, 97, 97, 0.07),
+        0 1px 2px rgba(19, 32, 31, 0.06),
+        0 6px 14px -6px rgba(2, 97, 97, 0.25);
+      transform: perspective(240px) rotateX(0deg) rotateY(0deg);
+      transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.35s ease, color 0.3s ease, border-color 0.3s ease;
+      isolation: isolate;
+      overflow: hidden;
+    }
+
+    /* Teal fill that fades in on hover */
+    .fc-icon::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: inherit;
+      background: linear-gradient(145deg, #0a7a78 0%, var(--ft-teal) 55%, var(--ft-deep) 100%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .fc-icon svg {
+      display: block;
+      transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    .fc-text {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
       min-width: 0;
     }
 
-    .footer-contact-line svg {
-      flex-shrink: 0;
-      box-sizing: content-box;
-      padding: 8px;
-      border-radius: 50%;
-      color: var(--ft-teal);
-      background: rgba(2, 97, 97, 0.09);
+    .fc-label {
+      font-family: var(--font-display, 'Manrope', system-ui, sans-serif);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ft-muted);
+      line-height: 1.3;
     }
 
-    .footer-contact-line a {
+    .fc-value {
+      font-size: 0.92rem;
+      font-weight: 500;
+      line-height: 1.45;
       color: var(--ft-ink);
-      text-decoration: none;
       overflow-wrap: anywhere;
-      transition: color 0.2s ease;
+      transition: color 0.25s ease;
     }
 
-    .footer-contact-line a:hover {
+    .footer-contact-line--link .fc-value {
+      font-weight: 600;
       color: var(--ft-teal);
+    }
+
+    .fc-arrow {
+      flex-shrink: 0;
+      margin-left: auto;
+      color: var(--ft-teal);
+      opacity: 0.45;
+      transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    .footer-contact-line:hover,
+    .footer-contact-line--link:focus-visible {
+      background-color: rgba(255, 255, 255, 0.75);
+      border-color: rgba(2, 97, 97, 0.12);
+      box-shadow: 0 8px 22px -14px rgba(2, 59, 59, 0.35);
+    }
+
+    .footer-contact-line--link:focus-visible {
+      outline: 2px solid var(--ft-teal);
+      outline-offset: 2px;
+    }
+
+    .footer-contact-line:hover .fc-icon,
+    .footer-contact-line--link:focus-visible .fc-icon {
+      color: #fff;
+      border-color: transparent;
+      transform: perspective(240px) translateY(-2px) rotateX(8deg) rotateY(-10deg);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.25),
+        0 2px 4px rgba(19, 32, 31, 0.08),
+        0 12px 22px -8px rgba(2, 97, 97, 0.45);
+    }
+
+    .footer-contact-line:hover .fc-icon::before,
+    .footer-contact-line--link:focus-visible .fc-icon::before {
+      opacity: 1;
+    }
+
+    .footer-contact-line:hover .fc-icon svg,
+    .footer-contact-line--link:focus-visible .fc-icon svg {
+      transform: translate(1px, -1px) scale(1.06);
+    }
+
+    .footer-contact-line--link:hover .fc-value,
+    .footer-contact-line--link:focus-visible .fc-value {
+      color: var(--ft-deep);
+    }
+
+    .footer-contact-line--link:hover .fc-arrow,
+    .footer-contact-line--link:focus-visible .fc-arrow {
+      opacity: 1;
+      transform: translate(2px, -2px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .footer-contact-line,
+      .fc-icon,
+      .fc-icon svg,
+      .fc-arrow {
+        transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease, border-color 0.2s ease;
+      }
+      .footer-contact-line:hover .fc-icon,
+      .footer-contact-line--link:focus-visible .fc-icon,
+      .footer-contact-line:hover .fc-icon svg,
+      .footer-contact-line--link:focus-visible .fc-icon svg,
+      .footer-contact-line--link:hover .fc-arrow,
+      .footer-contact-line--link:focus-visible .fc-arrow {
+        transform: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .fc-icon { width: 40px; height: 40px; border-radius: 11px; }
+      .fc-icon svg { width: 18px; height: 18px; }
+      .fc-value { font-size: 0.88rem; }
     }
 
     .footer-col-title {
@@ -1862,17 +2852,24 @@
 
         <div id="footer-contact-block">
           <div class="footer-contact-line">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
-            </svg>
-            <span>Vadodara, Gujarat, India</span>
+            <span class="fc-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M19 10c0 4.6-5.1 9.4-6.4 10.6a.9.9 0 0 1-1.2 0C10.1 19.4 5 14.6 5 10a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            </span>
+            <span class="fc-text">
+              <span class="fc-label">Location</span>
+              <span class="fc-value">Vadodara, Gujarat, India</span>
+            </span>
           </div>
-          <div class="footer-contact-line">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
-            </svg>
-            <a href="mailto:bhagyashri.a@bestmodularfurniture.com">bhagyashri.a@bestmodularfurniture.com</a>
-          </div>
+          <a class="footer-contact-line footer-contact-line--link" href="mailto:bhagyashri.a@bestmodularfurniture.com">
+            <span class="fc-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="2.75" y="5" width="18.5" height="14" rx="2.5"/><path d="m3.5 6.5 7.33 5.5a2 2 0 0 0 2.34 0l7.33-5.5"/></svg>
+            </span>
+            <span class="fc-text">
+              <span class="fc-label">Email</span>
+              <span class="fc-value">bhagyashri.a@<wbr>bestmodularfurniture.com</span>
+            </span>
+            <svg class="fc-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
         </div>
       </div>
 
@@ -1942,6 +2939,949 @@
     })();
   </script>
 </footer>
+
+<!-- PREMIUM EXPERIENCE — hero depth, parallax, card tilt, workspace explorer, counters.
+     Pure enhancement: the page is fully usable if this script never runs. -->
+<script>
+  (function () {
+    'use strict';
+    try {
+      var doc = document;
+      var noop = { matches: false, addEventListener: function () {} };
+      var mm = function (q) { return window.matchMedia ? window.matchMedia(q) : noop; };
+      var onChange = function (mq, fn) {
+        if (mq.addEventListener) mq.addEventListener('change', fn);
+        else if (mq.addListener) mq.addListener(fn);
+      };
+      var mqReduce = mm('(prefers-reduced-motion: reduce)');
+      var mqFine = mm('(hover: hover) and (pointer: fine)');
+      var mqWide = mm('(min-width: 861px)');
+      var conn = navigator.connection || {};
+      // Skip continuous effects on data-saver or very low-core devices
+      var lowPower = !!conn.saveData || (navigator.hardwareConcurrency > 0 && navigator.hardwareConcurrency <= 2);
+      var hasIO = 'IntersectionObserver' in window;
+      var motionOK = function () { return !mqReduce.matches && !lowPower; };
+      var pointerFX = function () { return motionOK() && mqFine.matches && window.innerWidth >= 1024; };
+      var lerp = function (a, b, t) { return a + (b - a) * t; };
+      var raf = window.requestAnimationFrame.bind(window);
+
+      /* ── Reading progress bar in the header ── */
+      var nav = doc.getElementById('nav');
+      var bar = null;
+      if (nav) {
+        bar = doc.createElement('div');
+        bar.className = 'scroll-progress';
+        bar.setAttribute('aria-hidden', 'true');
+        nav.appendChild(bar);
+      }
+
+      /* ── Hero: pointer depth + scroll fade ── */
+      var hero = doc.getElementById('hero');
+      var heroBg = hero && hero.querySelector('.page-hero-bg');
+      var heroContent = hero && hero.querySelector('.page-hero-content');
+      var heroStack = hero && hero.querySelector('.hero-stack');
+      var heroBack = hero && hero.querySelector('.hero-card--back');
+      var heroLight = hero && hero.querySelector('.hero-light');
+      var ptr = { tx: 0, ty: 0, x: 0, y: 0 };
+      var heroScroll = 0, heroRaf = 0, heroW = 0, heroH = 0;
+
+      function measureHero() { if (hero) { heroW = hero.offsetWidth; heroH = hero.offsetHeight; } }
+      measureHero();
+
+      function heroFrame() {
+        heroRaf = 0;
+        ptr.x = lerp(ptr.x, ptr.tx, 0.08);
+        ptr.y = lerp(ptr.y, ptr.ty, 0.08);
+        var vh = window.innerHeight;
+        if (heroBg) heroBg.style.translate = (ptr.x * -14).toFixed(2) + 'px ' + (ptr.y * -10 + heroScroll * 0.22).toFixed(2) + 'px';
+        if (heroContent) {
+          heroContent.style.translate = (ptr.x * 6).toFixed(2) + 'px ' + (heroScroll * 0.12 + ptr.y * 4).toFixed(2) + 'px';
+          heroContent.style.opacity = Math.max(0, 1 - heroScroll / (vh * 0.85)).toFixed(3);
+        }
+        if (heroStack) heroStack.style.translate = (ptr.x * 18).toFixed(2) + 'px ' + (ptr.y * 12 - heroScroll * 0.06).toFixed(2) + 'px';
+        if (heroBack) heroBack.style.translate = (ptr.x * 12).toFixed(2) + 'px ' + (ptr.y * 8).toFixed(2) + 'px';
+        if (heroLight) heroLight.style.translate = (heroW * (0.6 + ptr.x * 0.3)).toFixed(1) + 'px ' + (heroH * (0.35 + ptr.y * 0.3)).toFixed(1) + 'px';
+        if (Math.abs(ptr.x - ptr.tx) > 0.001 || Math.abs(ptr.y - ptr.ty) > 0.001) heroRaf = raf(heroFrame);
+      }
+      function requestHero() { if (!heroRaf) heroRaf = raf(heroFrame); }
+
+      if (hero) {
+        hero.addEventListener('pointermove', function (e) {
+          if (e.pointerType !== 'mouse' || !pointerFX()) return;
+          var r = hero.getBoundingClientRect();
+          ptr.tx = ((e.clientX - r.left) / r.width) * 2 - 1;
+          ptr.ty = ((e.clientY - r.top) / r.height) * 2 - 1;
+          requestHero();
+        }, { passive: true });
+        hero.addEventListener('pointerleave', function () { ptr.tx = 0; ptr.ty = 0; requestHero(); });
+      }
+
+      /* ── Scroll parallax for selected images and the manufacturing grid ── */
+      var parallax = [];
+      doc.querySelectorAll('.split-image-col, .mfg-image, .positioning-image').forEach(function (box) {
+        var img = box.querySelector('img');
+        if (img) parallax.push({ box: box, el: img, kind: 'img', on: false });
+      });
+      var techGrid = doc.querySelector('.tech-grid');
+      if (techGrid) parallax.push({ box: techGrid.parentElement, el: techGrid, kind: 'grid', on: false });
+
+      var scrollRaf = 0;
+      function requestScroll() { if (!scrollRaf) scrollRaf = raf(scrollFrame); }
+
+      if (hasIO) {
+        var pio = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            parallax.forEach(function (p) { if (p.box === e.target) p.on = e.isIntersecting; });
+          });
+          requestScroll();
+        }, { rootMargin: '15% 0px' });
+        parallax.forEach(function (p) { pio.observe(p.box); });
+      }
+
+      function resetMotion() {
+        parallax.forEach(function (p) { p.el.style.translate = ''; });
+        [heroBg, heroContent, heroStack, heroBack, heroLight].forEach(function (el) {
+          if (el) { el.style.translate = ''; el.style.opacity = ''; }
+        });
+      }
+
+      function scrollFrame() {
+        scrollRaf = 0;
+        var y = window.scrollY || window.pageYOffset || 0;
+        var vh = window.innerHeight;
+        if (bar) {
+          var max = doc.documentElement.scrollHeight - vh;
+          bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0).toFixed(4) + ')';
+        }
+        if (!motionOK()) return;
+        if (hero) {
+          var hs = Math.min(y, vh * 1.2);
+          if (hs !== heroScroll) { heroScroll = hs; requestHero(); }
+        }
+        if (!mqWide.matches) return;
+        // Batch reads, then writes, to avoid layout thrashing
+        var active = parallax.filter(function (p) { return p.on; });
+        var rects = active.map(function (p) { return p.box.getBoundingClientRect(); });
+        active.forEach(function (p, i) {
+          var r = rects[i];
+          var prog = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2);
+          prog = Math.max(-1, Math.min(1, prog));
+          p.el.style.translate = p.kind === 'img'
+            ? '0 ' + (prog * -5).toFixed(2) + '%'
+            : '0 ' + (prog * -60).toFixed(1) + 'px';
+        });
+      }
+
+      window.addEventListener('scroll', requestScroll, { passive: true });
+      window.addEventListener('resize', function () { measureHero(); requestScroll(); }, { passive: true });
+      onChange(mqWide, function () { if (!mqWide.matches) parallax.forEach(function (p) { p.el.style.translate = ''; }); requestScroll(); });
+      onChange(mqReduce, function () { if (!motionOK()) resetMotion(); requestScroll(); });
+      requestScroll();
+
+      /* ── Card tilt (mouse only) ── */
+      if (pointerFX()) {
+        doc.querySelectorAll('.segment-card, .proof-card').forEach(function (card) {
+          var frame = 0, px = 0.5, py = 0.5;
+          card.classList.add('tilt');
+          card.addEventListener('pointermove', function (e) {
+            if (e.pointerType !== 'mouse') return;
+            var r = card.getBoundingClientRect();
+            px = (e.clientX - r.left) / r.width;
+            py = (e.clientY - r.top) / r.height;
+            card.classList.add('is-tilting');
+            if (!frame) frame = raf(function () {
+              frame = 0;
+              card.style.setProperty('--ry', ((px - 0.5) * 6).toFixed(2) + 'deg');
+              card.style.setProperty('--rx', ((0.5 - py) * 5).toFixed(2) + 'deg');
+              card.style.setProperty('--gx', (px * 100).toFixed(1) + '%');
+              card.style.setProperty('--gy', (py * 100).toFixed(1) + '%');
+            });
+          }, { passive: true });
+          card.addEventListener('pointerleave', function () {
+            if (frame) { cancelAnimationFrame(frame); frame = 0; }
+            card.classList.remove('is-tilting');
+            card.style.removeProperty('--rx');
+            card.style.removeProperty('--ry');
+          });
+        });
+      }
+
+      /* ── Workspace explorer ── */
+      var ws = doc.getElementById('workspace-showcase');
+      if (ws) {
+        var scene = ws.querySelector('.ws-scene');
+        var stage = ws.querySelector('.ws-stage');
+        var triggers = [].slice.call(ws.querySelectorAll('[data-ws-target]'));
+        var items = [].slice.call(ws.querySelectorAll('[data-ws-item]'));
+        var spots = {};
+        ws.querySelectorAll('.ws-hotspot').forEach(function (h) { spots[h.getAttribute('data-ws-target')] = h; });
+
+        var select = function (key, zoom) {
+          triggers.forEach(function (t) {
+            var on = t.getAttribute('data-ws-target') === key;
+            t.classList.toggle('is-active', on);
+            t.setAttribute('aria-pressed', on ? 'true' : 'false');
+          });
+          items.forEach(function (it) { it.hidden = it.getAttribute('data-ws-item') !== key; });
+          var s = spots[key];
+          if (zoom && s && scene) {
+            scene.style.setProperty('--fx', s.style.getPropertyValue('--x'));
+            scene.style.setProperty('--fy', s.style.getPropertyValue('--y'));
+            scene.classList.add('is-zoomed');
+          }
+        };
+        triggers.forEach(function (t) {
+          t.addEventListener('click', function () { select(t.getAttribute('data-ws-target'), true); });
+        });
+        if (items.length) select(items[0].getAttribute('data-ws-item'), false);
+        ws.classList.add('ws-ready');
+
+        if (hasIO) {
+          new IntersectionObserver(function (entries) {
+            ws.classList.toggle('is-visible', entries[0].isIntersecting);
+          }).observe(ws);
+        }
+
+        // Subtle camera tilt following the mouse
+        if (stage && scene && pointerFX()) {
+          var sFrame = 0, sx = 0, sy = 0;
+          stage.addEventListener('pointermove', function (e) {
+            if (e.pointerType !== 'mouse') return;
+            var r = stage.getBoundingClientRect();
+            sx = (e.clientX - r.left) / r.width - 0.5;
+            sy = (e.clientY - r.top) / r.height - 0.5;
+            if (!sFrame) sFrame = raf(function () {
+              sFrame = 0;
+              scene.style.setProperty('--ry', (sx * 5).toFixed(2) + 'deg');
+              scene.style.setProperty('--rx', (sy * -4).toFixed(2) + 'deg');
+            });
+          }, { passive: true });
+          stage.addEventListener('pointerleave', function () {
+            scene.style.setProperty('--ry', '0deg');
+            scene.style.setProperty('--rx', '0deg');
+          });
+        }
+      }
+
+      /* ── Count-up for numeric highlights such as "25+" ── */
+      if (hasIO && motionOK()) {
+        doc.querySelectorAll('.mfg-stat-value').forEach(function (el) {
+          var m = /^(\d+)\+$/.exec(el.textContent.trim());
+          if (!m) return;
+          var end = parseInt(m[1], 10);
+          var io = new IntersectionObserver(function (entries) {
+            if (!entries[0].isIntersecting) return;
+            io.disconnect();
+            var t0 = performance.now();
+            var step = function (t) {
+              var k = Math.min(1, (t - t0) / 1400);
+              el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))) + '+';
+              if (k < 1) raf(step);
+            };
+            raf(step);
+          }, { threshold: 0.6 });
+          io.observe(el);
+        });
+      }
+    } catch (e) {
+      // Enhancements are optional; never block the page
+    }
+  })();
+</script>
+
+<!-- PREMIUM 3D — hero WebGL depth, headline reveals, layered parallax, process scrub.
+     Each part checks its own support and quietly leaves the static page in place if unsupported. -->
+<script>
+  (function () {
+    'use strict';
+    var doc = document;
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var conn = navigator.connection || {};
+    var finePointer = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
+    var raf = window.requestAnimationFrame.bind(window);
+
+    /* ── 1. Hero: 2.5D WebGL depth from the real office photo ──
+       The photo is a one-point-perspective interior, so depth is modelled as
+       distance from its vanishing point: walls, floor and foreground furniture
+       are "near" and shift more with the camera than the far end of the room. */
+    try {
+      var hero = doc.getElementById('hero');
+      var cv = hero && hero.querySelector('.hero-gl');
+      if (cv && !reduce && !conn.saveData && finePointer && window.innerWidth >= 1024) {
+        var gl = cv.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' });
+        if (gl) initHeroGL(hero, cv, gl);
+      }
+    } catch (e) {}
+
+    function initHeroGL(hero, cv, gl) {
+      var VS = 'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
+      var FS = [
+        'precision highp float;',
+        'varying vec2 v;',
+        'uniform sampler2D tex; uniform vec2 res; uniform vec2 img; uniform vec2 mouse;',
+        'uniform float scroll; uniform float time; uniform float intro;',
+        'const vec2 VP = vec2(0.60, 0.62);', // vanishing point (uv, y up)
+        'float nearness(vec2 uv){ vec2 d = uv - VP; float b = max(abs(d.x) * 1.15, abs(d.y) * 1.6); return clamp(pow(b / 0.62, 1.15), 0., 1.); }',
+        'void main(){',
+        '  vec2 uv = v; float ra = res.x / res.y, ia = img.x / img.y;',
+        '  vec2 sc = ra > ia ? vec2(1., ia / ra) : vec2(ra / ia, 1.);',
+        '  uv = (uv - .5) * sc * 0.9 + .5;',                                  // cover-fit with parallax margin
+        '  float n = nearness(uv);',
+        '  float dolly = scroll * 0.22 + (1. - intro) * 0.14;',               // camera push-in
+        '  uv = VP + (uv - VP) * (1. - dolly * (0.3 + 0.7 * n));',
+        '  uv -= mouse * vec2(0.024, 0.017) * (n - 0.3);',                    // near moves more than far
+        '  vec3 col = texture2D(tex, uv).rgb;',
+        '  vec2 lp = vec2(0.84 + 0.05 * sin(time * 0.21), 0.6 + 0.03 * cos(time * 0.17));',
+        '  vec2 ld = (uv - lp) * vec2(1.3, 2.1);',
+        '  col += vec3(1., .86, .66) * exp(-dot(ld, ld) * 3.2) * 0.11;',      // drifting window light
+        '  vec2 pl = vec2(.5 + mouse.x * .38, .5 - mouse.y * .3);',
+        '  col += vec3(1., .93, .82) * exp(-dot(v - pl, v - pl) * 5.) * 0.07;',// light follows the pointer
+        '  col *= 1. - scroll * 0.4;',
+        '  gl_FragColor = vec4(col, 1.);',
+        '}'
+      ].join('\n');
+
+      function sh(type, src) {
+        var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+        return s;
+      }
+      var prog = gl.createProgram();
+      gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS));
+      gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+      gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+      gl.useProgram(prog);
+      var buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+      var loc = gl.getAttribLocation(prog, 'p');
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      var U = {};
+      ['tex', 'res', 'img', 'mouse', 'scroll', 'time', 'intro'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+
+      var state = { mx: 0, my: 0, tx: 0, ty: 0, scroll: 0, visible: true, running: false, t0: 0, ready: false };
+      var image = new Image();
+      image.onload = function () { try { upload(); } catch (e) { /* e.g. file:// tainting: keep the photo */ } };
+      function upload() {
+        var t = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, t);
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, image);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.uniform1i(U.tex, 0);
+        gl.uniform2f(U.img, image.naturalWidth, image.naturalHeight);
+        state.ready = true; state.t0 = performance.now();
+        resize(); start();
+        raf(function () { hero.classList.add('gl-on'); });
+      }
+      image.src = 'assets/hero-commercial-interiors.jpg';
+
+      function resize() {
+        var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        var w = Math.round(hero.clientWidth * dpr), h = Math.round(hero.clientHeight * dpr);
+        if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+        gl.viewport(0, 0, w, h);
+        gl.uniform2f(U.res, w, h);
+      }
+      function frame(now) {
+        if (!state.visible || doc.hidden) { state.running = false; return; }
+        state.mx += (state.tx - state.mx) * 0.06;
+        state.my += (state.ty - state.my) * 0.06;
+        var t = (now - state.t0) / 1000;
+        var intro = Math.min(1, t / 2.2); intro = 1 - Math.pow(1 - intro, 3);
+        gl.uniform2f(U.mouse, state.mx, state.my);
+        gl.uniform1f(U.scroll, state.scroll);
+        gl.uniform1f(U.time, t);
+        gl.uniform1f(U.intro, intro);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        raf(frame);
+      }
+      function start() { if (state.ready && !state.running && state.visible) { state.running = true; raf(frame); } }
+
+      hero.addEventListener('pointermove', function (e) {
+        if (e.pointerType !== 'mouse') return;
+        var r = hero.getBoundingClientRect();
+        state.tx = ((e.clientX - r.left) / r.width) * 2 - 1;
+        state.ty = ((e.clientY - r.top) / r.height) * 2 - 1;
+      }, { passive: true });
+      hero.addEventListener('pointerleave', function () { state.tx = 0; state.ty = 0; });
+      window.addEventListener('scroll', function () {
+        state.scroll = Math.min(1, (window.scrollY || 0) / Math.max(1, hero.offsetHeight));
+      }, { passive: true });
+      window.addEventListener('resize', function () { if (state.ready) resize(); }, { passive: true });
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) { state.visible = es[0].isIntersecting; start(); }).observe(hero);
+      }
+      doc.addEventListener('visibilitychange', start);
+      cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); hero.classList.remove('gl-on'); state.ready = false; });
+    }
+
+    /* ── 2. Headline word-mask reveal ── */
+    try {
+      if (!reduce && 'IntersectionObserver' in window) {
+        var splitWords = function (el) {
+          var i = 0;
+          (function walk(node) {
+            [].slice.call(node.childNodes).forEach(function (c) {
+              if (c.nodeType === 3) {
+                var frag = doc.createDocumentFragment();
+                c.textContent.split(/(\s+)/).forEach(function (part) {
+                  if (!part) return;
+                  if (/^\s+$/.test(part)) { frag.appendChild(doc.createTextNode(part)); return; }
+                  var w = doc.createElement('span'); w.className = 'w';
+                  var s = doc.createElement('span'); s.textContent = part; s.style.setProperty('--i', i++);
+                  w.appendChild(s); frag.appendChild(w);
+                });
+                node.replaceChild(frag, c);
+              } else if (c.nodeType === 1) { walk(c); }
+            });
+          })(el);
+          el.classList.add('split-words');
+        };
+        var h1 = doc.querySelector('.page-hero-inner h1');
+        if (h1) { splitWords(h1); setTimeout(function () { h1.classList.add('words-in'); }, 380); }
+        var wio = new IntersectionObserver(function (es) {
+          es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('words-in'); wio.unobserve(e.target); } });
+        }, { threshold: 0.35 });
+        doc.querySelectorAll('main .section-heading').forEach(function (h) { splitWords(h); wio.observe(h); });
+      }
+    } catch (e) {}
+
+    /* ── 3. Layered depth: insets and numerals drift at their own speed; process line scrubs ── */
+    try {
+      var layers = [];
+      if (!reduce && !conn.saveData && window.innerWidth >= 861) {
+        doc.querySelectorAll('.media-inset').forEach(function (el) { layers.push({ el: el, k: -46 }); });
+        doc.querySelectorAll('.media-numeral').forEach(function (el) { layers.push({ el: el, k: 36 }); });
+      }
+      var proc = doc.querySelector('.mfg-process');
+      var steps = proc ? [].slice.call(proc.querySelectorAll('.mfg-step')) : [];
+      if (proc && !reduce) proc.classList.add('is-scrubbed');
+      /* Where each marker sits along the track (0 = first, 1 = last), and where the vertical track ends */
+      var marks = steps.map(function (s, i) { return i / Math.max(1, steps.length - 1); });
+      var vertical = false, trackStart = 0, trackLen = 1;
+      var measure = function () {
+        if (steps.length < 2) return;
+        var vert = vertical = window.matchMedia('(max-width: 860px)').matches;
+        var pos = steps.map(function (s) { return vert ? s.offsetTop : s.offsetLeft; });
+        var span = pos[pos.length - 1] - pos[0] || 1;
+        marks = pos.map(function (v) { return (v - pos[0]) / span; });
+        var mk0 = steps[0].querySelector(".mfg-step-num");
+        trackStart = pos[0] + (mk0 ? mk0.offsetHeight / 2 : 0); trackLen = span;
+        var last = steps[steps.length - 1], mk = last.querySelector('.mfg-step-num');
+        proc.style.setProperty('--tail', (proc.clientHeight - last.offsetTop - (mk ? mk.offsetHeight / 2 : 22)) + 'px');
+      };
+      if (proc) { measure(); window.addEventListener('resize', function () { raf(function () { measure(); if (!reduce) update(); }); }); window.addEventListener('load', measure); }
+      var ticking = false;
+      var update = function () {
+        ticking = false;
+        var vh = window.innerHeight;
+        var reads = layers.map(function (l) { return l.el.parentElement.getBoundingClientRect(); });
+        var pr = proc && !reduce ? proc.getBoundingClientRect() : null;
+        layers.forEach(function (l, i) {
+          var r = reads[i];
+          if (r.bottom < -200 || r.top > vh + 200) return;
+          var prog = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2);
+          l.el.style.translate = '0 ' + (Math.max(-1, Math.min(1, prog)) * l.k).toFixed(1) + 'px';
+        });
+        if (pr) {
+          var p = vertical
+            ? Math.max(0, Math.min(1, (vh * 0.65 - pr.top - trackStart) / trackLen))
+            : Math.max(0, Math.min(1, (vh * 0.85 - pr.top) / (vh * 0.55)));
+          proc.style.setProperty('--p', p.toFixed(3));
+          var cur = -1;
+          steps.forEach(function (s, i) { var lit = p >= marks[i] - 0.02; if (lit) cur = i; s.classList.toggle('is-lit', lit); });
+          steps.forEach(function (s, i) { s.classList.toggle('is-current', i === cur); });
+        }
+      };
+      if (layers.length || (proc && !reduce)) {
+        window.addEventListener('scroll', function () { if (!ticking) { ticking = true; raf(update); } }, { passive: true });
+        update();
+      }
+    } catch (e) {}
+  })();
+</script>
+
+<!-- 3D OFFICE EXPLORER + FURNITURE SHOWCASE (Three.js, loaded on demand, desktop + WebGL only).
+     Until it is ready — or if it never loads — the photo versions stay in place. -->
+<script type="importmap">
+  { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  } }
+</script>
+<script type="module">
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const conn = navigator.connection || {};
+  const hasGL = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } })();
+
+  if (innerWidth >= 861 && !conn.saveData && hasGL && 'IntersectionObserver' in window) {
+    let lib = null;
+    const load = () => lib || (lib = Promise.all([
+      import('three'),
+      import('three/addons/geometries/RoundedBoxGeometry.js'),
+      import('three/addons/environments/RoomEnvironment.js')
+    ]).then(([T, R, E]) => ({ THREE: T, RoundedBoxGeometry: R.RoundedBoxGeometry, RoomEnvironment: E.RoomEnvironment })));
+    const whenNear = (el, fn) => {
+      if (!el) return;
+      const io = new IntersectionObserver((es) => {
+        if (!es[0].isIntersecting) return;
+        io.disconnect();
+        load().then(fn).catch((e) => console.warn('3D view unavailable; showing photo instead.', e));
+      }, { rootMargin: '600px 0px' });
+      io.observe(el);
+    };
+    whenNear(document.getElementById('workspace-showcase'), initWorkspace);
+    whenNear(document.getElementById('furniture-showcase'), initFurniture);
+  }
+
+  /* ───────────── Shared: renderer, materials, furniture builders ───────────── */
+  function makeRenderer(L, canvas, alpha) {
+    const { THREE, RoomEnvironment } = L;
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha });
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    if (alpha) renderer.setClearColor(0x000000, 0);
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const env = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
+    return { renderer, env };
+  }
+
+  function addLights(THREE, scene, span) {
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xd9d2c6, 0.55));
+    const sun = new THREE.DirectionalLight(0xfff1dc, 2.4);
+    sun.position.set(span * 0.6, span * 1.1, span * 0.8);
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(2048, 2048);
+    sun.shadow.bias = -0.0004;
+    sun.shadow.normalBias = 0.02;
+    const c = sun.shadow.camera; c.left = -span; c.right = span; c.top = span; c.bottom = -span; c.near = 1; c.far = span * 4;
+    scene.add(sun);
+    const fill = new THREE.DirectionalLight(0xdfeeee, 0.5);
+    fill.position.set(-span, span * 0.6, -span * 0.4);
+    scene.add(fill);
+  }
+
+  const PAL = {
+    floor: 0xe6e2da, wall: 0xf3f1ec, oak: 0xc6a07a, walnut: 0x6e4e38, white: 0xf2f0eb, metal: 0x2f3638,
+    fabric: 0x86999a, screen: 0x1a1f22, seat: 0x3c4a4a, glass: 0xcfe5e5, leaf: 0x5d7c56, pot: 0xd6d0c6
+  };
+
+  function kit(L) {
+    const { THREE, RoundedBoxGeometry } = L;
+    const mat = (color, o = {}) => new THREE.MeshStandardMaterial({
+      color, roughness: o.r ?? 0.6, metalness: o.m ?? 0,
+      transparent: !!o.t, opacity: o.o ?? 1, depthWrite: !o.t, envMapIntensity: o.e ?? 0.6
+    });
+    // One material set per selectable group, so groups can be highlighted independently
+    const mats = () => ({
+      white: mat(PAL.white, { r: 0.45 }), oak: mat(PAL.oak, { r: 0.55 }), walnut: mat(PAL.walnut, { r: 0.5 }),
+      metal: mat(PAL.metal, { r: 0.35, m: 0.6 }), leg: mat(0xb9b6b0, { r: 0.35, m: 0.55 }), fabric: mat(PAL.fabric, { r: 0.95 }), screen: mat(PAL.screen, { r: 0.25, e: 1 }),
+      seat: mat(PAL.seat, { r: 0.9 }), glass: mat(PAL.glass, { r: 0.05, t: true, o: 0.26, e: 1.2 }), frame: mat(PAL.metal, { r: 0.4, m: 0.5 })
+    });
+    const box = (w, h, d, m, x, y, z, r = 0.012) => {
+      const rr = Math.min(r, w / 2 - 0.001, h / 2 - 0.001, d / 2 - 0.001);
+      const g = rr > 0.002 ? new RoundedBoxGeometry(w, h, d, 2, rr) : new THREE.BoxGeometry(w, h, d);
+      const mesh = new THREE.Mesh(g, m); mesh.position.set(x, y, z);
+      mesh.castShadow = !m.transparent; mesh.receiveShadow = true; return mesh;
+    };
+    const cyl = (rt, rb, h, m, x, y, z, seg = 16) => {
+      const mesh = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), m);
+      mesh.position.set(x, y, z); mesh.castShadow = true; mesh.receiveShadow = true; return mesh;
+    };
+    // Task chair: seat faces +z in local space
+    const chair = (m, x, z, rotY, scale = 1) => {
+      const g = new THREE.Group();
+      g.add(box(0.5, 0.07, 0.48, m.seat, 0, 0.47, 0, 0.03));
+      g.add(box(0.47, 0.52, 0.06, m.seat, 0, 0.8, -0.23, 0.03));
+      g.add(cyl(0.024, 0.024, 0.36, m.metal, 0, 0.27, 0, 10));
+      for (let i = 0; i < 5; i++) {
+        const a = (i / 5) * Math.PI * 2;
+        const leg = box(0.3, 0.03, 0.04, m.metal, Math.cos(a) * 0.15, 0.06, Math.sin(a) * 0.15, 0);
+        leg.rotation.y = -a; g.add(leg);
+      }
+      g.position.set(x, 0, z); g.rotation.y = rotY; g.scale.setScalar(scale); return g;
+    };
+    // Workstation desk: user sits on +z side, screen and monitor on the -z edge
+    const desk = (m, x, z, rotY) => {
+      const g = new THREE.Group(), w = 1.4, d = 0.7;
+      g.add(box(w, 0.03, d, m.white, 0, 0.735, 0, 0.008));
+      g.add(box(0.04, 0.72, d * 0.92, m.leg, -w / 2 + 0.04, 0.36, 0, 0.005));
+      g.add(box(0.04, 0.72, d * 0.92, m.leg, w / 2 - 0.04, 0.36, 0, 0.005));
+      g.add(box(w * 0.98, 0.36, 0.03, m.fabric, 0, 0.93, -d / 2 + 0.015, 0.01));
+      g.add(box(0.56, 0.33, 0.025, m.screen, 0, 1.03, -d / 2 + 0.17, 0.006));
+      g.add(box(0.06, 0.2, 0.04, m.metal, 0, 0.84, -d / 2 + 0.14, 0));
+      g.add(box(0.4, 0.56, 0.5, m.white, w / 2 - 0.3, 0.3, -0.04, 0.01));
+      g.add(box(0.36, 0.005, 0.005, m.metal, w / 2 - 0.3, 0.42, 0.212, 0));
+      g.position.set(x, 0, z); g.rotation.y = rotY; return g;
+    };
+    // Back-to-back cluster of four desks centred on (cx, cz)
+    const cluster = (m, cx, cz, withChairs = true) => {
+      const g = new THREE.Group();
+      [-0.7, 0.7].forEach((dx) => {
+        g.add(desk(m, cx + dx, cz + 0.35, 0));
+        g.add(desk(m, cx + dx, cz - 0.35, Math.PI));
+        if (withChairs) {
+          g.add(chair(m, cx + dx, cz + 1.0, Math.PI));
+          g.add(chair(m, cx + dx, cz - 1.0, 0));
+        }
+      });
+      return g;
+    };
+    // Framed glass partition between two points on one axis
+    const glassRun = (m, x1, z1, x2, z2, h = 2.7) => {
+      const g = new THREE.Group();
+      const len = Math.hypot(x2 - x1, z2 - z1), ang = Math.atan2(z2 - z1, x2 - x1);
+      const inner = new THREE.Group();
+      inner.add(box(len, h - 0.08, 0.02, m.glass, 0, h / 2, 0, 0));
+      inner.add(box(len, 0.05, 0.07, m.frame, 0, h - 0.025, 0, 0));
+      inner.add(box(len, 0.05, 0.07, m.frame, 0, 0.025, 0, 0));
+      const n = Math.max(1, Math.round(len / 1.3));
+      for (let i = 0; i <= n; i++) inner.add(box(0.045, h, 0.07, m.frame, -len / 2 + (len * i) / n, h / 2, 0, 0));
+      inner.position.set((x1 + x2) / 2, 0, (z1 + z2) / 2); inner.rotation.y = -ang;
+      g.add(inner); return g;
+    };
+    return { mat, mats, box, cyl, chair, desk, cluster, glassRun };
+  }
+
+  // Remember base colours so groups can be dimmed / tinted and restored
+  function registerGroup(THREE, group, key, m) {
+    group.userData.key = key;
+    group.userData.mats = Object.values(m);
+    group.userData.mats.forEach((mm) => { mm.userData.base = mm.color.clone(); mm.userData.baseOpacity = mm.opacity; });
+    group.traverse((o) => { if (o.isMesh) o.userData.key = key; });
+  }
+
+  /* ───────────── 3D office explorer ───────────── */
+  function initWorkspace(L) {
+    const { THREE } = L;
+    const ws = document.getElementById('workspace-showcase');
+    const wrap = ws.querySelector('.ws-3d');
+    const canvas = wrap.querySelector('canvas');
+    const label = wrap.querySelector('.ws-3d-label');
+    const scene3d = ws.querySelector('.ws-scene');
+    const viewToggle = ws.querySelector('.ws-view');
+    const K = kit(L);
+    const { renderer, env } = makeRenderer(L, canvas, false);
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xe9e5de);
+    scene.environment = env;
+    scene.fog = new THREE.Fog(0xe9e5de, 30, 55);
+    addLights(THREE, scene, 11);
+
+    // Shell: floor slab and two cut-away walls (not selectable)
+    const floorM = K.mat(PAL.floor, { r: 0.85 }), wallM = K.mat(PAL.wall, { r: 0.9 });
+    scene.add(K.box(16.4, 0.2, 10.4, floorM, 0, -0.1, 0, 0.06));
+    scene.add(K.box(16.4, 3, 0.15, wallM, 0, 1.5, -5.125, 0.02));
+    scene.add(K.box(0.15, 3, 10.4, wallM, -8.125, 1.5, 0, 0.02));
+    const plant = (x, z) => {
+      const g = new THREE.Group();
+      g.add(K.cyl(0.22, 0.18, 0.5, K.mat(PAL.pot, { r: 0.8 }), 0, 0.25, 0, 20));
+      const leaf = K.mat(PAL.leaf, { r: 0.9 });
+      [[0, 0.95, 0, 0.42], [0.15, 1.25, 0.05, 0.3], [-0.12, 1.2, -0.08, 0.28]].forEach(([a, b, c, r]) => {
+        const s = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 1), leaf); s.position.set(a, b, c); s.castShadow = true; g.add(s);
+      });
+      g.position.set(x, 0, z); return g;
+    };
+    scene.add(plant(7.3, 4.4), plant(-2.2, 4.5), plant(0.4, -4.5));
+
+    const groups = {};
+    const make = (key, build, info) => {
+      const m = K.mats(); const g = new THREE.Group(); build(g, m);
+      registerGroup(THREE, g, key, m); Object.assign(g.userData, info); groups[key] = g; scene.add(g);
+    };
+    // Open-plan workstations: four clusters of four
+    make('workstations', (g, m) => {
+      [[1.6, -2.0], [5.4, -2.0], [1.6, 1.6], [5.4, 1.6]].forEach(([x, z]) => g.add(K.cluster(m, x, z)));
+    }, { name: 'Workstations', target: [3.5, 0.6, -0.2], r: 13.5, az: 0.5, pol: 0.92, labelAt: [3.5, 1.7, -0.2] });
+    // Executive cabin (front-left)
+    make('cabins', (g, m) => {
+      g.add(K.box(2.1, 0.05, 0.9, m.walnut, -5.6, 0.75, 2.7, 0.012));
+      g.add(K.box(0.06, 0.73, 0.88, m.walnut, -6.6, 0.365, 2.7, 0.01));
+      g.add(K.box(0.06, 0.73, 0.88, m.walnut, -4.6, 0.365, 2.7, 0.01));
+      g.add(K.box(1.95, 0.5, 0.04, m.walnut, -5.6, 0.45, 3.1, 0.01));
+      g.add(K.box(0.5, 0.3, 0.03, m.screen, -5.6, 0.93, 2.42, 0.005));
+      g.add(K.box(2.3, 0.62, 0.45, m.oak, -5.6, 0.31, 0.95, 0.012));
+      g.add(K.chair(m, -5.6, 1.85, 0, 1.12));
+      g.add(K.chair(m, -6.1, 3.75, Math.PI));
+      g.add(K.chair(m, -5.1, 3.75, Math.PI));
+    }, { name: 'Executive Cabins', target: [-5.6, 0.6, 2.5], r: 8, az: 0.42, pol: 0.9, labelAt: [-5.6, 1.5, 2.7] });
+    // Conference room (back-left)
+    make('conference', (g, m) => {
+      g.add(K.box(3.6, 0.06, 1.25, m.walnut, -5.25, 0.74, -2.9, 0.02));
+      g.add(K.box(0.5, 0.71, 0.55, m.metal, -6.35, 0.355, -2.9, 0.01));
+      g.add(K.box(0.5, 0.71, 0.55, m.metal, -4.15, 0.355, -2.9, 0.01));
+      [-6.35, -5.25, -4.15].forEach((x) => { g.add(K.chair(m, x, -2.0, Math.PI)); g.add(K.chair(m, x, -3.8, 0)); });
+      g.add(K.chair(m, -7.45, -2.9, Math.PI / 2));
+      g.add(K.chair(m, -3.05, -2.9, -Math.PI / 2));
+      g.add(K.box(2.0, 1.15, 0.05, m.screen, -5.25, 1.55, -5.02, 0.01));
+    }, { name: 'Meeting & Conference', target: [-5.2, 0.6, -2.9], r: 8.5, az: 0.3, pol: 0.88, labelAt: [-5.25, 1.6, -2.9] });
+    // Glass partitions enclosing cabin and conference room
+    make('partitions', (g, m) => {
+      g.add(K.glassRun(m, -8.05, -0.8, -3.7, -0.8));
+      g.add(K.glassRun(m, -2.5, -5.05, -2.5, -0.8));
+      g.add(K.glassRun(m, -8.05, 0.6, -3.0, 0.6));
+      g.add(K.glassRun(m, -3.0, 0.6, -3.0, 3.3));
+    }, { name: 'Partitions', target: [-4.6, 1.2, -0.6], r: 12.5, az: 0.62, pol: 0.95, labelAt: [-3.0, 2.95, 1.9] });
+    // Full-height storage wall (back-right)
+    make('storage', (g, m) => {
+      for (let i = 0; i < 6; i++) {
+        const x = 1.6 + i * 1.0;
+        g.add(K.box(0.98, 2.2, 0.56, m.oak, x, 1.14, -4.75, 0.012));
+        g.add(K.box(0.02, 0.5, 0.02, m.metal, x + 0.4, 1.1, -4.46, 0));
+      }
+      g.add(K.box(6.0, 0.04, 0.58, m.white, 4.1, 0.02, -4.75, 0));
+    }, { name: 'Office Storage', target: [4.1, 1.1, -4.4], r: 8.5, az: 0.12, pol: 1.05, labelAt: [4.1, 2.5, -4.6] });
+
+    // Camera on a constrained orbit (spherical coords around a target)
+    const camera = new THREE.PerspectiveCamera(30, 4 / 3, 0.5, 80);
+    const OVER = { target: [0.2, 0.3, 0], r: 21, az: 0.58, pol: 0.96 };
+    const goal = { target: new THREE.Vector3(...OVER.target), r: OVER.r, az: OVER.az, pol: OVER.pol };
+    const cur = { target: goal.target.clone(), r: goal.r + 7, az: goal.az + 0.35, pol: goal.pol - 0.12 };
+    const drag = { az: 0, pol: 0 };
+    const placeCamera = () => {
+      const az = cur.az + drag.az, pol = Math.min(1.2, Math.max(0.62, cur.pol + drag.pol));
+      camera.position.set(
+        cur.target.x + cur.r * Math.sin(pol) * Math.sin(az),
+        cur.target.y + cur.r * Math.cos(pol),
+        cur.target.z + cur.r * Math.sin(pol) * Math.cos(az));
+      camera.lookAt(cur.target);
+    };
+
+    let selected = null, hovered = null, dirty = true, visible = false, running = false;
+    const grey = new THREE.Color(0xdedbd5), teal = new THREE.Color(0x026161), tmp = new THREE.Color();
+    const applyLook = () => {
+      Object.values(groups).forEach((g) => {
+        const isSel = g.userData.key === selected, dim = selected && !isSel, hov = g.userData.key === hovered && !isSel;
+        g.userData.mats.forEach((mm) => {
+          const base = mm.userData.base;
+          if (mm.transparent) {
+            mm.opacity = isSel ? 0.5 : dim ? 0.12 : mm.userData.baseOpacity;
+            mm.color.copy(isSel ? tmp.copy(base).lerp(teal, 0.45) : base);
+          } else {
+            mm.color.copy(dim ? tmp.copy(base).lerp(grey, 0.62) : base);
+          }
+          mm.emissive.copy(teal).multiplyScalar(isSel ? 0.16 : 0);
+          if (hov) mm.emissive.setRGB(0.07, 0.07, 0.07);
+        });
+      });
+      dirty = true; kick();
+    };
+    const focus = (key) => {
+      const g = groups[key]; if (!g) return;
+      selected = key;
+      goal.target.set(...g.userData.target); goal.r = g.userData.r; goal.az = g.userData.az; goal.pol = g.userData.pol;
+      drag.az = 0; drag.pol = 0;
+      applyLook();
+    };
+
+    // Keep in sync with the existing topic buttons and photo hotspots
+    ws.addEventListener('click', (e) => {
+      const t = e.target.closest('[data-ws-target]');
+      if (t) focus(t.getAttribute('data-ws-target'));
+    });
+
+    // Pointer: drag to orbit, click to select
+    const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+    const pick = (cx, cy) => {
+      const r = canvas.getBoundingClientRect();
+      ndc.set(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1);
+      ray.setFromCamera(ndc, camera);
+      const hit = ray.intersectObjects(Object.values(groups), true)[0];
+      return hit ? hit.object.userData.key : null;
+    };
+    let down = null;
+    canvas.addEventListener('pointerdown', (e) => { down = { x: e.clientX, y: e.clientY, az: drag.az, pol: drag.pol, moved: false }; canvas.setPointerCapture(e.pointerId); });
+    canvas.addEventListener('pointermove', (e) => {
+      if (down) {
+        const dx = e.clientX - down.x, dy = e.clientY - down.y;
+        if (Math.abs(dx) + Math.abs(dy) > 5) { down.moved = true; canvas.classList.add('is-dragging'); }
+        if (down.moved) {
+          drag.az = Math.max(-0.9, Math.min(0.9, down.az - dx * 0.006));
+          drag.pol = Math.max(-0.25, Math.min(0.2, down.pol - dy * 0.004));
+          dirty = true; kick();
+        }
+        return;
+      }
+      if (e.pointerType !== 'mouse') return;
+      const k = pick(e.clientX, e.clientY);
+      if (k !== hovered) { hovered = k; canvas.classList.toggle('is-hover', !!k); applyLook(); }
+    });
+    const end = (e) => {
+      if (!down) return;
+      const wasClick = !down.moved; down = null; canvas.classList.remove('is-dragging');
+      if (wasClick) {
+        const k = pick(e.clientX, e.clientY);
+        const chip = k && ws.querySelector('.ws-chip[data-ws-target="' + k + '"]');
+        if (chip) chip.click();   // drives the info panel, aria state and focus()
+      }
+    };
+    canvas.addEventListener('pointerup', end);
+    canvas.addEventListener('pointercancel', () => { down = null; canvas.classList.remove('is-dragging'); });
+    canvas.addEventListener('pointerleave', () => { if (hovered) { hovered = null; canvas.classList.remove('is-hover'); applyLook(); } });
+
+    // Size, visibility and an on-demand render loop
+    const resize = () => {
+      const w = wrap.clientWidth, h = wrap.clientHeight; if (!w || !h) return;
+      renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); dirty = true; kick();
+    };
+    new ResizeObserver(resize).observe(wrap);
+    new IntersectionObserver((es) => { visible = es[0].isIntersecting; kick(); }).observe(wrap);
+    const v3 = new THREE.Vector3();
+    const tick = () => {
+      if (!visible) { running = false; return; }
+      const k = reduce ? 1 : 0.075;
+      const d = Math.abs(cur.r - goal.r) + Math.abs(cur.az - goal.az) + Math.abs(cur.pol - goal.pol) + cur.target.distanceTo(goal.target);
+      if (d > 0.0005) {
+        cur.r += (goal.r - cur.r) * k; cur.az += (goal.az - cur.az) * k; cur.pol += (goal.pol - cur.pol) * k;
+        cur.target.lerp(goal.target, k); dirty = true;
+      }
+      if (dirty) {
+        placeCamera(); renderer.render(scene, camera); dirty = false;
+        const g = selected && groups[selected];
+        if (g) {
+          v3.set(...g.userData.labelAt).project(camera);
+          label.style.transform = 'translate(' + ((v3.x * 0.5 + 0.5) * wrap.clientWidth).toFixed(1) + 'px,' + ((-v3.y * 0.5 + 0.5) * wrap.clientHeight).toFixed(1) + 'px) translate(-50%,-130%)';
+          label.textContent = g.userData.name; label.classList.add('show');
+        } else label.classList.remove('show');
+      }
+      if (d > 0.0005 || dirty) requestAnimationFrame(tick); else running = false;
+    };
+    function kick() { if (!running && visible) { running = true; requestAnimationFrame(tick); } }
+
+    // View toggle: 3D model ⇄ photo
+    const setView = (v) => {
+      scene3d.classList.toggle('mode-3d', v === '3d');
+      viewToggle.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === v)));
+      if (v === '3d') { dirty = true; kick(); }
+    };
+    viewToggle.addEventListener('click', (e) => { const b = e.target.closest('button[data-view]'); if (b) setView(b.dataset.view); });
+
+    resize(); placeCamera(); renderer.render(scene, camera);
+    viewToggle.hidden = false;
+    setView('3d');
+    ws.querySelector('.ws-3d-hint').textContent = 'Drag to rotate · Click an element';
+    ws.classList.add('has-3d');
+  }
+
+  /* ───────────── Furniture showcase: rotatable workstation cluster ───────────── */
+  function initFurniture(L) {
+    const { THREE } = L;
+    const stage = document.querySelector('#furniture-showcase .fs-stage');
+    const canvas = stage.querySelector('.fs-canvas');
+    const pinsEl = stage.querySelector('.fs-pins');
+    const items = [...document.querySelectorAll('#furniture-showcase .fs-features li')];
+    const K = kit(L);
+    const { renderer, env } = makeRenderer(L, canvas, true);
+    const scene = new THREE.Scene();
+    scene.environment = env;
+    addLights(THREE, scene, 3);
+
+    const m = K.mats();
+    const model = new THREE.Group();
+    model.add(K.cluster(m, 0, 0, false));
+    model.add(K.chair(m, -0.7, 1.05, Math.PI));
+    model.add(K.chair(m, 0.7, -1.05, 0));
+    scene.add(model);
+    const catcher = new THREE.Mesh(new THREE.PlaneGeometry(12, 12), new THREE.ShadowMaterial({ opacity: 0.16 }));
+    catcher.rotation.x = -Math.PI / 2; catcher.receiveShadow = true; scene.add(catcher);
+
+    const camera = new THREE.PerspectiveCamera(28, 5 / 4, 0.1, 50);
+    camera.position.set(3.7, 2.7, 3.7); camera.lookAt(0, 0.5, 0);
+
+    // Feature anchors (model space) — wording comes from the existing manufacturing copy
+    const anchors = {
+      cnc: new THREE.Vector3(-1.36, 0.45, 0.62),      // CNC-cut end panel
+      finish: new THREE.Vector3(0.35, 0.76, 0.55),    // finished desktop surface
+      tolerance: new THREE.Vector3(1.1, 0.36, 0.56),  // storage pedestal
+      assemble: new THREE.Vector3(-0.35, 1.12, 0.0)   // screen and frame joint
+    };
+    const pins = {};
+    items.forEach((li, i) => {
+      const key = li.dataset.fs;
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'fs-pin'; b.tabIndex = -1; b.textContent = String(i + 1).padStart(2, '0');
+      b.addEventListener('click', () => setActive(key, true));
+      pinsEl.appendChild(b); pins[key] = b;
+      li.addEventListener('mouseenter', () => setActive(key, true));
+      li.addEventListener('click', () => setActive(key, true));
+    });
+
+    let rot = 0.35, rotGoal = 0.35, active = null, visible = false, running = false, lastUser = 0, dirty = true;
+    const camDir = new THREE.Vector3(camera.position.x, 0, camera.position.z).normalize();
+    const setActive = (key, turn) => {
+      active = key;
+      items.forEach((li) => li.classList.toggle('is-active', li.dataset.fs === key));
+      Object.entries(pins).forEach(([k, b]) => b.classList.toggle('is-active', k === key));
+      if (turn) {
+        // Rotate so the chosen feature faces the camera
+        const a = anchors[key];
+        if (Math.hypot(a.x, a.z) > 0.2) {
+          let want = Math.atan2(camDir.x, camDir.z) - Math.atan2(a.x, a.z);
+          while (want - rot > Math.PI) want -= Math.PI * 2;
+          while (want - rot < -Math.PI) want += Math.PI * 2;
+          rotGoal = want;
+        }
+        lastUser = performance.now();
+      }
+      dirty = true; kick();
+    };
+
+    let down = null;
+    canvas.addEventListener('pointerdown', (e) => { down = { x: e.clientX, r: rotGoal }; canvas.setPointerCapture(e.pointerId); canvas.classList.add('is-dragging'); });
+    canvas.addEventListener('pointermove', (e) => { if (!down) return; rotGoal = down.r + (e.clientX - down.x) * 0.01; lastUser = performance.now(); kick(); });
+    const up = () => { down = null; canvas.classList.remove('is-dragging'); };
+    canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
+
+    const resize = () => {
+      const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
+      renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); dirty = true; kick();
+    };
+    new ResizeObserver(resize).observe(stage);
+    new IntersectionObserver((es) => { visible = es[0].isIntersecting; kick(); }).observe(stage);
+
+    const v = new THREE.Vector3(), w = new THREE.Vector3();
+    // Render and pin the feature markers to their projected anchor points
+    const draw = () => {
+      model.rotation.y = rot;
+      model.updateMatrixWorld();
+      renderer.render(scene, camera);
+      Object.entries(anchors).forEach(([k, a]) => {
+        w.copy(a).applyMatrix4(model.matrixWorld);
+        const facing = (w.x * camDir.x + w.z * camDir.z) > -0.15 || Math.hypot(a.x, a.z) < 0.2;
+        v.copy(w).project(camera);
+        pins[k].style.transform = 'translate(' + ((v.x * 0.5 + 0.5) * stage.clientWidth).toFixed(1) + 'px,' + ((-v.y * 0.5 + 0.5) * stage.clientHeight).toFixed(1) + 'px)';
+        pins[k].classList.toggle('is-hidden', !facing);
+      });
+    };
+    let last = performance.now();
+    const tick = (now) => {
+      if (!visible) { running = false; return; }
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      const idle = !reduce && !down && now - lastUser > 3500;
+      if (idle) rotGoal += dt * 0.22;
+      const before = rot;
+      rot += (rotGoal - rot) * (reduce ? 1 : 0.08);
+      model.rotation.y = rot;
+      if (Math.abs(rot - before) > 1e-5 || dirty) { draw(); dirty = false; }
+      if (idle || Math.abs(rotGoal - rot) > 1e-4) requestAnimationFrame(tick); else running = false;
+    };
+    function kick() { if (!running && visible) { running = true; last = performance.now(); requestAnimationFrame(tick); } }
+
+    resize();
+    draw();
+    stage.classList.add('is-3d');
+  }
+</script>
 </body>
 </html>
 
