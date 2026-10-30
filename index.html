@@ -3806,19 +3806,34 @@
       assemble: new THREE.Vector3(-0.35, 1.12, 0.0)   // screen and frame joint
     };
     const pins = {};
+    // Once the visitor interacts, scroll no longer steers the model (see fsStep below)
+    let userLed = false;
+    const byUser = (key) => { userLed = true; setActive(key, true); };
     items.forEach((li, i) => {
       const key = li.dataset.fs;
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'fs-pin'; b.tabIndex = -1; b.textContent = String(i + 1).padStart(2, '0');
-      b.addEventListener('click', () => setActive(key, true));
+      b.addEventListener('click', () => byUser(key));
       pinsEl.appendChild(b); pins[key] = b;
-      li.addEventListener('mouseenter', () => setActive(key, true));
-      li.addEventListener('click', () => setActive(key, true));
+      li.addEventListener('mouseenter', () => byUser(key));
+      li.addEventListener('click', () => byUser(key));
     });
+    // Callout beside the active pin, reusing the feature's existing title
+    const callout = document.createElement('div');
+    callout.className = 'fs-callout'; callout.setAttribute('aria-hidden', 'true');
+    pinsEl.appendChild(callout);
+    const calloutFor = (key) => {
+      const i = items.findIndex((li) => li.dataset.fs === key);
+      const t = items[i] && items[i].querySelector('strong');
+      callout.innerHTML = '';
+      const n = document.createElement('b'); n.textContent = String(i + 1).padStart(2, '0');
+      callout.append(n, t ? t.textContent : '');
+    };
 
     let rot = 0.35, rotGoal = 0.35, active = null, visible = false, running = false, lastUser = 0, dirty = true;
     const camDir = new THREE.Vector3(camera.position.x, 0, camera.position.z).normalize();
     const setActive = (key, turn) => {
+      if (key !== active) calloutFor(key);
       active = key;
       items.forEach((li) => li.classList.toggle('is-active', li.dataset.fs === key));
       Object.entries(pins).forEach(([k, b]) => b.classList.toggle('is-active', k === key));
@@ -3837,7 +3852,7 @@
     };
 
     let down = null;
-    canvas.addEventListener('pointerdown', (e) => { down = { x: e.clientX, r: rotGoal }; canvas.setPointerCapture(e.pointerId); canvas.classList.add('is-dragging'); });
+    canvas.addEventListener('pointerdown', (e) => { userLed = true; down = { x: e.clientX, r: rotGoal }; canvas.setPointerCapture(e.pointerId); canvas.classList.add('is-dragging'); });
     canvas.addEventListener('pointermove', (e) => { if (!down) return; rotGoal = down.r + (e.clientX - down.x) * 0.01; lastUser = performance.now(); kick(); });
     const up = () => { down = null; canvas.classList.remove('is-dragging'); };
     canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
@@ -3859,10 +3874,36 @@
         w.copy(a).applyMatrix4(model.matrixWorld);
         const facing = (w.x * camDir.x + w.z * camDir.z) > -0.15 || Math.hypot(a.x, a.z) < 0.2;
         v.copy(w).project(camera);
-        pins[k].style.transform = 'translate(' + ((v.x * 0.5 + 0.5) * stage.clientWidth).toFixed(1) + 'px,' + ((-v.y * 0.5 + 0.5) * stage.clientHeight).toFixed(1) + 'px)';
+        // `translate` (not `transform`) so the active pin's CSS scale doesn't push it off its anchor
+        pins[k].style.translate = ((v.x * 0.5 + 0.5) * stage.clientWidth).toFixed(1) + 'px ' + ((-v.y * 0.5 + 0.5) * stage.clientHeight).toFixed(1) + 'px';
         pins[k].classList.toggle('is-hidden', !facing);
+        if (k === active) {
+          // Flip the callout to the pin's left when it is near the right edge of the stage
+          const px = (v.x * 0.5 + 0.5) * stage.clientWidth, py = (-v.y * 0.5 + 0.5) * stage.clientHeight;
+          const left = px > stage.clientWidth * 0.62;
+          callout.style.transform = 'translate(' + (left ? px - 24 : px + 24).toFixed(1) + 'px,' + (py - 20).toFixed(1) + 'px)' + (left ? ' translateX(-100%)' : '');
+          callout.classList.toggle('show', facing);
+        }
       });
     };
+
+    // Scroll hooks used by the optional GSAP layer: camera dolly (p 0..1, 0.5 = original framing)
+    // and stepping through the features in order until the visitor takes over
+    const camBase = camera.position.clone();
+    const applyCam = (p) => {
+      const k = 1 + (0.5 - p) * 0.16, ky = 1 + (0.5 - p) * 0.24;
+      camera.position.set(camBase.x * k, camBase.y * ky, camBase.z * k);
+      camera.lookAt(0, 0.5, 0);
+    };
+    if (!reduce) {
+      if (typeof stage.fsCam === 'number') applyCam(stage.fsCam);
+      stage.fsCamera = (p) => { applyCam(p); dirty = true; kick(); };
+      stage.fsStep = (i) => {
+        if (userLed || !items[i]) return;
+        const key = items[i].dataset.fs;
+        if (key !== active) setActive(key, true);
+      };
+    }
     let last = performance.now();
     const tick = (now) => {
       if (!visible) { running = false; return; }
@@ -3881,6 +3922,255 @@
     draw();
     stage.classList.add('is-3d');
   }
+</script>
+
+<!-- GSAP SCROLL EFFECTS — cinematic layer for the hero exit, Capabilities, furniture showcase and manufacturing.
+     GSAP loads after page load, when idle, on screens >= 768px with motion allowed (never on phones, data-saver
+     or reduced motion). Nothing is hidden by CSS: if GSAP never loads the page looks as designed.
+     The manufacturing progress line and markers stay driven by their existing script (this only reads its --p). -->
+<style id="gsap-scroll">
+  /* ── Capabilities: editorial composition (static layout, works without JS) ── */
+  #segments .segments-grid { counter-reset: seg; }
+  #segments .segment-card { --seg: var(--brand-accent); counter-increment: seg; }
+  #segments .segment-card:nth-child(2) { --seg: var(--brand-accent-2); }
+  #segments .segment-card:nth-child(3) { --seg: #3a9e9e; }
+  #segments .segment-card-img { position: relative; }
+  #segments .segment-card-img::after {
+    content: ''; position: absolute; inset: auto 0 0 0; height: 3px; background: var(--seg); pointer-events: none;
+  }
+  #segments .segment-card-body::before {
+    content: counter(seg, decimal-leading-zero); font-family: var(--font-display); font-size: .72rem; font-weight: 700;
+    letter-spacing: .16em; color: var(--seg);
+  }
+  #segments .segment-card:hover .segment-card-title { color: var(--seg); }
+  #segments .segment-card-title { transition: color .35s ease; }
+  @media (min-width: 1024px) {
+    #segments .segments-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 2.25rem; align-items: start; }
+    #segments .segment-card:nth-child(1) .segment-card-img { aspect-ratio: 4 / 5; }
+    #segments .segment-card:nth-child(2) { margin-top: 5.5rem; }
+    #segments .segment-card:nth-child(2) .segment-card-img { aspect-ratio: 1 / 1; }
+    #segments .segment-card:nth-child(3) { margin-top: 2.75rem; }
+    #segments .segment-card:nth-child(3) .segment-card-img { aspect-ratio: 5 / 4; }
+    #segments .segment-card:nth-child(1) .segment-card-title { font-size: 1.35rem; }
+  }
+  /* Word mask for card titles (spans added by JS only when animating) */
+  .gw { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
+  .gw > span { display: inline-block; }
+
+  /* ── Depth layer: separate translate/scale/rotate properties so existing transforms keep working ── */
+  html.gsap-depth #hero { transform-origin: 50% 100%; scale: calc(1 - var(--hero-out, 0) * .07); clip-path: inset(0 round calc(var(--hero-out, 0) * 32px)); }
+  html.gsap-depth #segments .segment-card { translate: 0 var(--gs-card-y, 0px); }
+  html.gsap-depth #segments .segment-card-img img { scale: var(--gs-img-s, 1.1); translate: 0 var(--gs-img-y, 0%); }
+  html.gsap-depth #furniture-showcase .fs-layout { perspective: 1600px; }
+  html.gsap-depth #furniture-showcase .fs-stage {
+    translate: 0 var(--gs-depth, 0px); scale: var(--gs-fs-s, 1); rotate: x var(--gs-fs-rx, 0deg); transform-origin: 50% 100%;
+  }
+
+  /* ── Furniture: feature callout that follows the active pin (created by the 3D script) ── */
+  .fs-callout {
+    position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; white-space: nowrap;
+    padding: .5rem .85rem .5rem .75rem; border-radius: 10px; font-family: var(--font-display); font-size: .8rem; font-weight: 700;
+    color: var(--brand-fg); background: rgba(255,255,255,.96); box-shadow: 0 10px 28px rgba(20,40,40,.14);
+    border-left: 3px solid var(--brand-accent-2); opacity: 0; transition: opacity .45s ease;
+  }
+  .fs-callout b { display: block; font-size: .62rem; letter-spacing: .14em; color: var(--brand-accent-2); margin-bottom: .1rem; }
+  .fs-callout.show { opacity: 1; }
+
+  /* ── Manufacturing: glowing head on the existing progress line + dimmed steps until reached ── */
+  .mfg-process.has-head .mfg-step { z-index: 2; }
+  .mfg-head {
+    position: absolute; z-index: 1; pointer-events: none; height: 0;
+    left: calc(var(--mk) / 2); right: calc((100% - 4 * var(--gap)) / 5 - var(--mk) / 2); top: calc(var(--mk) / 2);
+  }
+  .mfg-head > i { position: absolute; inset: 0; translate: calc(var(--p, 0) * 100%) 0; }
+  .mfg-head > i::before {
+    content: ''; position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%;
+    background: #fff; box-shadow: 0 0 0 4px rgba(94,206,206,.22), 0 0 18px 3px rgba(94,206,206,.5);
+  }
+  @media (max-width: 860px) {
+    .mfg-head { right: auto; width: 0; height: auto; left: calc(var(--mk) / 2); bottom: var(--tail, calc(var(--mk) / 2)); }
+    .mfg-head > i { translate: 0 calc(var(--p, 0) * 100%); }
+  }
+  html.js .mfg-process.has-head .mfg-step-text { transition: opacity .5s ease; }
+  html.js .mfg-process.has-head .mfg-step:not(.is-lit) .mfg-step-text { opacity: .45; }
+  .mfg-scan {
+    position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0;
+    background: linear-gradient(180deg, transparent 0%, rgba(94,206,206,0) 70%, rgba(94,206,206,.22) 96%, rgba(190,255,255,.7) 100%);
+  }
+</style>
+<script>
+  (function () {
+    'use strict';
+    try {
+      var doc = document, root = doc.documentElement;
+      var BASE = '(min-width: 768px) and (prefers-reduced-motion: no-preference)';
+      var DEPTH = '(min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)';
+      var conn = navigator.connection || {};
+      if (!window.matchMedia || !matchMedia(BASE).matches || conn.saveData || !('IntersectionObserver' in window) || !window.Promise) return;
+
+      var CDN = 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/';
+      var load = function (src) {
+        return new Promise(function (ok, fail) {
+          var s = doc.createElement('script');
+          s.src = src; s.async = true; s.onload = ok; s.onerror = fail;
+          doc.head.appendChild(s);
+        });
+      };
+
+      // Wrap each word in a mask so it can rise into view; the text itself is unchanged
+      function splitWords(el) {
+        if (!el.querySelector('.gw')) {
+          var words = el.textContent.trim().split(/\s+/);
+          el.textContent = '';
+          words.forEach(function (w, i) {
+            var m = doc.createElement('span'); m.className = 'gw';
+            var s = doc.createElement('span'); s.textContent = w;
+            m.appendChild(s); el.appendChild(m);
+            if (i < words.length - 1) el.appendChild(doc.createTextNode(' '));
+          });
+        }
+        return el.querySelectorAll('.gw > span');
+      }
+
+      function init() {
+        var gsap = window.gsap, ST = window.ScrollTrigger;
+        if (!gsap || !ST) return;
+        gsap.registerPlugin(ST);
+        // Only animate content the visitor hasn't reached yet, so nothing visible ever blinks out
+        var below = function (el) { return el.getBoundingClientRect().top > window.innerHeight; };
+
+        gsap.matchMedia().add({ base: BASE, depth: DEPTH }, function (ctx) {
+          var c = ctx.conditions;
+          if (!c.base) return;
+          if (c.depth) root.classList.add('gsap-depth');
+
+          /* 1. Hero exit: the hero recedes into a rounded card as the next section arrives */
+          var hero = doc.getElementById('hero');
+          if (hero && c.depth) {
+            gsap.fromTo(hero, { '--hero-out': 0 }, {
+              '--hero-out': 1, ease: 'none',
+              scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.5 }
+            });
+          }
+
+          /* 2. Capabilities: word-mask titles, staggered copy, layered column + image parallax */
+          var cards = doc.querySelectorAll('#segments .segment-card');
+          var cardDrift = [36, 96, 64];
+          cards.forEach(function (card, i) {
+            var title = card.querySelector('.segment-card-title');
+            var rest = card.querySelectorAll('.segment-card-text, .segment-card-cta');
+            if (title && below(card)) {
+              var tl = gsap.timeline({ scrollTrigger: { trigger: card, start: 'top 85%', once: true } });
+              tl.from(splitWords(title), { yPercent: 110, duration: 0.9, stagger: 0.05, ease: 'power4.out' }, 0.25)
+                .from(rest, { opacity: 0, y: 16, duration: 0.8, stagger: 0.1, ease: 'power3.out', clearProps: 'opacity,transform' }, 0.45);
+            }
+            var img = card.querySelector('.segment-card-img img');
+            if (img && c.depth) {
+              var k = cardDrift[i] || 48;
+              gsap.timeline({ scrollTrigger: { trigger: card, start: 'top bottom', end: 'bottom top', scrub: 0.6 } })
+                .fromTo(card, { '--gs-card-y': k + 'px' }, { '--gs-card-y': -k + 'px', ease: 'none', duration: 1 }, 0)
+                .fromTo(img, { '--gs-img-y': '4%' }, { '--gs-img-y': '-4%', ease: 'none', duration: 1 }, 0)
+                .fromTo(img, { '--gs-img-s': 1.24 }, { '--gs-img-s': 1.1, ease: 'power2.out', duration: 0.45 }, 0);
+            }
+          });
+
+          /* 3. Furniture showcase: stage tilts in, camera eases closer, features are walked through in order */
+          var fs = doc.getElementById('furniture-showcase');
+          if (fs) {
+            var list = fs.querySelector('.fs-features');
+            if (list && below(list)) {
+              gsap.from(list.children, {
+                opacity: 0, x: -14, duration: 0.7, stagger: 0.08, ease: 'power2.out', clearProps: 'opacity,transform',
+                scrollTrigger: { trigger: list, start: 'top 85%', once: true }
+              });
+            }
+            var stage = fs.querySelector('.fs-stage');
+            if (stage && c.depth) {
+              gsap.timeline({ scrollTrigger: { trigger: fs, start: 'top bottom', end: 'bottom top', scrub: 0.6 } })
+                .fromTo(stage, { '--gs-depth': '40px' }, { '--gs-depth': '-40px', ease: 'none', duration: 1 }, 0)
+                .fromTo(stage, { '--gs-fs-rx': '9deg', '--gs-fs-s': 0.93 }, { '--gs-fs-rx': '0deg', '--gs-fs-s': 1, ease: 'power2.out', duration: 0.45 }, 0);
+              // The 3D script exposes fsCamera/fsStep on the stage once the model is ready; until then only the value is stored
+              var cam = { p: 0.5 };
+              gsap.fromTo(cam, { p: 0 }, {
+                p: 1, ease: 'none',
+                onUpdate: function () { stage.fsCam = cam.p; if (stage.fsCamera) stage.fsCamera(cam.p); },
+                scrollTrigger: {
+                  trigger: fs, start: 'top bottom', end: 'bottom top', scrub: 0.8,
+                  onUpdate: function (self) {
+                    var n = fs.querySelectorAll('.fs-features li').length;
+                    var t = (self.progress - 0.32) / 0.4;
+                    if (stage.fsStep && t >= 0 && n) stage.fsStep(Math.min(n - 1, Math.floor(t * n)));
+                  }
+                }
+              });
+            }
+          }
+
+          /* 4. Manufacturing: the dark section opens up, a light sweep crosses the factory photo,
+                and a glowing head rides the existing progress line (driven by its own --p) */
+          var mfg = doc.getElementById('manufacturing-capability');
+          if (mfg) {
+            if (c.depth) {
+              gsap.fromTo(mfg, { clipPath: 'inset(0% 3% 0% 3% round 40px)' }, {
+                clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none',
+                scrollTrigger: { trigger: mfg, start: 'top bottom', end: 'top 20%', scrub: 0.5 }
+              });
+            }
+            var proc = mfg.querySelector('.mfg-process.is-scrubbed');
+            if (proc && !proc.querySelector('.mfg-head')) {
+              var head = doc.createElement('span');
+              head.className = 'mfg-head'; head.setAttribute('aria-hidden', 'true');
+              head.appendChild(doc.createElement('i'));
+              proc.appendChild(head); proc.classList.add('has-head');
+            }
+            var photo = mfg.querySelector('.mfg-image');
+            if (photo && below(photo)) {
+              var scan = doc.createElement('span');
+              scan.className = 'mfg-scan'; scan.setAttribute('aria-hidden', 'true');
+              photo.appendChild(scan);
+              gsap.timeline({ scrollTrigger: { trigger: photo, start: 'top 70%', once: true }, delay: 0.5 })
+                .set(scan, { opacity: 1 })
+                .fromTo(scan, { yPercent: -100 }, { yPercent: 100, duration: 1.8, ease: 'power2.inOut' })
+                .to(scan, { opacity: 0, duration: 0.3 }, '-=0.3');
+            }
+          }
+
+          /* Section transition: draw the divider line in */
+          doc.querySelectorAll('main .section-divider').forEach(function (line) {
+            if (!below(line)) return;
+            gsap.from(line, {
+              scaleX: 0, duration: 1.2, ease: 'power3.inOut', clearProps: 'transform',
+              scrollTrigger: { trigger: line, start: 'top 90%', once: true }
+            });
+          });
+
+          return function () { root.classList.remove('gsap-depth'); };
+        });
+        // No extra ScrollTrigger.refresh() calls: a full re-measure during scrolling caused dropped frames
+        // that made the page's existing scroll reveals miss. ScrollTrigger's own load/resize refresh is enough.
+      }
+
+      function boot() {
+        (window.gsap ? Promise.resolve() : load(CDN + 'gsap.min.js'))
+          .then(function () { return window.ScrollTrigger ? null : load(CDN + 'ScrollTrigger.min.js'); })
+          .then(init)
+          .catch(function () { /* CDN unavailable: page stays as designed */ });
+      }
+
+      // Fetch only once an animated section is approaching, after load and while the main thread is idle
+      function watch() {
+        var els = ['segments', 'furniture-showcase', 'manufacturing-capability'].map(function (id) { return doc.getElementById(id); }).filter(Boolean);
+        if (!els.length) return;
+        var io = new IntersectionObserver(function (es) {
+          if (!es.some(function (e) { return e.isIntersecting; })) return;
+          io.disconnect(); boot();
+        }, { rootMargin: '100% 0px' });
+        els.forEach(function (el) { io.observe(el); });
+      }
+      var idle = function () { (window.requestIdleCallback || function (f) { setTimeout(f, 300); })(watch, { timeout: 3000 }); };
+      if (doc.readyState === 'complete') idle(); else window.addEventListener('load', idle, { once: true });
+    } catch (e) { /* optional enhancement */ }
+  })();
 </script>
 </body>
 </html>
