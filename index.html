@@ -3944,14 +3944,13 @@
   }
   #segments .segment-card:hover .segment-card-title { color: var(--seg); }
   #segments .segment-card-title { transition: color .35s ease; }
-  @media (min-width: 1024px) {
-    #segments .segments-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 2.25rem; align-items: start; }
-    #segments .segment-card:nth-child(1) .segment-card-img { aspect-ratio: 4 / 5; }
-    #segments .segment-card:nth-child(2) { margin-top: 5.5rem; }
-    #segments .segment-card:nth-child(2) .segment-card-img { aspect-ratio: 1 / 1; }
-    #segments .segment-card:nth-child(3) { margin-top: 2.75rem; }
-    #segments .segment-card:nth-child(3) .segment-card-img { aspect-ratio: 5 / 4; }
-    #segments .segment-card:nth-child(1) .segment-card-title { font-size: 1.35rem; }
+  /* Desktop: one row of three equal-width, equal-height cards (grid stretch + flex body keeps CTAs aligned) */
+  @media (min-width: 861px) {
+    #segments .segments-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; align-items: stretch; }
+  }
+  /* Tablet two-column layout: centre the third card under the first two instead of leaving it hanging left */
+  @media (min-width: 640px) and (max-width: 860px) {
+    #segments .segment-card:nth-child(3):last-child { grid-column: 1 / -1; justify-self: center; width: calc((100% - 1.75rem) / 2); }
   }
   /* Word mask for card titles (spans added by JS only when animating) */
   .gw { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
@@ -3959,7 +3958,6 @@
 
   /* ── Depth layer: separate translate/scale/rotate properties so existing transforms keep working ── */
   html.gsap-depth #hero { transform-origin: 50% 100%; scale: calc(1 - var(--hero-out, 0) * .07); clip-path: inset(0 round calc(var(--hero-out, 0) * 32px)); }
-  html.gsap-depth #segments .segment-card { translate: 0 var(--gs-card-y, 0px); }
   html.gsap-depth #segments .segment-card-img img { scale: var(--gs-img-s, 1.1); translate: 0 var(--gs-img-y, 0%); }
   html.gsap-depth #furniture-showcase .fs-layout { perspective: 1600px; }
   html.gsap-depth #furniture-showcase .fs-stage {
@@ -4053,10 +4051,10 @@
             });
           }
 
-          /* 2. Capabilities: word-mask titles, staggered copy, layered column + image parallax */
+          /* 2. Capabilities: word-mask titles, staggered copy, image parallax inside each card.
+                The cards themselves are never moved, so the row always stays aligned. */
           var cards = doc.querySelectorAll('#segments .segment-card');
-          var cardDrift = [36, 96, 64];
-          cards.forEach(function (card, i) {
+          cards.forEach(function (card) {
             var title = card.querySelector('.segment-card-title');
             var rest = card.querySelectorAll('.segment-card-text, .segment-card-cta');
             if (title && below(card)) {
@@ -4066,9 +4064,7 @@
             }
             var img = card.querySelector('.segment-card-img img');
             if (img && c.depth) {
-              var k = cardDrift[i] || 48;
               gsap.timeline({ scrollTrigger: { trigger: card, start: 'top bottom', end: 'bottom top', scrub: 0.6 } })
-                .fromTo(card, { '--gs-card-y': k + 'px' }, { '--gs-card-y': -k + 'px', ease: 'none', duration: 1 }, 0)
                 .fromTo(img, { '--gs-img-y': '4%' }, { '--gs-img-y': '-4%', ease: 'none', duration: 1 }, 0)
                 .fromTo(img, { '--gs-img-s': 1.24 }, { '--gs-img-s': 1.1, ease: 'power2.out', duration: 0.45 }, 0);
             }
