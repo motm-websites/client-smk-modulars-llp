@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://smkinterior.in/sitemap.xml
+Sitemap: https://smkinterior.in/pseo-sitemap.xml
