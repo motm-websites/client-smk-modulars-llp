@@ -1,0 +1,17 @@
+# SMK Modulars LLP
+
+> SMK Modulars LLP is a commercial interior fit-out company in India with in-house modular furniture manufacturing for corporate offices, hotels and hospitals.
+
+## Main pages
+
+- [Home](https://smkinterior.in/): Commercial Interiors & Modular Furniture Manufacturing
+- [Corporate Offices](https://smkinterior.in/#corporate-office)
+- [Hotel FF&E](https://smkinterior.in/#hotel-ffe)
+- [Hospital Interiors](https://smkinterior.in/#hospital-interiors)
+- [In-House Manufacturing](https://smkinterior.in/#manufacturing-capability)
+- [Start Your Project Conversation](https://smkinterior.in/#enquiry-form)
+
+## Guides
+
+- [Guides sitemap](https://smkinterior.in/pseo-sitemap.xml): all published guide pages
+- [Sitemap](https://smkinterior.in/sitemap.xml)

@@ -14,10 +14,14 @@
   <meta property="og:url" content="https://example.com/">
   <meta property="og:image" content="https://example.com/assets/hero-commercial-interiors.jpg">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/hero-commercial-interiors.jpg" fetchpriority="high">
+  <!-- Self-hosted Google Fonts (same Latin variable files Google served for wght 400–700): removes two third-party origins from the render path -->
+  <style>
+    @font-face { font-family: 'Manrope'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(assets/fonts/manrope-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(assets/fonts/inter-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  </style>
+  <link rel="preload" as="image" href="assets/hero-commercial-interiors.webp" type="image/webp" fetchpriority="high">
+  <link rel="preload" as="font" href="assets/fonts/inter-latin.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="assets/fonts/manrope-latin.woff2" type="font/woff2" crossorigin>
 
   <link rel="canonical" href="https://smkinterior.in/">
   <link rel="icon" type="image/png" sizes="500x500" href="assets\smk-site-icon-clean.png">
@@ -266,6 +270,7 @@ hotel casegoods manufacturer.
     .page-hero-bg {
       position: absolute; inset: 0;
       background-image: url('assets/hero-commercial-interiors.jpg');
+      background-image: image-set(url('assets/hero-commercial-interiors.webp') type('image/webp'), url('assets/hero-commercial-interiors.jpg') type('image/jpeg'));
       background-size: cover; background-position: center;
       transform: scale(1.03);
       animation: heroZoom 12s ease-out forwards;
@@ -1751,7 +1756,7 @@ hotel casegoods manufacturer.
     </section>
 
     <!-- ══════════════════════ TRUST BAR / MARQUEE ══════════════════════ -->
-    <div class="trust-bar" id="trust-bar" aria-label="Key credentials">
+    <div class="trust-bar" id="trust-bar" role="group" aria-label="Key credentials">
       <div class="marquee-track" aria-hidden="true">
         <!-- First set -->
         <div class="marquee-item">
@@ -1822,7 +1827,7 @@ hotel casegoods manufacturer.
         </div>
           </div>
           <div class="positioning-image reveal-right">
-            <img src="assets/single-partner-coordination.jpg" alt="Commercial interior project showing coordinated manufacturing and site installation under one project team" loading="lazy">
+            <img src="assets/single-partner-coordination.webp" alt="Commercial interior project showing coordinated manufacturing and site installation under one project team" loading="lazy">
           </div>
         </div>
       </div>
@@ -1839,7 +1844,7 @@ hotel casegoods manufacturer.
         <div class="segments-grid stagger">
           <div class="segment-card">
             <div class="segment-card-img">
-              <img src="assets/segment-corporate-office.jpg" alt="Corporate office interior segment showing workstations, executive cabin and meeting room" loading="lazy">
+              <img src="assets/segment-corporate-office.webp" alt="Corporate office interior segment showing workstations, executive cabin and meeting room" loading="lazy">
             </div>
             <div class="segment-card-body">
               <h3 class="segment-card-title">Corporate Office Interiors</h3>
@@ -1849,7 +1854,7 @@ hotel casegoods manufacturer.
           </div>
           <div class="segment-card">
             <div class="segment-card-img">
-              <img src="assets/segment-hotel-ffe.jpg" alt="Hotel FF&E segment showing branded guestroom furniture at scale" loading="lazy">
+              <img src="assets/segment-hotel-ffe.webp" alt="Hotel FF&E segment showing branded guestroom furniture at scale" loading="lazy">
             </div>
             <div class="segment-card-body">
               <h3 class="segment-card-title">Hotel FF&amp;E</h3>
@@ -1859,7 +1864,7 @@ hotel casegoods manufacturer.
           </div>
           <div class="segment-card">
             <div class="segment-card-img">
-              <img src="assets/segment-hospital-interiors.jpg" alt="Hospital interiors segment showing waiting area, reception casework and consultation areas" loading="lazy">
+              <img src="assets/segment-hospital-interiors.webp" alt="Hospital interiors segment showing waiting area, reception casework and consultation areas" loading="lazy">
             </div>
             <div class="segment-card-body">
               <h3 class="segment-card-title">Hospital Interiors and Furniture</h3>
@@ -1886,7 +1891,7 @@ hotel casegoods manufacturer.
           <div class="ws-stage reveal">
             <div class="ws-scene">
               <div class="ws-zoom">
-                <img src="assets/segment-corporate-office.jpg" alt="Corporate office interior with open-plan workstations, a glass-walled executive cabin, a meeting room and office storage" width="800" height="600" loading="lazy" decoding="async">
+                <img src="assets/segment-corporate-office.webp" alt="Corporate office interior with open-plan workstations, a glass-walled executive cabin, a meeting room and office storage" width="800" height="600" loading="lazy" decoding="async">
                 <div class="ws-vignette" aria-hidden="true"></div>
                 <button type="button" class="ws-hotspot" data-ws-target="workstations" style="--x:70%;--y:66%" aria-label="Workstations" aria-controls="ws-items"><span class="ws-hotspot-dot"></span><span class="ws-hotspot-label" aria-hidden="true">Workstations</span></button>
                 <button type="button" class="ws-hotspot" data-ws-target="cabins" style="--x:22%;--y:66%" aria-label="Executive cabins" aria-controls="ws-items"><span class="ws-hotspot-dot"></span><span class="ws-hotspot-label" aria-hidden="true">Executive Cabins</span></button>
@@ -1961,9 +1966,9 @@ hotel casegoods manufacturer.
             <span class="media-numeral" aria-hidden="true">01</span>
             <div class="split-image-col reveal-left">
               <span class="media-chip" aria-hidden="true"><b>01</b>Office Interiors</span>
-              <img src="assets/corporate-office-fitout.jpg" alt="Complete corporate office fit-out showing workstations, partitions, and reception area" loading="lazy">
+              <img src="assets/corporate-office-fitout.webp" alt="Complete corporate office fit-out showing workstations, partitions, and reception area" loading="lazy">
             </div>
-            <figure class="media-inset reveal" aria-hidden="true"><img src="assets/segment-corporate-office.jpg" alt="" width="800" height="600" loading="lazy" decoding="async"></figure>
+            <figure class="media-inset reveal" aria-hidden="true"><img src="assets/segment-corporate-office.webp" alt="" width="800" height="600" loading="lazy" decoding="async"></figure>
           </div>
           <div class="split-content-col reveal-right">
             <span class="section-kicker">Office Interiors</span>
@@ -1985,9 +1990,9 @@ hotel casegoods manufacturer.
             <span class="media-numeral" aria-hidden="true">02</span>
             <div class="split-image-col reveal-right">
               <span class="media-chip" aria-hidden="true"><b>02</b>Hotel FF&amp;E</span>
-              <img src="assets/hotel-guestroom-casegoods.jpg" alt="Hotel guestroom featuring factory-manufactured casegoods including bedside unit, desk and wardrobe" loading="lazy">
+              <img src="assets/hotel-guestroom-casegoods.webp" alt="Hotel guestroom featuring factory-manufactured casegoods including bedside unit, desk and wardrobe" loading="lazy">
             </div>
-            <figure class="media-inset reveal" aria-hidden="true"><img src="assets/segment-hotel-ffe.jpg" alt="" width="800" height="600" loading="lazy" decoding="async"></figure>
+            <figure class="media-inset reveal" aria-hidden="true"><img src="assets/segment-hotel-ffe.webp" alt="" width="800" height="600" loading="lazy" decoding="async"></figure>
           </div>
           <div class="split-content-col reveal-left">
             <span class="section-kicker">Hotel FF&amp;E</span>
@@ -2009,9 +2014,9 @@ hotel casegoods manufacturer.
             <span class="media-numeral" aria-hidden="true">03</span>
             <div class="split-image-col reveal-left">
               <span class="media-chip" aria-hidden="true"><b>03</b>Hospital Interiors</span>
-              <img src="assets/hospital-nursing-station.jpg" alt="Hospital nursing station with custom-built casework and clinical storage solutions" loading="lazy">
+              <img src="assets/hospital-nursing-station.webp" alt="Hospital nursing station with custom-built casework and clinical storage solutions" loading="lazy">
             </div>
-            <figure class="media-inset reveal" aria-hidden="true"><img src="assets/zydus-hospital-interiors.jpg" alt="" width="800" height="600" loading="lazy" decoding="async"></figure>
+            <figure class="media-inset reveal" aria-hidden="true"><img src="assets/zydus-hospital-interiors.webp" alt="" width="800" height="600" loading="lazy" decoding="async"></figure>
           </div>
           <div class="split-content-col reveal-right">
             <span class="section-kicker">Hospital Interiors</span>
@@ -2038,10 +2043,10 @@ hotel casegoods manufacturer.
           <div class="media-stack media-stack--mfg">
             <div class="mfg-image reveal-left">
               <span class="tech-chip" aria-hidden="true">HOMAG CNC · Vadodara</span>
-              <img src="assets/homag-cnc-manufacturing.jpg" alt="In-house CNC manufacturing facility with HOMAG equipment producing precision furniture components" loading="lazy">
+              <img src="assets/homag-cnc-manufacturing.webp" alt="In-house CNC manufacturing facility with HOMAG equipment producing precision furniture components" loading="lazy">
             </div>
             <figure class="media-inset reveal">
-              <img src="assets/iso-certification-quality.jpg" alt="Quality control process in SMK Modulars manufacturing facility" width="800" height="600" loading="lazy" decoding="async">
+              <img src="assets/iso-certification-quality.webp" alt="Quality control process in SMK Modulars manufacturing facility" width="800" height="600" loading="lazy" decoding="async">
               <figcaption>Quality checkpoint</figcaption>
             </figure>
           </div>
@@ -2094,7 +2099,7 @@ hotel casegoods manufacturer.
           <a href="#enquiry-form" class="btn-primary">Discuss Your Office Project</a>
         </div>
         <div class="fs-stage reveal">
-          <img class="fs-fallback" src="assets/segment-corporate-office.jpg" alt="Modular workstations with integrated storage in a corporate office" width="800" height="600" loading="lazy" decoding="async">
+          <img class="fs-fallback" src="assets/segment-corporate-office.webp" alt="Modular workstations with integrated storage in a corporate office" width="800" height="600" loading="lazy" decoding="async">
           <canvas class="fs-canvas" aria-hidden="true"></canvas>
           <div class="fs-pins" aria-hidden="true"></div>
           <p class="fs-caption">Illustrative 3D model of a modular workstation cluster. Drag to rotate.</p>
@@ -2112,7 +2117,7 @@ hotel casegoods manufacturer.
         </div>
         <div class="why-layout">
           <div class="why-image reveal-left">
-            <img src="assets/why-smk-differentiators.jpg" alt="SMK Modulars manufacturing facility alongside completed commercial interior representing single-partner delivery" loading="lazy">
+            <img src="assets/why-smk-differentiators.webp" alt="SMK Modulars manufacturing facility alongside completed commercial interior representing single-partner delivery" loading="lazy">
           </div>
           <div class="why-grid stagger">
             <div class="why-card">
@@ -2163,7 +2168,7 @@ hotel casegoods manufacturer.
           <div class="proof-card">
             <div class="proof-card-img">
               <span class="proof-index" aria-hidden="true">01</span>
-              <img src="assets/hampton-inn-usa-project.jpg" alt="Hampton Inn USA guestroom showing manufactured FF&E casegoods and branded hotel furniture" loading="lazy">
+              <img src="assets/hampton-inn-usa-project.webp" alt="Hampton Inn USA guestroom showing manufactured FF&E casegoods and branded hotel furniture" loading="lazy">
             </div>
             <div class="proof-card-body">
               <span class="proof-segment-tag">Hotel FF&amp;E</span>
@@ -2175,7 +2180,7 @@ hotel casegoods manufacturer.
           <div class="proof-card">
             <div class="proof-card-img">
               <span class="proof-index" aria-hidden="true">02</span>
-              <img src="assets/holiday-inn-express-bangalore.jpg" alt="Holiday Inn Express Bangalore showing branded hotel furniture and fit-out" loading="lazy">
+              <img src="assets/holiday-inn-express-bangalore.webp" alt="Holiday Inn Express Bangalore showing branded hotel furniture and fit-out" loading="lazy">
             </div>
             <div class="proof-card-body">
               <span class="proof-segment-tag">Hotel FF&amp;E</span>
@@ -2187,7 +2192,7 @@ hotel casegoods manufacturer.
           <div class="proof-card">
             <div class="proof-card-img">
               <span class="proof-index" aria-hidden="true">03</span>
-              <img src="assets/zydus-hospital-interiors.jpg" alt="Zydus Hospital interior showing reception area, waiting room furniture and custom casework" loading="lazy">
+              <img src="assets/zydus-hospital-interiors.webp" alt="Zydus Hospital interior showing reception area, waiting room furniture and custom casework" loading="lazy">
             </div>
             <div class="proof-card-body">
               <span class="proof-segment-tag">Hospital Interiors</span>
@@ -2215,7 +2220,7 @@ hotel casegoods manufacturer.
           <div class="cert-card">
             <div class="cert-icon" aria-hidden="true">✓</div>
             <!-- <div class="cert-card-img">
-              <img src="assets/iso-certification-quality.jpg" alt="Quality control process in SMK Modulars manufacturing facility" loading="lazy">
+              <img src="assets/iso-certification-quality.webp" alt="Quality control process in SMK Modulars manufacturing facility" loading="lazy">
             </div> -->
             <div class="cert-card-title">ISO 9001:2015 Certified</div>
             <p class="cert-card-text">Our quality management system is independently certified to ISO 9001:2015. This covers our manufacturing processes, project management procedures and quality control checkpoints, providing clients with an externally verified assurance of process consistency.</p>
@@ -2317,7 +2322,8 @@ hotel casegoods manufacturer.
           navEl.classList.toggle('scrolled', window.scrollY > 12);
         };
         window.addEventListener('scroll', onNavScroll, { passive: true });
-        onNavScroll();
+        // Read scrollY after the first paint, when layout is clean, instead of forcing a reflow mid-parse
+        requestAnimationFrame(() => setTimeout(onNavScroll));
       }
     } catch(e) {}
 
@@ -3008,7 +3014,7 @@ hotel casegoods manufacturer.
       var heroScroll = 0, heroRaf = 0, heroW = 0, heroH = 0;
 
       function measureHero() { if (hero) { heroW = hero.offsetWidth; heroH = hero.offsetHeight; } }
-      measureHero();
+      raf(function () { setTimeout(measureHero); }); // after first paint: avoids a forced reflow
 
       function heroFrame() {
         heroRaf = 0;
@@ -3098,7 +3104,7 @@ hotel casegoods manufacturer.
       window.addEventListener('resize', function () { measureHero(); requestScroll(); }, { passive: true });
       onChange(mqWide, function () { if (!mqWide.matches) parallax.forEach(function (p) { p.el.style.translate = ''; }); requestScroll(); });
       onChange(mqReduce, function () { if (!motionOK()) resetMotion(); requestScroll(); });
-      requestScroll();
+      raf(function () { setTimeout(requestScroll); }); // first measure after first paint
 
       /* ── Card tilt (mouse only) ── */
       if (pointerFX()) {
@@ -3301,7 +3307,7 @@ hotel casegoods manufacturer.
         resize(); start();
         raf(function () { hero.classList.add('gl-on'); });
       }
-      image.src = 'assets/hero-commercial-interiors.jpg';
+      image.src = 'assets/hero-commercial-interiors.webp'; // same file the CSS background already fetched
 
       function resize() {
         var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -3377,7 +3383,7 @@ hotel casegoods manufacturer.
     /* ── 3. Layered depth: insets and numerals drift at their own speed; process line scrubs ── */
     try {
       var layers = [];
-      if (!reduce && !conn.saveData && window.innerWidth >= 861) {
+      if (!reduce && !conn.saveData && matchMedia('(min-width: 861px)').matches) {
         doc.querySelectorAll('.media-inset').forEach(function (el) { layers.push({ el: el, k: -46 }); });
         doc.querySelectorAll('.media-numeral').forEach(function (el) { layers.push({ el: el, k: 36 }); });
       }
@@ -3398,7 +3404,7 @@ hotel casegoods manufacturer.
         var last = steps[steps.length - 1], mk = last.querySelector('.mfg-step-num');
         proc.style.setProperty('--tail', (proc.clientHeight - last.offsetTop - (mk ? mk.offsetHeight / 2 : 22)) + 'px');
       };
-      if (proc) { measure(); window.addEventListener('resize', function () { raf(function () { measure(); if (!reduce) update(); }); }); window.addEventListener('load', measure); }
+      if (proc) { raf(function () { setTimeout(measure); }); window.addEventListener('resize', function () { raf(function () { measure(); if (!reduce) update(); }); }); window.addEventListener('load', measure); }
       var ticking = false;
       var update = function () {
         ticking = false;
@@ -3423,7 +3429,7 @@ hotel casegoods manufacturer.
       };
       if (layers.length || (proc && !reduce)) {
         window.addEventListener('scroll', function () { if (!ticking) { ticking = true; raf(update); } }, { passive: true });
-        update();
+        raf(function () { setTimeout(update); }); // queued after measure(), after first paint
       }
     } catch (e) {}
   })();
@@ -3440,9 +3446,10 @@ hotel casegoods manufacturer.
 <script type="module">
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const conn = navigator.connection || {};
-  const hasGL = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } })();
+  // Lazy so phones never create a throwaway WebGL context; matchMedia avoids the forced layout innerWidth causes
+  const hasGL = () => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } };
 
-  if (innerWidth >= 861 && !conn.saveData && hasGL && 'IntersectionObserver' in window) {
+  if (matchMedia('(min-width: 861px)').matches && !conn.saveData && hasGL() && 'IntersectionObserver' in window) {
     let lib = null;
     const load = () => lib || (lib = Promise.all([
       import('three'),
